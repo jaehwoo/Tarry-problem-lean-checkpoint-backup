@@ -1,0 +1,16 @@
+import RegularShell
+
+#print axioms RegularIntervalPreparation.interval_of_finite_bands
+#print axioms RegularIntervalPreparation.comparable_on_interval
+#print axioms RegularIntervalPreparation.derivative_bound
+#print axioms RegularIntervalPreparation.derivative_tower
+#print axioms RegularIntervalPreparation.round_original_level
+#print axioms RegularIntervalPreparation.balanced_terms
+#print axioms RegularIntervalPreparation.complex_factor_on_shell
+#print axioms RegularIntervalPreparation.width_from_powers
+#print axioms RegularIntervalPreparation.positive_polynomial_branch
+#print axioms RegularIntervalPreparation.factored_coefficient_on_shell
+#print axioms RegularIntervalPreparation.root_separation_on_shell
+#print axioms RegularIntervalPreparation.relation_of_factored_spatial_coefficients
+#print axioms RegularIntervalPreparation.derivative_tower_on_polynomial_shell
+#print axioms RegularIntervalPreparation.first_unit_tail
