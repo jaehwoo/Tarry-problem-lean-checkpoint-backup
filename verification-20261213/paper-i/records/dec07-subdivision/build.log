@@ -1,0 +1,32 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Building ShellBinary
+[]
+[0]
+[3]
+[3, 2, 0]
+[4, 3, 2, 1, 0]
+'PaperI.ShellBinary.spec' depends on axioms: [propext, Quot.sound]
+'PaperI.ShellBinary.bounds' depends on axioms: [propext, Quot.sound]
+'PaperI.ShellBinary.once' depends on axioms: [propext, Quot.sound]
+'PaperI.ShellBinary.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperI.ShellBinary.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ClockTail
+'RegularIntervalPreparation.measurable_clockTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularIntervalPreparation.clockTail_integrableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularIntervalPreparation.clockTail_le_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularIntervalPreparation.clockTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ShellClock
+'PaperI.ShellBinary.clock_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperI.ShellBinary.measurable_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperI.ShellBinary.moving_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperI.ShellBinary.moving_shell_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperI.ShellBinary.realize_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ShellInverse
+'PaperI.ShellBinary.inverse_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperI.ShellBinary.inverse_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SignedExtract
+'PaperI.RegularIntrinsicPrimitive.signed_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ShellDensity
+'PaperI.ShellBinary.absolute_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperI.ShellBinary.density_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS

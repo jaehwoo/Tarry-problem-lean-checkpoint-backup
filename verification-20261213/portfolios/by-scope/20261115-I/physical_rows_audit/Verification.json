@@ -1,0 +1,61 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module_order": [
+    "PaperILean.OriginalWidePhysicalRows"
+  ],
+  "source_sha256": {
+    "PaperILean.OriginalWidePhysicalRows": "32b70dcbe4132de891121c19ba0e803143448a0ed05c14bb8129c656c464c557"
+  },
+  "fresh_matching_products": {
+    "PaperILean/OriginalWidePhysicalRows.olean": "6e9709e607439a7ea1f73d82cc4fcdc0d7ac689786a0b5d7d4e2b2f77c8c482e",
+    "PaperILean/OriginalWidePhysicalRows.ilean": "16db48f178880976711bda6dc2f493a98030b090b4bb95ad2887f998496f675e"
+  },
+  "integration_direct_imports": [
+    "PaperILean.OriginalWidePhysicalRows"
+  ],
+  "dependency_inventory_sha256": "d6b475b0448fae9582a999ed83678c71563792b2137f1476cfc27541fab0dd8b",
+  "mathematical_declarations": 10,
+  "structural_declarations": 0,
+  "inductives": {},
+  "structural_receipt_sha256": null,
+  "compiler_runtime_entries": 0,
+  "compiler_runtime_payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "repeat_module_attributions": [],
+  "endpoint_axioms": {
+    "PaperI.WideRibbon.wide_null_frameRows_at_origin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.WideRibbon.wide_null_physical_row_factors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.WideRibbon.wide_nullFrameRows_iff_physical_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.WideRibbon.wide_physical_rows_of_nullFrameRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.WideRibbon.wide_nullFrameRows_actual_tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.WideRibbon.wide_nullFrameRows_normalized_tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.WideRibbon.wide_physical_rows_actual_tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

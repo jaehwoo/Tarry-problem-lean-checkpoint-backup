@@ -1,0 +1,18 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIWideSummation",
+  "source_sha256": "765025de1f2e4f552aeb759ee96c72ff63914ac546c40426a804f7837fb8192d",
+  "entrypoints": [
+    "PaperII.WideSummation.moderate_wide_physical_summation",
+    "PaperII.WideSummation.moderate_wide_summation",
+    "PaperII.WideSummation.dyadic_heights_le_logarithm"
+  ],
+  "inherited_imports": 44,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIWideSummation.olean": "cebc1e128abfcd26cc2b8419c75aac958536f04a1ee0621b34436a5d34780efe",
+    "PaperILean/PaperIIWideSummation.ilean": "7bcb2e3dfb47a7220ac1ff7e4d635dce070067eea0e96c73fd577dab22020341"
+  },
+  "mathematical_declarations": 34,
+  "compiler_runtime_entries_pending_separate_review": 19,
+  "compiler_runtime_payload_sha256": "bf7ab976e79fdea61c24776e9d96a72cbd5ccc832ea4070e7f75480cba3e9d62"
+}

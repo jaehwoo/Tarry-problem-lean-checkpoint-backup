@@ -1,0 +1,17 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIDerivativeReduction",
+  "source_sha256": "66f1825be00f23d1fd80b2d0f0f801a5efe01c25984e3910b605b8ccc382d10e",
+  "entrypoints": [
+    "PaperII.DerivativeReduction.derivative_phase_reduction",
+    "PaperII.DerivativeReduction.actual_root_persistence"
+  ],
+  "inherited_imports": 51,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIDerivativeReduction.olean": "e37d0d9d968661d66e9a3b3418de130c3de2c8224daf0471b2fec2afd28c9489",
+    "PaperILean/PaperIIDerivativeReduction.ilean": "9126b83dfb9140388c52084a9cd52e85cd76b0c903591b155d8c626a961a5e8f"
+  },
+  "mathematical_declarations": 128,
+  "compiler_runtime_entries_pending_separate_review": 19,
+  "compiler_runtime_payload_sha256": "a4cdf0bddef820c1f4d7e090fee92e7a737bd068c94c102ab29875aa316186e4"
+}

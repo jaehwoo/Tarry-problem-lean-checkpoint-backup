@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "nov23_archive_sha256": "0f9481dad66a81dcd53b99b6a051d179b2c0fd2ec84c6164489a81f0031af3e1",
+  "original_attempt_sha256": "1eabf821b9a0c3a25b6353aa252a481ddb6ba491107f532cd61603d55e51297c",
+  "original_attempt_axiom_transcript": [
+    "'RegularIntervalPreparation.measurable_clockTail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RegularIntervalPreparation.first_clock_tail_partition' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "nov23_replay": {
+    "status": "PASS",
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "dependency_pins": {
+      "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+      "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+      "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+      "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904",
+      "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+      "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+      "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+      "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0"
+    },
+    "baseline_manifest_sha256": "25a1838ee8c0965fc1d6e49d58084f0c26522dae67ea8be664d6996f015e0ccd",
+    "baseline_products_checked": 579,
+    "project_modules_rebuilt_from_source": 38,
+    "public_entries": 71,
+    "kernel_summary": [
+      "public entries = 71",
+      "rechecked portfolio bodies = 283",
+      "transitive declarations scanned = 43524",
+      "allowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+    ]
+  },
+  "extra_source_sha256": {
+    "BoundaryChecks": "e629a8fdd54e2ce0d5958b6969c6db125129572468c5d9e447f41fafc255f370",
+    "ClockTail": "592b483a015b1e1b1c85f68cff26d6ab845c54068cf33f0034844cd0065d9d9a",
+    "GraphRelationStrata": "cc918a7cc4747e021c8b4690836392f096a91ec88041f8ba7e1da05e6c535dd7",
+    "JointOrbitLevel": "837f596e6f361a49d3a5fda9c8b02f861a0c635db009c7ef38c6e6778af0465a",
+    "OrderedCutFamily": "1989a8fea08be7121800d68af9752bd3907cc11d19014623bd60ff6efa75d959",
+    "RegularBodyClock": "3bed89e3b2bb679ee5dd26ad2c04778d38034820300268d9b8e0ea0db57ae399",
+    "RegularOmittedClock": "2279c30d8f7a92fc5c676ad97a70a13de81598d276c20cb4518af0886a6ebdc2",
+    "RegularOrdinarySheets": "40775375e5654141718c7445936da3e7112f874db30b0fcbb270cbddc286c2e8",
+    "RootRealCuts": "c89389de2b77a043829b656ec7f02d2dd3c0e188733f94ea52b3eb7e6784f090",
+    "ScalarRelationExpansion": "cc910fcf3112e650ec6758cc374cec4d9a65e1f152494ae5511b9a77bc51af0b",
+    "SemialgebraicArcReadout": "2b318631df305cb2032694d9c97ee1117f02dc2dcd3665c23be5e11eb6e00301",
+    "ArcBoundaryCuts": "0612922c18a79b852759148ef220d6c44aced165a9c8c18689e5172e0b5ec37a",
+    "IndexedRootCuts": "f9d30c9355b85dd35b95b9be20aa5097e905e4e1e576c7f2998e75b90bb6b63b",
+    "IntrinsicArcExpressions": "bcff999252bc3bee86d69ddfaa15a820a3a7907d2e919cbe500bc120d30dcfd8",
+    "MeasurableGraphCoefficients": "b5246e353f9c604628fc19f069fd87587a081cbdf3c9ea53487488c3c3617d5d",
+    "MeasurableShellStop": "5dc84abe3137651c90aa17ef525ab5d0dc908100692ac7481372532a2e20d011",
+    "OrdinarySheetRegularity": "cfa59028224ace02ade9d3fea6ae600590e1ff6c056ae9db9d9e083ed0bf7e2a",
+    "RegularPieceOwnership": "f978b70595baf87764f5fb9ef9e1dc55817a6e9568bdc468fb63f8fec73371a1",
+    "RegularTangentPartition": "69e6a1360f247037092b547c19f29d06d5bef8cd1932c0f30249df831e78ec65",
+    "JointCutLists": "8c693fe3b29ec66b9ad765eb4714c29c57b92bec07b3fbb9f1416f67ffef83fb",
+    "RegularActualSheetPartition": "8b6f29dffc33e69406470f06b458ffa4ac4664f9668759e1d55a0d6fe4ee0e4e",
+    "RegularHalfArcStop": "ac09c59bf4ffeac6f895243621c1bb129057c783a82d01523dcfec7ba37d5518",
+    "RegularRosterReadouts": "80fb75b5f0af9b9c8adcc3eb9871298b48fde4bf0ba92738e3e64c1498c71ae0",
+    "OriginalCorrectionReadout": "624350a550e369a89b47cac153b05c56cafdcad6cae7b3e0cb5065d51f09a33b",
+    "PhysicalShellCount": "b64c746ee21b67711689f65a18c1e584f3b87f080c1407b6e410a34fe8de0273",
+    "RegularArcShellStop": "22d56ab1ac7642e83e85c2f17846c9270e35190ea142da63e4ed484963a16386",
+    "RegularUniformSheets": "9d8218ecf695f58072b6332b001ea62b35faee65a2006b5e6fefd40f2d960ab2",
+    "TerminalRemainder": "03b946ed5a7c463f08c962594e8f252d4fadc60734851651a2bfaae1cc199034",
+    "IntrinsicClockPrimitive": "8f98cc2c1ab013543cb0f44a83be185a68c741d6658a74ad95787906108c76f8",
+    "RegularSheetStop": "883c73698266ef1fe48a7aa4f05b0e7372909dd99aa9ddf1293b8db842884f27",
+    "RegularGraphStop": "13fe77e3ee74bd05d928c8c15466f37dea26740c242f989dc1b6a245e17c9ea4",
+    "RegularRosterStop": "b6a87939b0a5057d98fb539f3bd9912ee5ee297bbc538f6f1198349dc0f7bd77",
+    "ShellStopAudit": "6a80ee1f277f3e8d84a1c8e8c2b9428f0fd970aa2560820dbe62c23f3614cdc4"
+  },
+  "extra_tests": [
+    "roster_obstructions.py",
+    "test_body_obstructions.py",
+    "test_half_arc.py"
+  ],
+  "kernel_summary": [
+    "public entries = 126",
+    "rechecked project bodies = 890",
+    "transitive declarations scanned = 41189",
+    "allowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+  ]
+}

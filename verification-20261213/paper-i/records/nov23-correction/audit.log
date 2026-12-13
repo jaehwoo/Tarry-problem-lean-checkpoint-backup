@@ -1,0 +1,52 @@
+PaperI.RegularCorrectionBorel.exists_continuous_correction -> [Quot.sound, propext, Classical.choice]
+PaperI.RegularCorrectionBorel.exists_borel_correction_assignment -> [Quot.sound, propext, Classical.choice]
+PaperI.RegularCorrectionQuantitative.existsUnique_correction_of_derivative_bound -> [propext,
+ Quot.sound,
+ Classical.choice]
+PaperI.RegularCorrectionQuantitative.existsUnique_correction_of_second_derivative_bound -> [propext,
+ Quot.sound,
+ Classical.choice]
+PaperI.RegularCorrection.exists_fixed_lattice -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrection.exists_fixed_euclidean_lattice -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrection.exists_lattice_extent -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrection.exists_borel_fixed_grid_assignment -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionLevelChart.exists_local_level_graph -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionLevelChart.eventually_level_eq_self -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionDerivative.translationStop_after_correction -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionDerivative.directionalCoefficient_affine_covariance -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionDerivative.outputMap_hasFDerivAt_zero -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionDerivative.outputMap_hasFDerivAt_selectedPivot -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionDerivative.contDiff_outputMap -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionDerivative.orbitOutputMap_fderiv_bodyMinor -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionDerivative.orbitOutputMap_fderiv_surjective -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionActualSlice.euclidean_sliceInclusion_norm -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionActualSlice.contDiff_euclideanOutputMap -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionActualSlice.euclideanOutputMap_hasFDerivAt_zero -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionActualSlice.existsUnique_actualSlice_correction -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionDerivative.uniform_iteratedFDeriv_bound -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionDerivative.uniform_euclidean_hessian_bound -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionUniformSlice.exists_uniform_actualSlice_radius -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionActualLevelChart.exists_actual_five_output_level_chart -> [propext,
+ Quot.sound,
+ Classical.choice]
+PaperI.RegularCorrectionFiberCount.published_bounded_actual_full_rank_level_card_bound -> [propext,
+ Quot.sound,
+ Classical.choice]
+PaperI.RegularCorrectionFiberCount.discreteTopology_of_full_rank_level -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionFiberCount.published_bounded_full_rank_level_card_bound -> [propext,
+ Quot.sound,
+ Classical.choice]
+PaperI.RegularCorrectionPacking.cell_dimension_le_one_of_local_coordinate -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionPacking.five_output_cell_dimension_le_one -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionPacking.five_output_cell_dimension_of_surjective_derivative -> [propext,
+ Quot.sound,
+ Classical.choice]
+PaperI.RegularCorrectionPacking.point_cell_subsingleton -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionPacking.actual_five_output_cell_dimension -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionPacking.relative_of_common_correction -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionPacking.relative_matrix_entries_of_common_correction -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionPacking.source_relative_radius_of_common_correction -> [propext, Quot.sound, Classical.choice]
+PaperI.RegularCorrectionPacking.corrected_point_cell_packing -> [propext, Quot.sound, Classical.choice]
+PASS: 37 public entries, 164 portfolio bodies, 35433 transitive mathematical declarations, axioms [propext,
+ Quot.sound,
+ Classical.choice].

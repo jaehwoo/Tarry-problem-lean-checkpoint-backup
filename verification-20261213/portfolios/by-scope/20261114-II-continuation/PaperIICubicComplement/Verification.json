@@ -1,0 +1,16 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIICubicComplement",
+  "source_sha256": "b0d7e1c37e0683c181eee69cc3dc0e0192c06cdc12edd126f4dcbf12c49637f2",
+  "entrypoints": [
+    "PaperII.CubicComplement.non_small_cubic_tensor"
+  ],
+  "inherited_imports": 45,
+  "fresh_matching_products": {
+    "PaperILean/PaperIICubicComplement.olean": "c3279357e7aaa9460862f0962c212b06aab7669c66f510f6e1f8d8bfc2f91a8e",
+    "PaperILean/PaperIICubicComplement.ilean": "a0fd916ce2ed554716cd809d2bbf4b581b49a15ae7e96ce5b659b5e2b54b4c6e"
+  },
+  "mathematical_declarations": 65,
+  "compiler_runtime_entries_pending_separate_review": 3,
+  "compiler_runtime_payload_sha256": "8feebcc83a4e41d9a05798131b5dbbb9e503988d504a417f4beb008978b91cb4"
+}

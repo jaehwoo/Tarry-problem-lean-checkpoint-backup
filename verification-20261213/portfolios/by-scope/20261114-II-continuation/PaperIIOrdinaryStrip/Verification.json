@@ -1,0 +1,17 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIOrdinaryStrip",
+  "source_sha256": "2e7cbe644d1e60e1f348e32473d243cfb1d3711f9cfc67a33e9e2fd55fdc4a1c",
+  "entrypoints": [
+    "PaperII.OrdinaryStrip.ordinary_strip_part_one",
+    "PaperII.OrdinaryStrip.ordinary_strip_part_two"
+  ],
+  "inherited_imports": 43,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIOrdinaryStrip.olean": "ecc38aa54b8209608a5636ebf3d43e2fb729de797a55d23670ec704e97ef2627",
+    "PaperILean/PaperIIOrdinaryStrip.ilean": "ce7fd0c3ead2a652f65da05f55dcd2ea770c99ea54290b534f631522a7ed3d01"
+  },
+  "mathematical_declarations": 27,
+  "compiler_runtime_entries_pending_separate_review": 8,
+  "compiler_runtime_payload_sha256": "260f0bd7fbb2010938fa56914bf1e8c321aed2906823c30643bb2414c21cc4a3"
+}

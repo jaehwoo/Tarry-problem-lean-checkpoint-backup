@@ -1,0 +1,17 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIICubicLocalComparison",
+  "source_sha256": "a54cb02827efaea9a21f555ab16bdb767bb35c57dcd6a458245102420461cc5f",
+  "entrypoints": [
+    "PaperII.CubicLocalComparison.cubic_dependent_local_comparison",
+    "PaperII.CubicLocalComparison.cubic_minimizer_comparison"
+  ],
+  "inherited_imports": 51,
+  "fresh_matching_products": {
+    "PaperILean/PaperIICubicLocalComparison.olean": "9ad641cc218e453580d2d8da5eed1b1a206e28ad9aedd5f8b699dce79be8668f",
+    "PaperILean/PaperIICubicLocalComparison.ilean": "580f5f80ca9af0760305a3161c28edeaebb097de039b2527b854c120fab05487"
+  },
+  "mathematical_declarations": 34,
+  "compiler_runtime_entries_pending_separate_review": 0,
+  "compiler_runtime_payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

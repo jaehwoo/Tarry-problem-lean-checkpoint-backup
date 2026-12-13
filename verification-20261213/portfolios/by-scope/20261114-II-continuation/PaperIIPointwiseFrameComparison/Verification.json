@@ -1,0 +1,16 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIPointwiseFrameComparison",
+  "source_sha256": "cc50161dc449972e90950f3734cc64bce59cd6a3c1eb605953f61cc7599a8f72",
+  "entrypoints": [
+    "PaperII.PointwiseFrameComparison.pointwise_reference_transfer_given_coordinates"
+  ],
+  "inherited_imports": 42,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIPointwiseFrameComparison.olean": "e21abaa32f7e3fc7d775b36297f8dbf945611f6ceaab01b0ed64931af5051250",
+    "PaperILean/PaperIIPointwiseFrameComparison.ilean": "55160f36c4f372fb90177af3a59e62427088c573ccdcd55f9a88b3a1c39565b8"
+  },
+  "mathematical_declarations": 41,
+  "compiler_runtime_entries_pending_separate_review": 4,
+  "compiler_runtime_payload_sha256": "b7f36a1a9ace9f7c28a3379602107da9acdf2383ac5196093ffb1eda5fdd7aa5"
+}

@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "dependency_pins": {
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+    "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+    "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+    "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904",
+    "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+    "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+    "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+    "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0"
+  },
+  "source_modules_rebuilt": 34,
+  "fresh_lake_proof_modules": [
+    "PaperILean.PaperIIDegreeLift",
+    "PaperILean.PaperIIVOutputBand",
+    "PaperILean.PaperIITwoQuadraticCharts",
+    "PaperILean.PaperIIPreparedCurvedSeed",
+    "PaperILean.PaperIIQuarticConnection"
+  ],
+  "direct_and_lake_products_sha256": {
+    "PaperILean/PaperIIDegreeLift.olean": "c8180bbee9e3d92e134451bfce72bc6613d667c35b7f8c3c2860402825e70963",
+    "PaperILean/PaperIIDegreeLift.ilean": "7982cd36402ae122c2867c96ee1f6cd72c34a0151dd6eb80fe3e493a06e5dd89",
+    "PaperILean/PaperIIVOutputBand.olean": "e4566ee86a877dd7f8db4e6ae2fa2233893b327f2070fa98c86fb1049993f432",
+    "PaperILean/PaperIIVOutputBand.ilean": "3b84e00084ceb24696389fe54d79ab2322629c5ded9077bfa357834ce993a33d",
+    "PaperILean/PaperIITwoQuadraticCharts.olean": "1703ce5d57f068b2cef0cfd7a4ec98e1eebb5fdc60f8825bde833c7f3d7e0e75",
+    "PaperILean/PaperIITwoQuadraticCharts.ilean": "44d3865337c935c055bbf39682dbb0cb0fcf064c280d8b2719234aa8667b6405",
+    "PaperILean/PaperIIPreparedCurvedSeed.olean": "7c5d8146050b891198a1b7357126708ee3e229bafd026f70c0210396b69c0d38",
+    "PaperILean/PaperIIPreparedCurvedSeed.ilean": "7e9f2199edb2fa3e44748d643021d35c8ade7973b1566160e0a654e3cb3ee04d",
+    "PaperILean/PaperIIQuarticConnection.olean": "38d210837814355487107c6be3f2978e871d3db696c3cbceaa8b39ac72652e84",
+    "PaperILean/PaperIIQuarticConnection.ilean": "dc3501b0d260a1d681c71f342d1c1e9fe399abac603a09fb90d113fd59cface6"
+  },
+  "scoped_import_count": 34,
+  "full_historical_import_union_rechecked": false,
+  "mathematical_declarations_kernel_checked": 274,
+  "compiler_runtime_entries_matched_to_independent_review": 112,
+  "compiler_runtime_references_in_math": 0,
+  "compiled_inventory_sha256": "c8e16db2d40928de02d36b85b95c1c49b528c0d64db6e0cf6a1d24be77d349fc",
+  "runtime_payloads_sha256": "75ed50a8aa206d9e5f3c6b2afc7dae8f3fc683010e90ad797427e90a772da5f9",
+  "axiom_whitelist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean_limits": {
+    "maxHeartbeats": 200000,
+    "maxRecDepth": 512,
+    "workers": 1
+  },
+  "watchdog_seconds": {
+    "wall": 180,
+    "cleanup_ends_by": 185
+  }
+}

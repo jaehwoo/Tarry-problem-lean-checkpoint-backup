@@ -1,3 +1,5 @@
+> [Lean verification records through December 13, 2026](verification-20261213/) include the November portfolios, Paper I shell replays and the Paper II corridor and Theorem 7.29(ii) checks. The main theorem remains open in Lean.
+
 > **Earlier checkpoint-import backup:** All 1,087 originals inventoried in that effort are saved. [Verified catalog and recovery report](checkpoint-import/updates/2026-10-24-all-checkpoints/BACKUP_STATUS.md). Historical checkpoints 72–75 remain unconfirmed.
 
 > 실제 연구 자료 보존: 확인된 Paper I 체크포인트 원본은 이 저장소의 Release 첨부 파일에, 목록·해시·복원 도구·원격 재다운로드 검사 결과는 [checkpoint-import](checkpoint-import/README.md)에 있습니다. 72–75번은 미확인입니다. 전체 합성 시험 자료는 `artifacts/Lean_Checkpoint_Backup_2026-10-13.zip`에 있습니다.

@@ -1,0 +1,16 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIExactSixth",
+  "source_sha256": "b1bedf1cfd937e2e4e0fd655cd0a1155f543cf3dc7e01ebaf9a32c236d43dab9",
+  "entrypoints": [
+    "PaperII.ExactSixth.exact_sixth_critical_derivative"
+  ],
+  "inherited_imports": 34,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIExactSixth.olean": "23bc77454a782ba8ff3da15005bdeb36c8853d6ae43c8393e7ac242186d2e43d",
+    "PaperILean/PaperIIExactSixth.ilean": "ad82859d30b4a20eebde8a5937e842bf9021d2453c7d272bd345848a27a85d23"
+  },
+  "mathematical_declarations": 63,
+  "compiler_runtime_entries_pending_separate_review": 16,
+  "compiler_runtime_payload_sha256": "11f3a3713beb936ef21996d310c4ae4e9cad16eef59921768aba7f81b0515f14"
+}

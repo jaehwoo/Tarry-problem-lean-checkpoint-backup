@@ -1,0 +1,17 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIInflectionNormalization",
+  "source_sha256": "2a1bc494b73045cc76aacf4225ec2802dd84db7d30d72e383eb6e0f8c056dbc3",
+  "entrypoints": [
+    "PaperII.InflectionNormalization.inflection_normalization",
+    "PaperII.InflectionNormalization.inflection_frame_count_and_jacobians"
+  ],
+  "inherited_imports": 52,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIInflectionNormalization.olean": "534fc52c08660cefd5f7b347022a28577690673cbccb7c39d7e7bc9bbcf77bcb",
+    "PaperILean/PaperIIInflectionNormalization.ilean": "0ce6f16e8913fa32e33c6242c5b8c9fc5200a0fc7f2bca8cf4364ab00b3ffbf9"
+  },
+  "mathematical_declarations": 56,
+  "compiler_runtime_entries_pending_separate_review": 17,
+  "compiler_runtime_payload_sha256": "a9acc7c72365cf8772672f842070b26438ce0c9a79f7efd195a497db64638f60"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIMovingCurve",
+  "source_sha256": "a1d66b54ec3258b512b66dfaa163888481f6c376686721e6b075288f69bc2211",
+  "entrypoints": [
+    "PaperII.MovingCurve.moving_curve_identity"
+  ],
+  "inherited_imports": 34,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIMovingCurve.olean": "d5a1a8bed56169a3de0ea207a9a0dd5de689d925eb972b33efa5d7eb15ff61e2",
+    "PaperILean/PaperIIMovingCurve.ilean": "ad61dddd8e20ae0d9f30ce55759462f6d2e076334145764088b8d13abe13b140"
+  },
+  "mathematical_declarations": 15,
+  "compiler_runtime_entries_pending_separate_review": 0,
+  "compiler_runtime_payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

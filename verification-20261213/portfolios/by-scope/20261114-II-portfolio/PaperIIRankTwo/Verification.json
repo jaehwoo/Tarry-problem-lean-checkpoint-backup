@@ -1,0 +1,16 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIRankTwo",
+  "source_sha256": "81eba5aa0eda42107117f785a120ca8e5b34b23f1f0cafb2013beb0043360f4c",
+  "entrypoints": [
+    "PaperII.RankTwo.rank_two_triangular_linear_part"
+  ],
+  "inherited_imports": 34,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIRankTwo.olean": "50c793c2a6179d2ba437ddb3a166e863109adb5ea9b469c52cf1d147f1253ff6",
+    "PaperILean/PaperIIRankTwo.ilean": "85e1c469d24d980572f27f9592f165751774cfad9d708916ae44d5bddf0941b9"
+  },
+  "mathematical_declarations": 33,
+  "compiler_runtime_entries_pending_separate_review": 47,
+  "compiler_runtime_payload_sha256": "bcf638cd5595cfcf8ab4cc3e92f4f3670b40742ee87024d4cfcb56ede333cfea"
+}

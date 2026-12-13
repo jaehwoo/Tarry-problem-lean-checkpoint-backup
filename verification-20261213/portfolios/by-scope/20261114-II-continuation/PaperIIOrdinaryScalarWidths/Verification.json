@@ -1,0 +1,17 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIOrdinaryScalarWidths",
+  "source_sha256": "caf9cdb7d893d5ab23b8610162ac6fe4dd884f21aaed44499366d2c1a77e59f1",
+  "entrypoints": [
+    "PaperII.OrdinaryScalarWidths.ordinary_scalar_widths",
+    "PaperII.OrdinaryScalarWidths.sextic_scalar_row_counts"
+  ],
+  "inherited_imports": 44,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIOrdinaryScalarWidths.olean": "f1a0a0678eb00f497e20d039ac5b744b7363db0a3c4b8ed74dffa3db07cb212a",
+    "PaperILean/PaperIIOrdinaryScalarWidths.ilean": "f30a4e4abd46f35510449f0a3222cde4e421daaf1892d580f70e6d7456c02965"
+  },
+  "mathematical_declarations": 62,
+  "compiler_runtime_entries_pending_separate_review": 60,
+  "compiler_runtime_payload_sha256": "48eb06c8577cf47a7fe2cd67f851ec4af423c53fb121565bf9c6697cac1fcccd"
+}

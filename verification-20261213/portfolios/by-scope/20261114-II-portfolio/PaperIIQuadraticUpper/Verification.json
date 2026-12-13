@@ -1,0 +1,16 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIQuadraticUpper",
+  "source_sha256": "39530d26b12cbea7f0dd2ddae78170b025d3af56bb1ecf709a9a9237364b8e26",
+  "entrypoints": [
+    "PaperII.QuadraticUpper.quadratic_upper_bound"
+  ],
+  "inherited_imports": 34,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIQuadraticUpper.olean": "1bae2093dd9d2b9717734129bb94edccd813711cbe5a6490bdf84fb97bf0dd4a",
+    "PaperILean/PaperIIQuadraticUpper.ilean": "8058132ac71eedc399785cf6b382997ec411ed8c7f119b517f2f75a12715c332"
+  },
+  "mathematical_declarations": 77,
+  "compiler_runtime_entries_pending_separate_review": 47,
+  "compiler_runtime_payload_sha256": "b59b2ff41f0b85467914312e73876b8c776e5813c62e4e8915929fb4a0fc8efc"
+}

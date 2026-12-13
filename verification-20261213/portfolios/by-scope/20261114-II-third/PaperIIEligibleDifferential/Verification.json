@@ -1,0 +1,16 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIEligibleDifferential",
+  "source_sha256": "29cc03ce6883bacb1755bebd5c3ed0f6fe85604f38699e4ed3d1475850bcfc06",
+  "entrypoints": [
+    "PaperII.EligibleDifferential.differential_bounds_at_comparable_frames"
+  ],
+  "inherited_imports": 52,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIEligibleDifferential.olean": "ea0417e1255a05fc895ad35e37a0df7c595a3fd40a93bd735babae5826abc358",
+    "PaperILean/PaperIIEligibleDifferential.ilean": "24e1f7c7c23ba412fab155474226dd2c4fdb85061c6bac817b4916c5565d1884"
+  },
+  "mathematical_declarations": 72,
+  "compiler_runtime_entries_pending_separate_review": 9,
+  "compiler_runtime_payload_sha256": "cf32c8704f3d9de6e43359c4842684993a4dd84411a93a915fd2fed1ec5855a4"
+}

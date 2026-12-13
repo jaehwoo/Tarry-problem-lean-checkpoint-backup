@@ -1,0 +1,18 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIRegularizer",
+  "source_sha256": "68d98e63fec2af6dd34841b1a12f6e46e0b44a5ee58092413867c5434fc8ed8c",
+  "entrypoints": [
+    "PaperII.Regularizer.existence_identity_and_bounded_jets",
+    "PaperII.Regularizer.frameEnergy_eq_cubic",
+    "PaperII.Regularizer.cubic_ordered_moment_of_minimum"
+  ],
+  "inherited_imports": 53,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIRegularizer.olean": "5f9201883f841f87983393b783d98978de9c40b8f229bfb40821c6ea89adf6a7",
+    "PaperILean/PaperIIRegularizer.ilean": "824ca276a6a0bd6edaa29b3d98474e61e8ef2b6597522c9f86c9bc0605303b38"
+  },
+  "mathematical_declarations": 36,
+  "compiler_runtime_entries_pending_separate_review": 0,
+  "compiler_runtime_payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

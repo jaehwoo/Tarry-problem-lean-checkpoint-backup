@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "compiler": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "dependency_pins": {
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+    "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+    "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+    "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904",
+    "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+    "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+    "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+    "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0"
+  },
+  "parent_zip_sha256": "86e3942adc2ab0b242d63baa25961335529ef775770fe709879b5d7efdb60ea6",
+  "parent_mode": "verified object reuse",
+  "parent_audit": [
+    "public entries = 126",
+    "rechecked project bodies = 890",
+    "transitive declarations scanned = 41189",
+    "allowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+  ],
+  "paired_manuscript_sha256": "65dbfd623601e50b005b61651484a6a99dbef4fa527642a540c4ed1b646d6256",
+  "source_sha256": {
+    "ShellBinary": "9925a09274ad0d505244223b4f95a9c2981625d6dcffc87bedb750a6098769d5",
+    "ShellClock": "c8f88e7967266c1bc29f8bda0e2dc61c26ebfc2276f05fc894e91d2261f70674",
+    "ShellInverse": "e8ca25acfff27ac33dd2f09a8b1af6bc11a3e0fbb2a6421065d84e541151e965",
+    "ShellDensity": "8ee3baf1385f0975e242c0022771cf23a03369dd1857834cc284f10ae16e005d",
+    "Slots": "aca9cfce0d850f8b229d01cc0463d860e468dbd94934b4a99e75f4ac83d00edb",
+    "Peel": "7a6ded810bcfdeb547f538df040065d4580a06f02a671b1f68b1e15367925465",
+    "Realize": "68f53b19581c952c85be490ac9a7a09b2474700ac010b89638bc8269c55ac1ad",
+    "Owner": "4d5f4f5186f13961fec38632d253094a75cd86fea551cba3dbbeb0db7894a755",
+    "RegularTables": "5f64f4ba998101e98df64383070eea5a345ac8fe49483a8be27c587ad8150e55",
+    "SheetArc": "252aa9b22a86e4be4b625310db2f7aa45dc1dc92a2d0229dfc2d45bc3d04acd5",
+    "Transfer": "0e4773e3f38a3782a18bf9ff4e23d20a8c66821b1358bd0b18a30b0333f6dd83",
+    "Multiplicity": "8cd5ef53088dbbf7f79a40fefbe381a8df66b69149e19ba8eb97be53cf84dd07",
+    "Assembly": "46d408f3a52f8b93e8ee70df2b934eb321337dbf1bc82b56d7d6f454ba82f87b",
+    "MaskAgreement": "8ea0783a73708d536bb7a51a516a7386108482a87b48b282f0bb62162841c292",
+    "ScaleSum": "a7949662d7368d9522a0588425b6b1047e35424b47c4fe8dc837cd7e73e87893",
+    "AssemblyAudit": "0ab5d5e86275590f1db06dd08f583f989cbd7bb339b7974d99deb79f33e9d516"
+  },
+  "essential_entries": [
+    "PaperI.ShellAssembly.actual_roster_subdivision",
+    "PaperI.ShellAssembly.Chart.roster_table",
+    "PaperI.ShellAssembly.Chart.sheet_speed",
+    "PaperI.ShellAssembly.Chart.mask_agreement",
+    "PaperI.ShellAssembly.Atlas.agreement",
+    "PaperI.ShellAssembly.Arc.restricted_cut",
+    "PaperI.ShellAssembly.Arc.cut_interval",
+    "PaperI.ShellAssembly.Arc.realize",
+    "PaperI.ShellAssembly.Arc.stop_spec",
+    "PaperI.ShellAssembly.Arc.actual_counts",
+    "PaperI.ShellAssembly.Arc.physical",
+    "PaperI.ShellAssembly.Atlas.owner_meas",
+    "PaperI.ShellAssembly.Atlas.owner_unique",
+    "PaperI.ShellAssembly.Atlas.original",
+    "PaperI.ShellAssembly.Atlas.total",
+    "PaperI.ShellAssembly.Atlas.physical",
+    "PaperI.ShellAssembly.Atlas.scale_sum"
+  ],
+  "audit": [
+    "public entries = 242",
+    "rechecked project bodies = 1127",
+    "transitive declarations scanned = 41523",
+    "allowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+  ]
+}

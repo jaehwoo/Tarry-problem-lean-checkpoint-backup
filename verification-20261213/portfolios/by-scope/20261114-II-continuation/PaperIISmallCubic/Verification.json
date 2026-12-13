@@ -1,0 +1,17 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIISmallCubic",
+  "source_sha256": "fe43ab3731843c8f870de15905758f0962e835e122aeeb67d85efbc72cc13259",
+  "entrypoints": [
+    "PaperII.SmallCubic.small_cubic_tensor_and_small_linear_product",
+    "PaperII.SmallCubic.small_cubic_tensor_and_linear_product"
+  ],
+  "inherited_imports": 43,
+  "fresh_matching_products": {
+    "PaperILean/PaperIISmallCubic.olean": "e00d09f11d652436814818a680c381dbf89e3ec51c3da4bdd024e7b77861e6de",
+    "PaperILean/PaperIISmallCubic.ilean": "9aed6659928b1548d68b6f5935e154f9a447e5fe196872b7475a07afe13fad96"
+  },
+  "mathematical_declarations": 60,
+  "compiler_runtime_entries_pending_separate_review": 58,
+  "compiler_runtime_payload_sha256": "3aca6dcf83640f540678eb2185efaef2da1a615602bdd3e5fd4efe233a4a487b"
+}

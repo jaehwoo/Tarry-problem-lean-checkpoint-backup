@@ -1,0 +1,17 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIEndpointRangesWhole",
+  "source_sha256": "f383943997254f1e752ef48c6be39a5c0efc4db7908db9bf247b5433acd63a29",
+  "entrypoints": [
+    "PaperII.EndpointRangesWhole.endpoint_ranges_and_prepared_centerline_jets",
+    "PaperII.EndpointRangesWhole.recenteredSeed_frame_coordinates"
+  ],
+  "inherited_imports": 50,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIEndpointRangesWhole.olean": "3fdf40816209aa018162eb9f46c7a59bfa8e40c7ceca6801dd1cacbd20675c57",
+    "PaperILean/PaperIIEndpointRangesWhole.ilean": "59de729f793bcc568676c78185ca22f570e034b521b825817d57edd056e0310a"
+  },
+  "mathematical_declarations": 38,
+  "compiler_runtime_entries_pending_separate_review": 12,
+  "compiler_runtime_payload_sha256": "d73515cf04e55b4c5a35fe0e0bf7be0378a5071ddbf77c091dc4abf6f1b4f64e"
+}

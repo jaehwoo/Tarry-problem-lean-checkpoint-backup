@@ -1,0 +1,22 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIEndpointRanges",
+  "source_sha256": "c3caa285f52827c803012e4b6b9c27c8853cb40ed43fe97400c706c912575528",
+  "entrypoints": [
+    "PaperII.EndpointRanges.horizontal_bridge_slope",
+    "PaperII.EndpointRanges.reference_ribbon_ranges",
+    "PaperII.EndpointRanges.bounded_right_tangential_ranges",
+    "PaperII.EndpointRanges.fixed_frame_candidate_area",
+    "PaperII.EndpointRanges.prepared_centerline_intersection",
+    "PaperII.EndpointRanges.recenteredSeed_first",
+    "PaperII.EndpointRanges.recenteredSeed_higher"
+  ],
+  "inherited_imports": 44,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIEndpointRanges.olean": "7e254dbf9ef949755a19de4fe32887423042a071c04eea726f9925cd7a3d5d00",
+    "PaperILean/PaperIIEndpointRanges.ilean": "a6fb4d33ac8e8915ec55c118a03ca06e90ad49a0a9d9728ac2f1d2220ab30c32"
+  },
+  "mathematical_declarations": 23,
+  "compiler_runtime_entries_pending_separate_review": 13,
+  "compiler_runtime_payload_sha256": "8ee4ebf3e7020884520ffb9eaed89a3cd4f79bff632ca3154bab5f4241d11c50"
+}

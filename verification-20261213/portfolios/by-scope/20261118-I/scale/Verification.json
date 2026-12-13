@@ -1,0 +1,37 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module_order": [
+    "PaperILean.Nov18CollarVolumePowers"
+  ],
+  "source_sha256": {
+    "PaperILean.Nov18CollarVolumePowers": "f2fc4b68a5081f9d953e16a55cae266b292793804e19e523ab0892c9f025448b"
+  },
+  "fresh_matching_products": {
+    "PaperILean/Nov18CollarVolumePowers.olean": "5b38fdf904b45ba7fc695aa49acb8a4be348e68753c348f760dc5045a976fe74",
+    "PaperILean/Nov18CollarVolumePowers.ilean": "ecff7785d4734a798843469a9650ad3a740259402b605ee703db6d5ccf0c17e6"
+  },
+  "integration_direct_imports": [
+    "PaperILean.Nov18CollarVolumePowers"
+  ],
+  "dependency_inventory_sha256": "0bdda025d53b05b988a2060ee0edee53c1ae19a89ee4b68f8e570090b187899a",
+  "mathlib_overlay_inventory_sha256": "78bf0d5d0a6447ad10bae8d36d332a4b80b026ce7a375c4bb6b67cfabd31adb2",
+  "mathematical_declarations": 5,
+  "structural_declarations": 0,
+  "inductives": {},
+  "structural_receipt_sha256": null,
+  "compiler_runtime_entries": 0,
+  "compiler_runtime_payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "repeat_module_attributions": [],
+  "endpoint_axioms": {
+    "PaperI.CollarVolume.collar_volume_powers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.CollarVolume.collar_beta_formula_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

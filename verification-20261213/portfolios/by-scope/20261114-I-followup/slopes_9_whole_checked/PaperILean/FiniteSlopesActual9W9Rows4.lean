@@ -1,0 +1,76 @@
+import PaperILean.FiniteSlopesActual9W9Data
+
+namespace PaperI.FiniteSlopes.Block9W9
+open DetCertificate
+
+theorem actual_row_4 (j : Fin n) :
+    same (input 4 j) (entryCoeffs (actualRows.getD 4 (0,0,0))
+      (actualCols.getD j.val (0,0,0))) = true := by
+  fin_cases j
+  · exact (show same (input 4 0) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 0 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 1) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 1 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 2) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 2 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 3) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 3 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 4) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 4 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 5) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 5 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 6) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 6 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 7) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 7 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 8) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 8 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 9) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 9 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 10) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 10 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 11) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 11 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 12) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 12 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 13) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 13 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 14) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 14 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 15) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 15 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 16) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 16 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 17) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 17 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 18) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 18 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 19) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 19 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 20) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 20 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 21) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 21 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 22) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 22 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 23) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 23 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 24) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 24 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 25) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 25 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 26) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 26 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 27) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 27 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 28) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 28 (0,0,0))) = true from rfl)
+  · exact (show same (input 4 29) (entryCoeffs (actualRows.getD 4 (0,0,0)) (actualCols.getD 29 (0,0,0))) = true from rfl)
+
+theorem actual_row_5 (j : Fin n) :
+    same (input 5 j) (entryCoeffs (actualRows.getD 5 (0,0,0))
+      (actualCols.getD j.val (0,0,0))) = true := by
+  fin_cases j
+  · exact (show same (input 5 0) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 0 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 1) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 1 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 2) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 2 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 3) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 3 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 4) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 4 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 5) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 5 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 6) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 6 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 7) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 7 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 8) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 8 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 9) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 9 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 10) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 10 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 11) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 11 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 12) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 12 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 13) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 13 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 14) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 14 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 15) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 15 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 16) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 16 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 17) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 17 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 18) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 18 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 19) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 19 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 20) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 20 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 21) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 21 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 22) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 22 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 23) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 23 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 24) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 24 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 25) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 25 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 26) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 26 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 27) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 27 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 28) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 28 (0,0,0))) = true from rfl)
+  · exact (show same (input 5 29) (entryCoeffs (actualRows.getD 5 (0,0,0)) (actualCols.getD 29 (0,0,0))) = true from rfl)
+
+end PaperI.FiniteSlopes.Block9W9

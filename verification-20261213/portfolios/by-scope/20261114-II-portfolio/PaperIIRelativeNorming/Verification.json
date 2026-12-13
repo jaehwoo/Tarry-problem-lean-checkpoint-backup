@@ -1,0 +1,16 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIRelativeNorming",
+  "source_sha256": "ad8934840741dc8ef2041a797da4a3e0e1e848a4b6225aa4424e29523c97fda2",
+  "entrypoints": [
+    "PaperII.RelativeNorming.relative_norming_on_complex_box"
+  ],
+  "inherited_imports": 34,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIRelativeNorming.olean": "d50f400c6eea64f52780ce2f796d50e35a861c007980d0d23421a3df8f82ad51",
+    "PaperILean/PaperIIRelativeNorming.ilean": "650162a0efe36d5a3bac9637b8457916f8e20e2a0a7365a15ec9a4d013055cf0"
+  },
+  "mathematical_declarations": 43,
+  "compiler_runtime_entries_pending_separate_review": 8,
+  "compiler_runtime_payload_sha256": "dd54784476432ec39e23d103b7ef120310fa40d0aea4c90a8f0bc16d3a5aebc6"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module_order": [
+    "PaperILean.Nov18CollarGraphTransport",
+    "PaperILean.Nov18CollarMap",
+    "PaperILean.Nov18CollarGraphRanges"
+  ],
+  "source_sha256": {
+    "PaperILean.Nov18CollarGraphRanges": "7b1d47e553075c81ce730b5d3cfd47ef5cc9a5562381178f384e09a05818f670",
+    "PaperILean.Nov18CollarGraphTransport": "fd9c5d239da0fdc063a571a983f185c3e92754a29a1e72658be0e4824bddccd3",
+    "PaperILean.Nov18CollarMap": "ac5c21e9179151d9385167772bb23bcc317adf81d27dfea2cfa6b1f34480d5c9"
+  },
+  "fresh_matching_products": {
+    "PaperILean/Nov18CollarGraphTransport.olean": "3112809c5280144b7f8681f3a55e9db9863b7c4103bde5397e40d56a0331bdd9",
+    "PaperILean/Nov18CollarGraphTransport.ilean": "4055003c2be9642653d03b3df08dd40d1264676382cf890eed752054f50e98de",
+    "PaperILean/Nov18CollarMap.olean": "2090600415d28d5c1120ebff403d2fb204b9fe4821f05769901fcadf696c6929",
+    "PaperILean/Nov18CollarMap.ilean": "6887e9d568c4e22e87c4a41b304d86cc83b158c75a840c63302b7c922f156658",
+    "PaperILean/Nov18CollarGraphRanges.olean": "ce798b923f8b8cc5adf764c4e0615a771198138badbd6b7ff6f4c1db4cbe01b9",
+    "PaperILean/Nov18CollarGraphRanges.ilean": "80d2f09c7f16529976d27de8512b728b38de4475d8ff967376d32c3529cc913c"
+  },
+  "integration_direct_imports": [
+    "PaperILean.Nov18CollarGraphTransport",
+    "PaperILean.Nov18CollarMap",
+    "PaperILean.Nov18CollarGraphRanges"
+  ],
+  "dependency_inventory_sha256": "8a2fb84d672b041c3eb7e65e91cf07c8baf6470bf74f3b05f7f55a2cd247563e",
+  "mathlib_overlay_inventory_sha256": "78bf0d5d0a6447ad10bae8d36d332a4b80b026ce7a375c4bb6b67cfabd31adb2",
+  "mathematical_declarations": 70,
+  "structural_declarations": 0,
+  "inductives": {},
+  "structural_receipt_sha256": null,
+  "compiler_runtime_entries": 13,
+  "compiler_runtime_payload_sha256": "98a57507e8bd9522910a7f823cf65f9fbae38c8ad8cc212ddf4981448aa6175d",
+  "repeat_module_attributions": [],
+  "endpoint_axioms": {
+    "PaperI.CollarGraph.restoreQuadratic_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.CollarGraph.restoreQuadratic_det": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.CollarGraph.spatialJet_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.CollarGraph.restoreQuadratic_other": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.CollarGraph.base_native_graph_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.CollarGraph.lifted_native_graph_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

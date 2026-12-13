@@ -1,0 +1,19 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIRelativeSeedGridsWhole",
+  "source_sha256": "1c73008ebcf2d3b6778100695b51454d0733c3cadf2a9cac30ea28a0af557571",
+  "entrypoints": [
+    "PaperII.RelativeSeedGridsWhole.fixed_relative_endpoint_seed_grids",
+    "PaperII.RelativeSeedGridsWhole.chart_rows_fixed_by_seed_and_phase",
+    "PaperII.RelativeSeedGridsWhole.coefficient_outputs_readout",
+    "PaperII.RelativeSeedGridsWhole.rounded_slope_and_quadratic_ranges"
+  ],
+  "inherited_imports": 51,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIRelativeSeedGridsWhole.olean": "c3b85ebb5a0ef225554de0897103d4336ff7d7176c829accb73aac74066b5339",
+    "PaperILean/PaperIIRelativeSeedGridsWhole.ilean": "742e5d98e080275a24ed7a83929a03b76569e874edabe15be60034a6ffc4d2bd"
+  },
+  "mathematical_declarations": 116,
+  "compiler_runtime_entries_pending_separate_review": 74,
+  "compiler_runtime_payload_sha256": "852028f8ef3afbdc00557919c3577f9bb0c0e2f0508e47983428501ce16329fc"
+}

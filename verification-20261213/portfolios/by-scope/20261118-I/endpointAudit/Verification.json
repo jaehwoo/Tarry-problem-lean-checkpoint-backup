@@ -1,0 +1,55 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module_order": [
+    "PaperILean.Nov18CollarEndpoint",
+    "PaperILean.Nov18CollarGoodEndpoint"
+  ],
+  "source_sha256": {
+    "PaperILean.Nov18CollarEndpoint": "9c8ca146f43b64fdd9c96b9825c256f7480709d24a96db514002f0f525162a78",
+    "PaperILean.Nov18CollarGoodEndpoint": "59c37235d6a59753bea72a6dd87939a9208f2dcb8fcf2caef1bb4cb903c58ec5"
+  },
+  "fresh_matching_products": {
+    "PaperILean/Nov18CollarEndpoint.olean": "3cef3797bc72a7e8f474531162a7a9d137182630373a091011383e1df4010ba3",
+    "PaperILean/Nov18CollarEndpoint.ilean": "8ea75219e82f72a04df3f989a5f2d86caacbfad6127e02be7160ef03bcc392c0",
+    "PaperILean/Nov18CollarGoodEndpoint.olean": "5e98e399c3108a4bbf2206098c7379cd121d97e45a5630b1252379a81bce2aa9",
+    "PaperILean/Nov18CollarGoodEndpoint.ilean": "2beff775cdb72d4d6b711f4d160a78b736e99ecb14d0b5808e0842fb9772a82b"
+  },
+  "integration_direct_imports": [
+    "PaperILean.Nov18CollarEndpoint",
+    "PaperILean.Nov18CollarGoodEndpoint"
+  ],
+  "dependency_inventory_sha256": "8a2fb84d672b041c3eb7e65e91cf07c8baf6470bf74f3b05f7f55a2cd247563e",
+  "mathlib_overlay_inventory_sha256": "78bf0d5d0a6447ad10bae8d36d332a4b80b026ce7a375c4bb6b67cfabd31adb2",
+  "mathematical_declarations": 53,
+  "structural_declarations": 6,
+  "inductives": [
+    "PaperI.CollarH3.PhysicalEndpoint",
+    "PaperI.CollarH3.NullSheetData"
+  ],
+  "structural_receipt_sha256": "3117fc03f1dd1b4bf4456469f5fd5cd61f34024536584388200e36b256b087e9",
+  "compiler_runtime_entries": 0,
+  "compiler_runtime_payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "repeat_module_attributions": [],
+  "endpoint_axioms": {
+    "PaperI.CollarH3.physical_endpoint_at_anchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.CollarH3.parabolic_good_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.CollarH3.PhysicalEndpoint.base_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.CollarH3.PhysicalEndpoint.lifted_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

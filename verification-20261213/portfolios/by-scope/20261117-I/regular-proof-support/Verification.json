@@ -1,0 +1,46 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module_order": [
+    "PaperILean.RegularOriginalSlice",
+    "PaperILean.RegularSampleLevels"
+  ],
+  "source_sha256": {
+    "PaperILean.RegularOriginalSlice": "120d9e26127c532f7bb3c53ff715871b69bcec60370f5559e0732e7e2e897863",
+    "PaperILean.RegularSampleLevels": "338c5bcd4d523d22bd3eeea961245ce959c8342e036fff5cfada1d7eeb08c6e4"
+  },
+  "fresh_matching_products": {
+    "PaperILean/RegularOriginalSlice.olean": "252e03cedb3f1967763c5ec399c3ebf159a9416efd0a308fa1976a0566c68a38",
+    "PaperILean/RegularOriginalSlice.ilean": "5682ba27dcdf747be061010ac2e4d9bf52d78b4f920793e127442aaf22d9988b",
+    "PaperILean/RegularSampleLevels.olean": "d84f4ddf31cc660201d5c1c7357b0da37ec4e8c6398e496a3dc6a8d2d5f27c57",
+    "PaperILean/RegularSampleLevels.ilean": "69c97bab877a4f8854e645e553936ee3a468d74bf21655c38fbb39425bafc827"
+  },
+  "integration_direct_imports": [
+    "PaperILean.RegularOriginalSlice",
+    "PaperILean.RegularSampleLevels"
+  ],
+  "dependency_inventory_sha256": "b20cdd5fe353b27270c7ae9d9448a9af56eac56ee0b76e1e5ab468913d6cc64e",
+  "mathematical_declarations": 17,
+  "structural_declarations": 0,
+  "inductives": {},
+  "structural_receipt_sha256": null,
+  "compiler_runtime_entries": 3,
+  "compiler_runtime_payload_sha256": "2146b0c549c073f9f972bf1a26ed889a0d564ad5727ba552ea70cdceb36fc0ce",
+  "repeat_module_attributions": [],
+  "endpoint_axioms": {
+    "PaperI.RegularOriginalSlice.fixed_slice_rounding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.RegularSampleLevels.fixed_levels_of_positive_derivative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperI.RegularSampleLevels.frozen_location_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+import PaperILean.FiniteSlopesBlock8W3Rows0
+
+namespace PaperI.FiniteSlopes.Block8W3
+open DetCertificate
+
+private theorem nonzero_diagonal : same (diagProd diagonal) [] = false := by decide
+
+private theorem products : same (mul (diagProd diagonal) (scale (swapSign r * swapSign c) factor))
+    (mul (diagProd (fun i => sparseEntry (lower i) i)) (diagProd (fun i => upper i i))) = true := by decide
+
+private theorem is_lower (i j : Fin n) (h : i < j) : same (sparseEntry (lower i) j) [] = true := by
+  have test : ∀ i j : Fin n, i < j → same (sparseEntry (lower i) j) [] = true := by decide
+  exact test i j h
+
+private theorem is_upper (i j : Fin n) (h : j < i) : same (upper i j) [] = true := by
+  have test : ∀ i j : Fin n, j < i → same (upper i j) [] = true := by decide
+  exact test i j h
+
+private theorem entries (i : Fin n) : ∀ j, entryCheck i j = true := by
+  fin_cases i
+  · exact row_0
+  · exact row_1
+  · exact row_2
+  · exact row_3
+  · exact row_4
+  · exact row_5
+
+theorem determinant : (matrix input).det = decode factor :=
+  det_of_scaled_LU input upper lower factor diagonal r c
+    nonzero_diagonal is_lower is_upper (fun i j => entries i j) products
+
+#print axioms determinant
+
+end PaperI.FiniteSlopes.Block8W3

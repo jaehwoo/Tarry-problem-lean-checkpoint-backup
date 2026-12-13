@@ -1,0 +1,17 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIICubicThresholds",
+  "source_sha256": "c60089ad6f8e108a2fe64648c9c2a6e068a2cd7169e62b3db41f2c550b2af6eb",
+  "entrypoints": [
+    "PaperII.CubicThresholds.polynomial_dependence_on_thresholds"
+  ],
+  "inherited_imports": 50,
+  "fresh_matching_products": {
+    "PaperILean/PaperIICubicThresholds.olean": "34522b7021b1bd670111ef1c0bd19d33c8e9f78d32916e51dbc7a75904004327",
+    "PaperILean/PaperIICubicThresholds.ilean": "4701f9683a9a6b8a3e9a9112494f9398894558d204aba1373f0d9410240ed05c"
+  },
+  "mathematical_declarations": 220,
+  "compiler_runtime_entries_pending_separate_review": 284,
+  "compiler_runtime_payload_sha256": "57b9d9ecd31b6658612c5ef7e572a7262545a9479b7292b64147c931fbf8bfcd",
+  "runtime_full_print_log_sha256": "b897c9fe0eb87b2cb090a0472802140d9083751651ecbb9465eb2813ceaf935d"
+}

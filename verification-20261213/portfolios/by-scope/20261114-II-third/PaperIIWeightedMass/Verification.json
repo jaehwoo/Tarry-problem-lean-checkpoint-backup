@@ -1,0 +1,16 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIWeightedMass",
+  "source_sha256": "558f012d820cff87a8aa07823dc397d14d7a97b959c722adec576e81e778959c",
+  "entrypoints": [
+    "PaperII.WeightedMass.weighted_mass_bound"
+  ],
+  "inherited_imports": 49,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIWeightedMass.olean": "2cc59e9bb968aa877c01ce84449a1ed0f708a58547470153892da04ef67f2d02",
+    "PaperILean/PaperIIWeightedMass.ilean": "12369a2295740c2b04af269a8d2aaa499895b07700d4854eec81f613a4c62cdb"
+  },
+  "mathematical_declarations": 36,
+  "compiler_runtime_entries_pending_separate_review": 23,
+  "compiler_runtime_payload_sha256": "99e5333da4ab5bdc5edaaf19fdc275eeefa0f3e6a88cdade691aa37cbc61bbeb"
+}

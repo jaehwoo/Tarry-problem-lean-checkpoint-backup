@@ -1,0 +1,44 @@
+import PaperILean.FiniteSlopesRoot8Data
+
+namespace PaperI.FiniteSlopes.Root8
+open Polynomial DetCertificate RootCertificate
+open scoped BigOperators
+
+theorem separable_13 : (factor 13).Separable := by
+  apply separable_of_check (s := [528, -48, 648]) (t := [-17, -267, 12, -162]) (c := 392)
+  · decide
+  · rfl
+
+theorem coprime_row_13 (j : Fin n) (h : 13 < j.val) : IsCoprime (factor 13) (factor j) := by
+  fin_cases j
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · exact (False.elim (by simpa using h))
+  · apply bezout (s := [694602016183, -3103284431180, -3102801444785, 26826801022700, -30396408469450, -9810042277300]) (t := [1372195031237, 5779638489138, 347861389518, 3531615219828]) (c := 2066797047420)
+    · decide
+    · rfl
+  · apply bezout (s := [65681674109279, -927770228107315, 900135020644895, -7223813652994400, 6997815489999775, -4351955994525650]) (t := [9917313376960, 372564895102203, -24165334193724, 223814879718462]) (c := 75598987486239)
+    · decide
+    · rfl
+  · apply bezout (s := [381154085065792381, -6293505171455467224, -54013236426976518300, -187994610288686354720, -123002641185991914900, -87860224202331184800, 21559210864031209600]) (t := [-62641481354285504, -1051820643529135536, 47707515806880384, -633576809065406976]) (c := 443795566420077885)
+    · decide
+    · rfl
+  · apply bezout (s := [2265050476431668581, -11112651567634229288, 24388491497966460112, -31588436063578878140, 8255267989455764860, -30437416093713070400, 297327269481436501900, -301658017565860335800, 33569072585766166000]) (t := [-2991710813140832708, -19917645074448375012, -166908854172656952, -12084866130875819760]) (c := 5256761289572501289)
+    · decide
+    · rfl
+  · apply bezout (s := [13494343110680151373325, -24670413404540653776300, -565119948496553341074000, 8435257917979505181711000, -17417345606875910381467500, 28266259343509295450167500, -735028473097027791202500, 11734951392778060658475000, -50683283745147693247950000, 7003161972000845167750000]) (t := [17266188367206534253756, -169615273316933228479080, 23920559152441589861280, -100845532396812170415600]) (c := 30760531477886685627081)
+    · decide
+    · rfl
+
+end PaperI.FiniteSlopes.Root8

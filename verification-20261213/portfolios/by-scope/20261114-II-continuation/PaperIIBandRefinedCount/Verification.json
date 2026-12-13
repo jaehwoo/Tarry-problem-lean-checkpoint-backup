@@ -1,0 +1,17 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIBandRefinedCount",
+  "source_sha256": "f5cc70038a7b908ffa890a97f71415b9397f484a84bd92badd8e3228ac7feb5d",
+  "entrypoints": [
+    "PaperII.BandRefinedCount.band_refined_anchored_count",
+    "PaperII.BandRefinedCount.uniform_band_tail"
+  ],
+  "inherited_imports": 43,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIBandRefinedCount.olean": "8873071b0f568fd626811bc456667a4d3506139d3154dd11b2fb13c81efdfd85",
+    "PaperILean/PaperIIBandRefinedCount.ilean": "bed47febc8f08b0c6e162256e77322ffbb26840d82dc850192f0fca04c0e15ee"
+  },
+  "mathematical_declarations": 31,
+  "compiler_runtime_entries_pending_separate_review": 16,
+  "compiler_runtime_payload_sha256": "7b00d47e043b27019814325606fec4084cb0b8bbc38e38950630a9a30fd91215"
+}

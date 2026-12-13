@@ -1,0 +1,17 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module": "PaperILean.PaperIIInflectionScalars",
+  "source_sha256": "3b0aab32505468f93de3ecd0b6f4868af67710af0e1005baa7e5e2abc4812c4e",
+  "entrypoints": [
+    "PaperII.InflectionScalars.bounds_two_inflection_scalars",
+    "PaperII.InflectionScalars.original_rows"
+  ],
+  "inherited_imports": 34,
+  "fresh_matching_products": {
+    "PaperILean/PaperIIInflectionScalars.olean": "3ee29825218805dfbc4a2c5192be555dd0c15a22712f64fc2024b5728bbe5eac",
+    "PaperILean/PaperIIInflectionScalars.ilean": "0b415e2fca8dca1d04b477e6a98203332ed2dc419808a1cc1d7bc9d6a651952a"
+  },
+  "mathematical_declarations": 62,
+  "compiler_runtime_entries_pending_separate_review": 21,
+  "compiler_runtime_payload_sha256": "c0eb2f991916fbdcd648399e922d9b002bd22c8932f55f2a0e8c64b383092a31"
+}

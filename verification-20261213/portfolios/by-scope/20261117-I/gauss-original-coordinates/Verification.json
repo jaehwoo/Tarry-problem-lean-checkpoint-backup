@@ -1,0 +1,31 @@
+{
+  "status": "PASS_MATHEMATICAL_AUDIT",
+  "module_order": [
+    "PaperILean.Nov17GaussVolumeOriginalCoordinates"
+  ],
+  "source_sha256": {
+    "PaperILean.Nov17GaussVolumeOriginalCoordinates": "ab0db10ec67de56ccd576f56c00b411377a2cc986d000475442e4c26b36632b6"
+  },
+  "fresh_matching_products": {
+    "PaperILean/Nov17GaussVolumeOriginalCoordinates.olean": "450612ceef0922c33dfdf42165dc41afb204e63ead9830e8e1e17daadfc52d14",
+    "PaperILean/Nov17GaussVolumeOriginalCoordinates.ilean": "442962fe83fc9bdb10ac70acccbcafe195a297160df22c5540e74f00d1ee737e"
+  },
+  "integration_direct_imports": [
+    "PaperILean.Nov17GaussVolumeOriginalCoordinates"
+  ],
+  "dependency_inventory_sha256": "92e11284f5c44366e2298b0855a367ff8264e23861b509462d5d2c97f4e24b43",
+  "mathematical_declarations": 1,
+  "structural_declarations": 0,
+  "inductives": {},
+  "structural_receipt_sha256": null,
+  "compiler_runtime_entries": 0,
+  "compiler_runtime_payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "repeat_module_attributions": [],
+  "endpoint_axioms": {
+    "PaperI.GaussVolume.OriginalAssignedGaussVolume.original_coordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
