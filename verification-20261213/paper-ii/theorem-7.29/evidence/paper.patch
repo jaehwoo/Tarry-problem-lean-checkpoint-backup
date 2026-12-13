@@ -1,0 +1,69 @@
+diff --git a/Complete_Affine_Jets_II.tex b/Complete_Affine_Jets_II.tex
+index a43a1a4..7e717b7 100644
+--- a/Complete_Affine_Jets_II.tex
++++ b/Complete_Affine_Jets_II.tex
+@@ -4460,3 +4460,3 @@ For a corridor with $|\alpha|\le2h$, the cap length obeys the more explicit boun
+ 
+-\noindent\textup{(i)} Under the stated hypotheses, all assigned labels in $A$ have a coefficient-measurable assignment to at most
++\leavevmode\noindent\textup{(i)} Under the stated hypotheses, the original labels with relocated representatives in $A$ have a coefficient-measurable assignment to at most
+ \[
+@@ -4466,3 +4466,3 @@ pieces. Each piece has scales $L\ge W\ge P^{-C}M\ge1$, count at most $P^C\Lambda
+ 
+-\noindent\textup{(ii)} Every fixed frame assigned to that piece can be joined to its certificate through $E$ by a path of intrinsic length at most $P^CL$. In its original normalized coordinates the certificate therefore has endpoint ranges
++\noindent\textup{(ii)} For each label $j$ assigned to a piece, its relocated representative $\widehat g\in A$ can be joined to each point of the certificate by a path in $E$ of intrinsic length at most $P^CL$. In the original fixed frame $g_j$ the certificate has endpoint ranges
+ \[
+@@ -4481,3 +4481,3 @@ On a small-width component with \(|\alpha|\le1\), the seed's intrinsic length is
+ \]
+-The entries and inverse are bounded by powers of $P$, since $|Yd|\le P^C$ and $m$ is a fixed polynomial in $P$. On a small-width component with signed \(|\alpha|>1\), parameterize by the seed flux $ds=\alpha dz$, with orientation adjusted for its sign. Then $|dz/ds|\le1$, and the null collar of time width $c_Pm$ stays in $E$ and has coframe $J\,ds,dz/ds\,ds+dt$. Its area is comparable to $m$ times the seed's intrinsic length. A seed shorter than $m$ uses one balanced cap. Assign the whole original narrow corridor to its seed collar; labels need not lie inside the certificate. Their horizontal bridge to the seed has length at most $2w_*$, and subsequent seed travel has its stated intrinsic length. The area and boundary-length estimates below give the label count for this assignment. Only boundedly many such pieces occur.
++The entries and inverse are bounded by powers of $P$, since $|Yd|\le P^C$ and $m$ is a fixed polynomial in $P$. On a small-width component with signed \(|\alpha|>1\), parameterize by the seed flux $ds=\alpha dz$, with orientation adjusted for its sign. Then $|dz/ds|\le1$, and the null collar of time width $c_Pm$ stays in $E$ and has coframe $J\,ds,dz/ds\,ds+dt$. Its area is comparable to $m$ times the seed's intrinsic length. A seed shorter than $m$ uses one balanced cap. Assign the whole original narrow corridor to its seed collar; the relocated representatives need not lie inside the certificate. Their horizontal bridge to the seed has length at most $2w_*$, and subsequent seed travel has its stated intrinsic length. The area and boundary-length estimates below give the label count for this assignment. Only boundedly many such pieces occur.
+ 
+@@ -4491,3 +4491,3 @@ L_\gamma\ge C_Pw_0H/m\ge C_Pw_0,\qquad Hw_0\le c_PmL_\gamma.
+ \]
+-Assign the entire corridor to the fixed-width null collar of its entire midline, with scales $L\asymp_PL_\gamma$ and $W\asymp_Pm$. Its area is comparable to $mL_\gamma$. Every fixed frame reaches the midline by a horizontal path of length $O(w_0)\le O_P(L_\gamma)$, then travels along it and along a collar characteristic. The assignment includes anchors outside the collar image, with the path bounds just established. The fixed-width collar can be replaced by the algebraic parabolic collar proved below.
++Assign the entire corridor to the fixed-width null collar of its entire midline, with scales $L\asymp_PL_\gamma$ and $W\asymp_Pm$. Its area is comparable to $mL_\gamma$. Each relocated representative reaches the midline by a horizontal path of length $O(w_0)\le O_P(L_\gamma)$, then travels along it and along a collar characteristic. The assignment includes representatives outside the collar image, with the path bounds just established. The fixed-width collar can be replaced by the algebraic parabolic collar proved below.
+ 
+@@ -4503,3 +4503,3 @@ Lemma~\partIref{geo:bands-packing} gives the label count from the corridor area
+ 
+-Every path from the fixed frame to the certificate used above has intrinsic length at most $P^CL$: use its horizontal bridge, the appropriate part of its common seed, and its final contained transverse path. For a projection cap use first its flow of length less than $m$, then the horizontal cap. Along any such path $dd=u\theta+v\,dz$, so $|\Delta d|\le P^CL$. Normalize $d=0$ at the fixed frame. Integrating $dy=\theta+d\,dz$ gives $|\Delta z|\le P^CL$ and $|\Delta y|+|\Delta y-d\Delta z|\le P^CL^2$. This proves the endpoint assertions for every assigned fixed frame.
++Starting at $\widehat g$, follow the horizontal bridge, the seed and the transverse path in $E$. In a moderate corridor this costs $O_P(w_0+H+hH)=O_P(L)$, including the horizontal seed of length $O_P(w_0)$ for a rectangle or the flow time $O_P(w_0/h)=O_P(H)$ for a tube. For a cap use the projection flow of length less than $m$, the horizontal seed and the final characteristic. The collar bounds above likewise give total length $O_P(L)$. In the coordinates of $g_j$, the initial $|y|+|z|+|d|$ is at most $P^C$ by the bounded right comparison $\widehat g=g_j\circ k$ of Definition~\ref{def:relocated-band}. Integrating $\mathrm{d}d=u\theta+v\,\mathrm{d}z$ gives $|d|+|z|\lesssim_P L$ throughout the path. Integrating $\mathrm{d}y=\theta+d\,\mathrm{d}z$ then gives $|y|+|y-dz|\lesssim_P L^2$ since $L\ge1$.
+ 
+@@ -4526,3 +4526,3 @@ At an exact conditioned rank-four null model, $d=\gamma z$, hence $u=Yv=Zv=0$. Q
+ 
+-Apply Lemma~\partIref{geo:collar} with seed data $(a,b,D,V)=(\gamma_y,\gamma_z,d_\gamma,v_\gamma)$ and $b'=m$. Its Jacobian \partIeqref{geo:collar-jacobian}, containment and coframe estimates give the stated algebraic collar and bounded multiplicity. Since $\theta(\gamma_s)=1$ and $|m|\le1$, intrinsic seed length and flux length are comparable, giving the area claim. The collar remains at fixed polynomial intrinsic distance from the seed; concatenating with the anchor-relative paths constructed in the proof of Theorem~\ref{low:6:og:common-cover} preserves the anchor-relative endpoint ranges. Horizontal seeds have $m=0$ and satisfy the same argument.
++Apply Lemma~\partIref{geo:collar} with seed data $(a,b,D,V)=(\gamma_y,\gamma_z,d_\gamma,v_\gamma)$ and $b'=m$. Its Jacobian \partIeqref{geo:collar-jacobian}, containment and coframe estimates give the stated algebraic collar and bounded multiplicity. Since $\theta(\gamma_s)=1$ and $|m|\le1$, intrinsic seed length and flux length are comparable, giving the area claim. The collar remains at fixed polynomial intrinsic distance from the seed. Concatenation with the paths from the relocated representatives in Theorem~\ref{low:6:og:common-cover} preserves the endpoint ranges in the original frames. For caps, the initial projection flow is itself a polynomially bounded right comparison by Lemma~\ref{low:6:og:caps}. Horizontal seeds have $m=0$ and satisfy the same argument.
+ \end{proof}
+@@ -4540,3 +4540,3 @@ Suppose $v$ vanishes identically on the connected analytic critical/null branch
+ \begin{proof}
+-The identity $v\equiv0$ on the local model box continues along the connected analytic branch, so it is not a thin additional constraint on its outer admissible set. Lemma~\ref{low:6:r1:complex-box} supplies the prescribed interior set, with the rate bounds omitted from its semialgebraic model-box test. The compatibility equation $ZB=-2Bu+rv$ becomes $u=-\tfrac12Z\log|B|$. Hence the transverse flow Jacobian is exactly
++The identity $v\equiv0$ on the local model box continues along the connected analytic branch, so it is not a thin additional constraint on its outer admissible set. Lemma~\ref{low:6:r1:complex-box} supplies the prescribed interior set, with the rate bounds omitted from its semialgebraic model-box test. Here the normalized type C representative of Proposition~\ref{low:6:s36a:assignment} serves as $\widehat g$ without further relocation. The compatibility equation $ZB=-2Bu+rv$ becomes $u=-\tfrac12Z\log|B|$. Hence the transverse flow Jacobian is exactly
+ \[
+@@ -4751,3 +4751,3 @@ Consider a moderate corridor from Theorem~\ref{low:6:og:common-cover} with $H\ge
+ \begin{proof}
+-The full cell contains the ordinary ribbon $y=\gamma(z)+\tau$, $|\tau|<c_Pw_0$, over a fixed central fraction of the same $z$ interval. No characteristic parametrization is needed for this certificate. On a signed moderate band the upper cutoff gives $h\le P^C\max(1,w_0/m)\le P^CH$; the merged small-residual band satisfies the same bound. At every ribbon point,
++The full cell contains the ordinary ribbon $y=\gamma(z)+\tau$, $|\tau|<c_Pw_0$, over the full open $z$ interval since $w(z)\ge w_0$. Any end sections are assigned to caps as above. No characteristic parametrization is needed for this certificate. On a signed moderate band the upper cutoff gives $h\le P^C\max(1,w_0/m)\le P^CH$; the merged small-residual band satisfies the same bound. At every ribbon point,
+ \[
+@@ -4759,3 +4759,3 @@ Its dimensions therefore satisfy all scalar and atlas hypotheses of the horizont
+ 
+-An original representative outside the central ribbon first follows its horizontal bridge of length $O_P(w_0)$ to the midline. This bridge lies in the full admissible set and changes the slope by at most $P^Cw_0$. The subsequent seed interval has $z$ length $O(H)$ and residual $O_P(H)$. Thus the proof of Lemma~\ref{low:6:so36:endpoints} gives the same ranges $|d|\lesssim_PH^2$, $|y|+|y-dz|\lesssim_PH^3$, and $|z|\lesssim_PH$. The original bounded relocation only changes their constants. Hence the same fixed-frame coefficient--point incidence and seed nets apply to every assigned anchor. Applying Theorem~\ref{low:6:so36:count} proves the assertion.
++Each relocated representative reaches the midline at its own $z$ by a horizontal bridge of length $O(w_0)$ in the full admissible set. Thus the bounded right comparison from $g_j$ to $\widehat g$ and this bridge meet the hypothesis of Lemma~\ref{low:6:so36:endpoints} before derivative preparation. The same fixed-frame incidence and seed nets apply to every assigned anchor, so Theorem~\ref{low:6:so36:count} gives the assertion.
+ \end{proof}
+@@ -4937,3 +4937,3 @@ Apply Lemma~\partIref{geo:preparation} on the actual rectangle of dimensions $w,
+ 
+-\noindent\textup{(i)} There is a common set of endpoints of area at least $P^{-C}wH$ at which the following inequalities hold to every required fixed order:
++\leavevmode\noindent\textup{(i)} There is a common set of endpoints of area at least $P^{-C}wH$ at which the following inequalities hold to every required fixed order:
+ \begin{align}
+@@ -4954,3 +4954,3 @@ The actual identities are $\partial_\xi\phi=Y\phi$ and $\partial_\tau\phi=Z\phi+
+ 
+-Normalize the fixed frame's selected slope to zero. Its bounded right comparison changes only powers of $P$. The initial horizontal bridge changes $d$ by at most $P^Cw$. Along the midline,
++In the original fixed frame the relocated representative has $|y|+|f|+|d|\le P^C$ by the bounded right comparison. The initial horizontal bridge changes $d$ by at most $P^Cw$. Along the midline,
+ \[
+@@ -4958,3 +4958,3 @@ Normalize the fixed frame's selected slope to zero. Its bounded right comparison
+ \]
+-so its variation over the interval is at most $P^C(H+hH)$. Since $H<w$, this and the final horizontal bridge give $|d|\lesssim_P D_0$. Hence $|\Gamma'|\lesssim_P D_0$, and integration, together with the horizontal bridges, gives $|y|\lesssim_P D_0H$. The bound for $\eta=y-df$ follows immediately. These paths start from each fixed frame.
++so its variation over the interval is at most $P^C(H+hH)$. Since $H<w$, this and the final horizontal bridge give $|d|\lesssim_P D_0$. Hence $|\Gamma'|\lesssim_P D_0$, and integration, together with the horizontal bridges, gives $|y|\lesssim_P D_0H$. Only the midline changes $f$ along this path, so $|f|\lesssim_P H$ and $|\eta|=|y-df|\lesssim_P D_0H$.
+ 
+@@ -5086,3 +5086,3 @@ on the positive-rate pieces.
+ \begin{proof}
+-Theorem~\ref{low:6:r1:relocation} supplies either a buffered representative in a positive-rate band or an identically zero connected branch. Its polynomial right displacement retains the fixed frames and increases local packing only by a power of $P$. The fixed-format core in Section~\ref{low:6:og:cover} is defined using the full model-box test, so it contains these representatives and has the required outer buffer. The single-band transport estimate gives the Jacobian hypothesis on positive bands. Corollary~\ref{low:6:r1:zero-common} supplies that same hypothesis on the identically zero branch. Theorem~\ref{low:6:og:common-cover} now gives the common labels, count, finite multiplicity, and anchor-relative paths.
++Theorem~\ref{low:6:r1:relocation} supplies either a buffered representative in a positive-rate band or an identically zero connected branch. Its polynomial right displacement retains the fixed frames and increases local packing only by a power of $P$. The fixed-format core in Section~\ref{low:6:og:cover} is defined using the full model-box test, so it contains these representatives and has the required outer buffer. The single-band transport estimate gives the Jacobian hypothesis on positive bands. Corollary~\ref{low:6:r1:zero-common} supplies that same hypothesis on the identically zero branch. Theorem~\ref{low:6:og:common-cover} now gives the common labels, count, finite multiplicity, paths from the representatives, and endpoint ranges in the original frames.
+ 

@@ -1,0 +1,69 @@
+Audit.lean: OK
+Pieces.lean: OK
+Regression.lean: OK
+RelocatedPath.lean: OK
+lean-toolchain: OK
+mathlib.sha256: OK
+replay.sh: OK
+audit.py: OK
+lean-toolchain: OK
+lakefile.lean: OK
+lake-manifest.json: OK
+Mathlib.lean: OK
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+6caaee842e9495688c1567e78c0e68dbb96942aa
+Checking RelocatedPath.lean
+Checking Pieces.lean
+Checking Regression.lean
+'Tarry.PaperII.coframe_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regular.slope_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Arc.rate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Arc.len_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Arc.vert_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Arc.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Arc.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Arc.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Arc.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Route.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Route.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Route.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Via.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Via.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Via.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Via.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.horizontal_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Arc.of_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Arc.characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Midline.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.ribbon_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Midline.ribbon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Midline.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regular.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Relocated.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Route.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Midline.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Midline.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Midline.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.right_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.excluded_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Leg.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.cap_or_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.moderate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.cy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.cz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.czz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.null_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.abs_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.max_on_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.forbidden_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tarry.PaperII.Regression.original_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelocatedPath 33 theorems
+Pieces 3 theorems
+Regression 11 theorems
+Verified axiom inventory for 47 theorems.
+Union of axiom sets: Classical.choice, Quot.sound, propext

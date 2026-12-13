@@ -1,0 +1,48 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Host: Linux x86_64
+plausible: 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient: 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph: e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets: c4919189477c3221e6a204008998b0d724f49904
+aesop: 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq: fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries: f5d04a9c4973d401c8c92500711518f7c656f034
+Cli: 02dbd02bc00ec4916e99b04b2245b30200e200d0
+mathlib: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Project dependency: Paper_I_Collar_Lean_Replay.zip, SHA-256 38986e227e918049298bb32b6090f6fccfcd3e9de1f47f10a3d48cc876fefe5c, 1879 object hashes verified
+$ lean -DwarningAsError=true -o $BUILD/Obstruction.olean Obstruction.lean
+Exit status 0
+$ lean -DwarningAsError=true -o $BUILD/Corridor.olean Corridor.lean
+Exit status 0
+$ lean -DwarningAsError=true AuditCore.lean
+'PaperII.Corridor.abs_weighted_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.SegmentIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.seedJacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.JacobianOnContained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.JacobianOnContained.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.comparison_of_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.variation_of_seed_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.Tests.unit_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.Tests.unit_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.Tests.old_bound_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.Tests.old_bound_fails_for_any_backward_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PaperII.Corridor.Tests.corrected_backward_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.Tests.zero_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0
+$ lean -DwarningAsError=true -o $BUILD/ProjectBridge.olean ProjectBridge.lean
+Exit status 0
+$ lean -DwarningAsError=true -o $BUILD/ProjectTests.olean ProjectTests.lean
+Exit status 0
+$ lean -DwarningAsError=true AuditProject.lean
+'PaperII.Corridor.atHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.contained_seed_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.comparison_in_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.comparison_in_project_of_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.Tests.stationary_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.Tests.forward_application' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.Tests.backward_application' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Corridor.Tests.coincident_application' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0
+PASS. 21 new declarations audited in fresh builds.

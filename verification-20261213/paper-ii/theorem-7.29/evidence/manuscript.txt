@@ -1,0 +1,18 @@
+Source lines (preserved numbering): [4461, 4467, 4482, 4492, 4504, 4527, 4541, 4752, 4760, 4938, 4955, 4959, 5087]
+labels and equation aliases 482 unchanged
+equation 124 unchanged
+bracket displays 336 unchanged
+align and align* 10 unchanged
+environment sequence 942 unchanged
+Numbered AUX entries compared: 481
+Changed pages: [('low:6:so36:ribbon', ('7.23', '103'), ('7.23', '104')), ('low:6:so36:defect', ('7.24', '103'), ('7.24', '104'))]
+PDF: 119 pages and 36 bookmark entries
+Page text changes from local rebuild: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116]
+theorem.7.29 PDF destination: page 1 -> page 100
+theorem.7.44 PDF destination: page 1 -> page 111
+Pre-existing fallback destinations outside the two corrections: 35
+New fallback destinations: 0
+No undefined references or overfull boxes.
+original/Complete_Affine_Jets_II.tex c311fb675a2fb0473632d8f31632b53ae3356bac126546c42ef5f903c996827d
+edited/Complete_Affine_Jets_II.tex 897dc3774e845740a8139e6130bcd2e1189d5d931a361e5f96cca7731b224154
+edited/Complete_Affine_Jets_II.pdf 3420d6697baf748128efdcc0f15cc7604a8b48a8ff0129d1c991df5a6a38afc8
