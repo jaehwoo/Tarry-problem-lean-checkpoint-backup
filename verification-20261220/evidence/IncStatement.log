@@ -1,0 +1,2 @@
+'PaperI.Incidence.ChartInput.surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperI.Incidence.coefficient_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]

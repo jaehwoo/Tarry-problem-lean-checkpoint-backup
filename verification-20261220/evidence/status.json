@@ -1,0 +1,17 @@
+{
+  "batch_modules": 110,
+  "explicit_source_queries": 371,
+  "matching_rebuilds": 24,
+  "public_theorems": 448,
+  "loaded_prior_modules": 2782,
+  "lean": "4.19.0",
+  "allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "timeout_seconds": 180,
+  "audit": "All 110 source modules compiled. All 371 explicit source queries passed. Lean independently reproduced the complete 448-theorem roster, checked 876 batch bodies and scanned 84,053 declarations. Only propext, Quot.sound and Classical.choice occurred. Independent source rebuilds matched 24 modules. The remaining clean rebuilds, the full set of 448 individual axiom printouts and independent kernel replay of inherited bodies are incomplete. Several runs reached the 180-second limit under memory pressure.",
+  "batch_bodies": 876,
+  "transitive_declarations_scanned": 84053
+}

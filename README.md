@@ -1,3 +1,5 @@
+> **[Paper I · 20 December 2026](verification-20261220/)**. Lean verified Lemma 4.3 and Theorem 4.1 under the stated published inputs. Proposition 7.1 still requires a uniform family of null charts. Theorem 1.1 remains open in Lean.
+
 > [Lean verification records through December 13, 2026](verification-20261213/) include the November portfolios, Paper I shell replays and the Paper II corridor and Theorem 7.29(ii) checks. The main theorem remains open in Lean.
 
 > **Earlier checkpoint-import backup:** All 1,087 originals inventoried in that effort are saved. [Verified catalog and recovery report](checkpoint-import/updates/2026-10-24-all-checkpoints/BACKUP_STATUS.md). Historical checkpoints 72–75 remain unconfirmed.
