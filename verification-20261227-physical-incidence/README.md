@@ -25,7 +25,7 @@ lean -j1 -t0 -DElab.async=false Audit.lean
 
 The [source ZIP](Lean_Sources_Physical_Incidence_20261227.zip) in the repository contains sources, manifests, settings, logs, boundary tests and audit evidence.
 
-Use the pinned Linux x86-64 compiler and mathlib package builds. Set PORTFOLIO_LEAN to the executable and PORTFOLIO_PACKAGES to the packages directory. The full archive supplies the pinned baseline, runtime overrides and all project objects. A source-only run needs the matching baseline and upstream objects in baseline.json and runtime.json. Each output directory must be empty.
+Use the pinned Linux x86-64 compiler and mathlib package builds. Set PORTFOLIO_LEAN to the executable and PORTFOLIO_PACKAGES to the packages directory. The original compiled archive passed the object replay before a workspace restart. The 32 new compiled objects were lost in the restart. The public source ZIP retains the code, logs and audit evidence. The object-only command below requires all 216 matching project objects. For a new build, use the first and third commands. A source-only run needs the matching baseline and upstream objects in baseline.json and runtime.json. Each output directory must be empty.
 
 ```sh
 python3 -B replay.py --verify-only
