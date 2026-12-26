@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-26",
+  "parent": "c379ca42ae8194c65848d031277cc957a5582916",
+  "source": "d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5",
+  "modules": [
+    "MeshSelected",
+    "MeshBins",
+    "MeshJetWindow",
+    "MeshJetOrdered",
+    "MeshPrice",
+    "MeshEstimate",
+    "MeshMass",
+    "MeshJetCoordinates",
+    "MeshTwo",
+    "MeshCombine",
+    "MeshTotal",
+    "MeshAnnular",
+    "MeshCapArea",
+    "MeshCapBox",
+    "MeshGlobal",
+    "MeshSmooth",
+    "MeshCubic",
+    "MeshCapOrbit"
+  ],
+  "parents": 115,
+  "baseline": 401,
+  "runtime": 4264,
+  "overrides": 23,
+  "audit": [
+    "public entries = 69",
+    "rechecked portfolio bodies = 156",
+    "transitive declarations scanned = 57308",
+    "allowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+  ],
+  "verified": {
+    "II608–622": "PaperII.CubicSum.actual_resource",
+    "II639 geometry": "PaperII.CubicSum.active_poses",
+    "II641 addition": "PaperII.CubicSum.combined_incidence",
+    "II714 summation": "PaperII.CubicSum.global_of_annular",
+    "Supplement S506–525, S643": "PaperI.PlanarPacket.Projected.window_bound"
+  },
+  "under_published_inputs": {
+    "II639": "PaperII.CubicSum.two_regimes",
+    "II641": "PaperII.CubicSum.total_regime",
+    "II703–714 annular": "PaperII.CubicSum.cubic_annular",
+    "II714 global": "PaperII.CubicSum.cubic_smooth"
+  },
+  "inputs": [
+    "PublishedRealSemialgebraicity",
+    "PublishedCompactLojasiewicz"
+  ],
+  "conditional": {
+    "S506–525 and S643": "PaperI.PlanarPacket.Projected.volume_bound and window_bound use an explicit nonsingular fiber count, smoothness, a determinant lower bound and the corresponding window restrictions.",
+    "S645–673": "PaperI.PlanarPacket.Projected.coupled_from_fibers requires uniform projected nonsingular fiber bounds and the specified geometric data."
+  },
+  "remaining": [
+    "Establish the finite-order amplitude bound and apply the degree-three cube reduction at II716",
+    "Prove the required uniform nonsingular fiber counts on the rational charts of each lifted period",
+    "Finish the actual containing-window estimates, coupled overlap and packet reconstruction",
+    "Finish the other lower-degree arguments and main-theorem assembly"
+  ]
+}
