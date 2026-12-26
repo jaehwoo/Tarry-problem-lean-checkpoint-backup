@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-27",
+  "parent": "9a7593ead6a174648af1c24eb4b53bcf44289f67",
+  "source": "d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5",
+  "modules": [
+    "SharpTensor",
+    "SharpMovement",
+    "SharpCover",
+    "WindowMargin",
+    "WindowMid",
+    "WindowFrame",
+    "PhysicalCatalogue",
+    "PhysicalRawMeasure",
+    "PhysicalVolume",
+    "WindowCount",
+    "PacketPhysicalTail",
+    "PacketOwners",
+    "PacketSeries",
+    "PacketFamilies",
+    "PacketTrivial",
+    "WindowCatalogue",
+    "WindowLog",
+    "PhysicalTypes",
+    "PhysicalEstimates",
+    "WindowBounds",
+    "WindowTypes",
+    "WindowIdentity",
+    "PacketUniformTail",
+    "PacketUniform",
+    "PacketFamiliesUniform",
+    "PlanarDecomposition",
+    "GeneralOverlap",
+    "LowQuadratic",
+    "LowDegrees",
+    "LowMargins",
+    "LowPhysical"
+  ],
+  "parents": 153,
+  "baseline": 515,
+  "runtime": 4265,
+  "overrides": 24,
+  "audit": [
+    "public entries = 79",
+    "rechecked portfolio bodies = 255",
+    "transitive declarations scanned = 60822",
+    "allowed axioms encountered = #[Classical.choice, propext, Quot.sound]"
+  ],
+  "verified": {
+    "II5116–5136": "PaperII.LowDegrees.eta_exists",
+    "II5181–5185": "PaperII.LowDegrees.quartic_powers",
+    "II593": "PaperII.Adaptive.sharp_adaptive_partition",
+    "S607–617": "PaperI.PlanarPacket.Projected.cell_midpoint",
+    "S643–673": "PaperI.PlanarPacket.Projected.uniform_buffer",
+    "S694–718": "PaperI.PlanarPacket.Retained.packet_families_uniform",
+    "S711–720": "PaperI.PlanarPacket.Projected.type_reconstruction",
+    "S132 volume": "PaperI.PlanarPacket.Projected.type_volume",
+    "S132 states": "PaperI.PlanarPacket.Projected.actual_state_count",
+    "S143–145": "PaperI.PlanarPacket.Retained.packet_trivial"
+  },
+  "under_published_inputs": {
+    "II86–92, II5188 k=2,3": "PaperII.LowDegrees.two_three",
+    "S595–602": "PaperI.PlanarPacket.Projected.box_overlap",
+    "S595–674": "PaperI.PlanarPacket.Projected.window_overlap",
+    "S125 catalogue": "PaperI.PlanarPacket.Projected.catalogue_overlap",
+    "S132": "PaperI.PlanarPacket.Projected.window_bounds",
+    "S118–145": "PaperI.PlanarPacket.Projected.planar_decomposition"
+  },
+  "inputs": {
+    "planar": [
+      "PublishedRealSemialgebraicity",
+      "PublishedPrincipalMinorCriterion"
+    ],
+    "k=2": [
+      "PublishedMockenhauptQuadraticCube",
+      "PublishedDLMFMonomial"
+    ],
+    "k=3": [
+      "PublishedRealSemialgebraicity",
+      "PublishedCompactLojasiewicz",
+      "PublishedDLMFMonomial"
+    ]
+  },
+  "conditional": {
+    "II86–92": "PaperII.LowDegrees.two_thirteen_reduction",
+    "II5177–5188": "PaperII.LowDegrees.four_thirteen_reduction"
+  },
+  "condition": "At 4–13, supply source physical incidence on the same families with side loss q−36 at four, zero above four, and the published DLMF input for necessity.",
+  "remaining": [
+    "Complete the remaining degree 4–13 estimates and coefficient incidence in Paper II",
+    "Supply physical incidence on the constructed families to close the lower-degree theorem under the published inputs",
+    "Independent human review and final revision"
+  ]
+}
