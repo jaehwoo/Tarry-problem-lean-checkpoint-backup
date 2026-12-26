@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-27",
+  "title": "Paper II · Regular d-chart sampling and net costs",
+  "source": "d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5",
+  "prior_lean": "810422f5eb566f0566916fcba2cf1f47fdfc7c70",
+  "modules": [
+    "DChartData",
+    "DChartCost",
+    "DChartCondition",
+    "DNetUnion",
+    "DNetBox",
+    "DBandDisplacement",
+    "DBandSum",
+    "DBandTag",
+    "DBandVolume",
+    "DNetAnchor",
+    "DNetMoment",
+    "DSheetTail",
+    "DNetApplication",
+    "RowCertificate",
+    "DSampleData",
+    "DScaledLU",
+    "DSampleLink",
+    "DMinor",
+    "DStability",
+    "DTranslation",
+    "DNormalize",
+    "DPerturb",
+    "DSampled",
+    "DModelMoment",
+    "DLink0",
+    "DLink1",
+    "DLink2",
+    "DLink3",
+    "DLink4",
+    "DFrameCore",
+    "DFrames",
+    "DActual"
+  ],
+  "audit": [
+    "public entries = 216",
+    "rechecked portfolio bodies = 1664",
+    "transitive declarations scanned = 54798",
+    "allowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+  ],
+  "scope": "For the quartic coefficient space, Lean verifies the absolute determinants of the seven selected 34 × 34 maps at the stated model nodes. The input is ordered by degree and then lexicographically. All 238 rows are taken from Supplement 738–818. The L₄ and L₅ determinants allow independent sample translations. The largest sum of absolute diagonal exponents is 106, giving a uniform perturbation margin for signed conditioning.",
+  "table": [
+    {
+      "certificate": "L4",
+      "m": 4,
+      "extra_nets": 3,
+      "absolute_determinant": "531441/1024",
+      "output_sums": [
+        1,
+        31,
+        73
+      ]
+    },
+    {
+      "certificate": "Q3",
+      "m": 3,
+      "extra_nets": 2,
+      "absolute_determinant": "1925/867623536069632",
+      "output_sums": [
+        6,
+        20,
+        53
+      ]
+    },
+    {
+      "certificate": "P4",
+      "m": 4,
+      "extra_nets": 3,
+      "absolute_determinant": "18600435/64",
+      "output_sums": [
+        35,
+        4,
+        31
+      ]
+    },
+    {
+      "certificate": "M5",
+      "m": 5,
+      "extra_nets": 4,
+      "absolute_determinant": "15850845241344",
+      "output_sums": [
+        4,
+        11,
+        59
+      ]
+    },
+    {
+      "certificate": "L5",
+      "m": 5,
+      "extra_nets": 4,
+      "absolute_determinant": "9795520512",
+      "output_sums": [
+        11,
+        6,
+        88
+      ]
+    },
+    {
+      "certificate": "R4",
+      "m": 4,
+      "extra_nets": 3,
+      "absolute_determinant": "139314069504",
+      "output_sums": [
+        8,
+        11,
+        50
+      ]
+    },
+    {
+      "certificate": "Q4",
+      "m": 4,
+      "extra_nets": 3,
+      "absolute_determinant": "14105/248832",
+      "output_sums": [
+        11,
+        7,
+        54
+      ]
+    }
+  ],
+  "nets": "For fixed relative d levels and original widths (U,HU,HUW,H,HW,W), the net size per additional sample is bounded by (128B)⁶H³U³W³ for B,H,U,W ≥ 1. The common volume estimate charges exactly m−1 additional nets, hence two for Q₃, three for L₄, P₄, R₄, Q₄ and four for M₅, L₅. All nine cost rows follow. Polynomially bounded right changes give the two-sided complete Gram comparison, including identity replacement at the first sample. The mixed u < 1 branch keeps U = 1 and b width H.",
+  "sums": "Summing the displacement bands uses uw when u < 1 and the product is large. Bounded uw incurs only a logarithmic count in w. Given a sampling cover at every long level, the fixed-bin theorem for a selected subcollection of the prepared fine affine catalogue has weights bⱼᵖ vⱼ^(p−35) and loss d₂^(−(q−36)), where p > 38, η > 0 and q = (1+η)(p−1) < 38.",
+  "limits": "The determinant table and the net construction on the specified boxes are proved. The moment estimate uses the stated published inputs for the regular assignment and the geometric sampling cover for the exact RQ events. It assumes no lower bound for a determinant or bound on the coefficient volume. The full theorem at II790–801 remains open. No whole manuscript result is promoted here.",
+  "method": "All 32 modules compiled using Lean 4.19.0. The 98 explicit axiom checks found 2 results with no axioms and 96 using only standard Lean axioms. The kernel audit covers the public results and their transitive mathematical dependencies, with local terms rechecked against their types. An independent rational expansion and Bareiss elimination check the grouped signs. The prior pinned objects were reused.",
+  "correspondence": {
+    "II816–835, S738–818": [
+      "DSampleData.literalRows",
+      "DMinor.minor_map",
+      "DActual.table",
+      "DTranslation.linear_translation"
+    ],
+    "II837": [
+      "DStability.model_neighborhood_from_table",
+      "DPerturb.perturbed",
+      "DNormalize.normal_minor"
+    ],
+    "II839–845": [
+      "DFrameCore.moved_gram",
+      "DFrameCore.section_levels",
+      "DNetBox.DSheet.realize",
+      "DNetUnion.volume_common"
+    ],
+    "II845–861": [
+      "DChartCost.Row.gain_exact",
+      "DChartCondition.anchored_fits"
+    ],
+    "II866–870": [
+      "DBandSum.band_log",
+      "DBandVolume.price_sum",
+      "DSampled.sampling_to_sheets",
+      "DActual.regular_d_from_sampling",
+      "DActual.regular_d_from_frames"
+    ]
+  },
+  "remaining": [
+    "Prove SamplingCover on every long d-assigned RQ event from the stopped rates and section geometry. Choose the fractions and bounded tags, control the normalized sample error, and verify the windows, box bounds and actual frame changes on the same samples",
+    "Apply the resulting bound to all regular d slots and complete the physical summation at II801 and II870",
+    "Continue the other quartic charts, surface estimates, remaining degrees and final assembly"
+  ],
+  "checks": "No manuscript error was identified in the selected tables. The grouped signs differ for L4, P4, M5 and Q4 as permitted at II818 and S740. Human review is pending."
+}
