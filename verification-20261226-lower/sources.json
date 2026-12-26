@@ -1,0 +1,26 @@
+{
+  "II.tex": {
+    "public_url": "https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/5acce5abdae9d78599684a3a58b3a88cd7943b77/Complete_Affine_Jets_II.tex",
+    "sha256": "14a5105234fe02a53c3dee42dc577ba7764500ee753ab2151f51ab9390c3f42b",
+    "sha256_line_ranges": {
+      "487-504": "2aefaf4dfcdba2ff0934b9465511a401be076ec4338a13c76f78f5d7a82a5ed0",
+      "506-524": "c61f6f473fb55bcc426c2a95cb2a030f0d0c07dc49e3df17639f689a0c11c5a6",
+      "535-550": "09b44cbcb7b48b1f47702c00ed82b39719f9dda87dbac3d1ee1176ca191d1720",
+      "559-577": "15f1a84b6bc0bb2ed820272866d89dc49d5326904ef8caf50b7f570fc57b6ebd",
+      "648-666": "fa61777258b13afb5b7c58a32e49fd5c7d6f130c666c28d90c6e6e9255826b08"
+    }
+  },
+  "S.tex": {
+    "public_url": "https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/5acce5abdae9d78599684a3a58b3a88cd7943b77/Complete_Affine_Jets_Supplement.tex",
+    "sha256": "31b5340997aac383d037029596d1c52c88679cab366263b25ecda7d594aef312",
+    "sha256_line_ranges": {
+      "118-147": "dc3952e7fc97fb3366250844ac0c95c4a373212f881bfd6ef84cc939536c3c48",
+      "595-602": "43ae2f620ea1c83c9c5de6bbb2b3f43ef41bc8ecf983cdbf162b7ee539e4845a",
+      "645-672": "2ecbffb244f4c8931691dd98e7d5028f5e88a21c24197d1449a10bc95948e57b",
+      "835-853": "443a91dbf0938d2ce08849183b4746a236c236437ccfb2d40837177f3e837249",
+      "878-963": "a766115fad8230e6507b45c439082d343d588af793cd1fa3afd9f93175ee9bca",
+      "1440-1455": "d548b40df1622392116ceea015e11b13196a7b685edfd2135ef9f15609c2b65c",
+      "1583-1617": "199a89c746a671ecea2dc2527cd27163feca705abdf889293b646bcc3b266855"
+    }
+  }
+}

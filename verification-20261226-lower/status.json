@@ -1,0 +1,224 @@
+{
+  "date": "2026-12-26",
+  "fixed_revision": "5acce5abdae9d78599684a3a58b3a88cd7943b77",
+  "unchanged": true,
+  "sources": {
+    "II.tex": {
+      "public_url": "https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/5acce5abdae9d78599684a3a58b3a88cd7943b77/Complete_Affine_Jets_II.tex",
+      "sha256": "14a5105234fe02a53c3dee42dc577ba7764500ee753ab2151f51ab9390c3f42b",
+      "sha256_line_ranges": {
+        "487-504": "2aefaf4dfcdba2ff0934b9465511a401be076ec4338a13c76f78f5d7a82a5ed0",
+        "506-524": "c61f6f473fb55bcc426c2a95cb2a030f0d0c07dc49e3df17639f689a0c11c5a6",
+        "535-550": "09b44cbcb7b48b1f47702c00ed82b39719f9dda87dbac3d1ee1176ca191d1720",
+        "559-577": "15f1a84b6bc0bb2ed820272866d89dc49d5326904ef8caf50b7f570fc57b6ebd",
+        "648-666": "fa61777258b13afb5b7c58a32e49fd5c7d6f130c666c28d90c6e6e9255826b08"
+      }
+    },
+    "S.tex": {
+      "public_url": "https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/5acce5abdae9d78599684a3a58b3a88cd7943b77/Complete_Affine_Jets_Supplement.tex",
+      "sha256": "31b5340997aac383d037029596d1c52c88679cab366263b25ecda7d594aef312",
+      "sha256_line_ranges": {
+        "118-147": "dc3952e7fc97fb3366250844ac0c95c4a373212f881bfd6ef84cc939536c3c48",
+        "595-602": "43ae2f620ea1c83c9c5de6bbb2b3f43ef41bc8ecf983cdbf162b7ee539e4845a",
+        "645-672": "2ecbffb244f4c8931691dd98e7d5028f5e88a21c24197d1449a10bc95948e57b",
+        "835-853": "443a91dbf0938d2ce08849183b4746a236c236437ccfb2d40837177f3e837249",
+        "878-963": "a766115fad8230e6507b45c439082d343d588af793cd1fa3afd9f93175ee9bca",
+        "1440-1455": "d548b40df1622392116ceea015e11b13196a7b685edfd2135ef9f15609c2b65c",
+        "1583-1617": "199a89c746a671ecea2dc2527cd27163feca705abdf889293b646bcc3b266855"
+      }
+    }
+  },
+  "parent_manifest_sha256": "4ef1ba88be0f58532e3198f455708f3f168ceb97a36dc68b815a853a5a653cc9",
+  "scope": "Paper II and Supplement. No change to Paper I. A verified implication records its inputs. It confers no credit on unproved prerequisites.",
+  "regular_count_open": true,
+  "packet_theorem_open": true,
+  "coupled_overlap_open": true,
+  "explicit_minors": true,
+  "chart": "For D = 1+|w|², directional differentiation gives the angular determinant −8/D². The absolute determinant of the change of tangent coordinates is 8 times the density in II483 divided by D². Lean checks the product with the selected six-row minor. Identification with the full projected derivative in each chart remains open.",
+  "paper_ii": [
+    {
+      "lines": "II487–494",
+      "label": "low:3:lem:state-neighborhoods",
+      "status": "verified with H ≥ 1 as at II507 and the displayed normalized differential II363",
+      "theorem": "PaperII.Regular.state_neighborhoods",
+      "limits": "Does not identify the derivative of the entire manifold map in rational charts."
+    },
+    {
+      "lines": "II506–524",
+      "label": "low:3:lem:count",
+      "status": "open",
+      "checked": [
+        "PaperII.Regular.thickening",
+        "PaperII.Regular.fixed_six_projection",
+        "PaperII.Regular.physical_differential_control"
+      ],
+      "steps": "Disjoint windows with mass lower bound, reduced-to-full comparison, selection of a fixed-coordinate minor at each point. For D = 1+|w|², directional differentiation gives the angular determinant −8/D². The absolute determinant of the change of tangent coordinates is 8 times the density in II483 divided by D². Lean checks the product with the selected six-row minor. Identification with the full projected derivative in each chart remains open.",
+      "remaining": "Apply the rational-volume bound to the actual charts, check the normalized Haar comparison, and obtain the uniform upper bound C H^3 σ^(-6)."
+    },
+    {
+      "lines": "II535–547",
+      "label": "low:3:prop:weighted",
+      "status": "conditional implication checked",
+      "theorem": "PaperII.DifferentialWeight.weighted_consequence",
+      "inputs": "Per-bin II511 at a₀ = cϑr_min, mesh II527, fixed bump and measurable window conditions. The prior window estimate was recovered and rebuilt. No credit for the previous arithmetic tests."
+    },
+    {
+      "lines": "II648–654",
+      "label": "low:3:lem:tail",
+      "status": "verified from prior resolution data",
+      "theorem": "PaperII.AdaptiveTail.adaptive_linear_tail",
+      "inputs": "Minimizing-jet bound II246 and resolution II559–577 as ordinary premises. Invokes Paper I single-label nonstationary decay. Neither the existence of the partition nor the main cubic result is asserted."
+    }
+  ],
+  "supplement": [
+    {
+      "lines": "S118–147, S595–602",
+      "label": [
+        "pl:packet-resolution",
+        "pl:coupled-overlap"
+      ],
+      "status": "open",
+      "checked": [
+        "rapid_reconstruction",
+        "stopped_orbit_minors",
+        "below_cap_from_volume",
+        "cap_layer_from_volume"
+      ],
+      "scope": "PaperI.PlanarPacket. Algebra of masks and logarithmic losses, rank on the stopped orbit under two published inputs, right-coordinate variation, below-cap and per-layer counts conditional on the continuous measures and window margins.",
+      "remaining": "Retained family, cutoffs, margins, bounded eccentricity, rational charts and orbit volume, restricted cap derivative and area, assembly across layers."
+    },
+    {
+      "lines": "S835–853 and S878–963",
+      "label": "low:4:rr:minor_lemma",
+      "status": "verified for the ten explicit models with CoreRateWindow",
+      "theorem": "PaperI.PortfolioSlopes.explicit_minor_lemma",
+      "scope": "All ten model substitutions, selected row lists, exact determinant magnitudes and output exponent sums independently reconstructed. No credit for the rest of the sampling argument."
+    },
+    {
+      "lines": "S1440–1455 and S1583–1617",
+      "label": "low:g9-factors",
+      "status": "recovered exact matrix and factors, verified extension to all characteristic-zero fields",
+      "theorems": [
+        "PaperI.FiniteSlopes.SupplementNine.displayed_factors",
+        "PaperI.FiniteSlopes.SupplementNine.block_sizes",
+        "PaperI.FiniteSlopes.SupplementNine.actual_det",
+        "PaperI.FiniteSlopes.SupplementNine.degree_distinct",
+        "PaperI.FiniteSlopes.SupplementNine.distinct_separable",
+        "PaperI.FiniteSlopes.SupplementNine.root_bound",
+        "PaperI.FiniteSlopes.SupplementNine.complex_roots"
+      ],
+      "scope": "Existing determinant argument re-used. Supersedes stale planned flag for this finite calculation. Only the independent SymPy run claims the mod 1000003 diagnostics."
+    }
+  ],
+  "boundary": "No fatal error identified in the targeted inferences. Readily repairable range omission at II491. Require H ≥ 1 as already imposed at II507. No separate mathematical typo found. Human verification and unrelated statements are outside this check.",
+  "compiler": "Lean 4.19.0 6caaee842e94, mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "command": "lean -j1 -t0 -DmaxHeartbeats=200000 -DmaxRecDepth=512 -o M.olean M.lean",
+  "audit": [
+    {
+      "group": "Degree four",
+      "note": "124 public entries, 124 local bodies rechecked, 28,002 transitive declarations inspected.",
+      "summary": "public entries = 124\nrechecked portfolio bodies = 124\ntransitive declarations scanned = 28002\nallowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+    },
+    {
+      "group": "Paper II and degree nine",
+      "note": "190 public entries, 356 local bodies rechecked, 50,206 transitive declarations inspected.",
+      "summary": "public entries = 190\nrechecked portfolio bodies = 356\ntransitive declarations scanned = 50206\nallowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+    },
+    {
+      "group": "Projection and weighting",
+      "note": "45 public entries, 94 local bodies rechecked, 45,918 transitive declarations inspected.",
+      "summary": "public entries = 45\nrechecked portfolio bodies = 94\ntransitive declarations scanned = 45918\nallowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+    },
+    {
+      "group": "Projected minor",
+      "note": "7 public entries, 12 local bodies rechecked, 19,336 transitive declarations inspected.",
+      "summary": "public entries = 7\nrechecked portfolio bodies = 12\ntransitive declarations scanned = 19336\nallowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+    },
+    {
+      "group": "Rotation coordinates",
+      "note": "33 public entries, 60 local bodies rechecked, 16,289 transitive declarations inspected.",
+      "summary": "public entries = 33\nrechecked portfolio bodies = 60\ntransitive declarations scanned = 16289\nallowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+    },
+    {
+      "group": "Packet arguments",
+      "note": "37 public entries, 71 local bodies rechecked, 41,060 transitive declarations inspected.",
+      "summary": "public entries = 37\nrechecked portfolio bodies = 71\ntransitive declarations scanned = 41060\nallowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "rebuilt": [
+    "State",
+    "Differential",
+    "Shape",
+    "Uniform",
+    "LocalControl",
+    "Taylor",
+    "PhaseExpansion",
+    "Composition",
+    "Relative",
+    "Neighborhood",
+    "Haar",
+    "PhysicalFrame",
+    "Containment",
+    "WindowMass",
+    "StateNeighborhoods",
+    "Tangents",
+    "MinorProjection",
+    "MatrixShift",
+    "FinalProjection",
+    "QChart",
+    "QVelocity",
+    "QDensity",
+    "QBridge",
+    "TailScales",
+    "TailFrame",
+    "TailAssembly",
+    "AdaptiveTail",
+    "ResolutionTail",
+    "RecoveredWindow",
+    "WeightedEstimate",
+    "NineBridge",
+    "OrderPi",
+    "D4Core",
+    "D4Stability",
+    "RowCertificate",
+    "IntegerLink",
+    "BMf",
+    "BPf",
+    "BCf5",
+    "BCf4",
+    "BPa",
+    "BMe",
+    "BLe",
+    "BCe",
+    "BMd",
+    "BCd",
+    "CMf",
+    "CPf",
+    "CCf5",
+    "CCf4",
+    "CPa",
+    "CMe",
+    "CLe",
+    "CCe",
+    "CMd",
+    "CCd",
+    "ExplicitMinors",
+    "PacketMasks",
+    "PacketReconstruction",
+    "PacketMinors",
+    "PacketOrbit",
+    "PacketBoxes",
+    "PacketPacking",
+    "PacketVariation",
+    "PacketCap",
+    "PacketBound",
+    "PacketLayer"
+  ],
+  "inherited_objects": 721,
+  "historical_rebuild": false
+}
