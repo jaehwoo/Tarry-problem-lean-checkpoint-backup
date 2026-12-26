@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-27",
+  "parent": "fb0ef4ba1637a7092a7ba6a0681f07c43bb4a9c7",
+  "source": "d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5",
+  "modules": [
+    "UnitTail",
+    "UnitMass",
+    "UnitIncidence",
+    "UnitAnnular",
+    "UnitCubic",
+    "CubicCube",
+    "CubicUniform",
+    "CubicMoment",
+    "FiberSpectrum",
+    "FiberRoot",
+    "FiberRootSharp",
+    "FiberAngle",
+    "FiberAngleStrip",
+    "FiberChartPoly",
+    "FiberChartJet",
+    "FiberChart",
+    "FiberAnglePrice",
+    "FiberCoupled",
+    "FiberVolumeLocal",
+    "FiberVolume"
+  ],
+  "parents": 133,
+  "baseline": 427,
+  "runtime": 4264,
+  "overrides": 23,
+  "audit": [
+    "public entries = 67",
+    "rechecked portfolio bodies = 115",
+    "transitive declarations scanned = 58081",
+    "allowed axioms encountered = #[propext, Classical.choice, Quot.sound]"
+  ],
+  "verified": {
+    "S515–517": "PaperI.PlanarPacket.Projected.sharp_rational_fibers_on",
+    "S506–525": "PaperI.PlanarPacket.Projected.rational_volume",
+    "S647–654": "PaperI.PlanarPacket.Projected.full_fiber",
+    "S671": "PaperI.PlanarPacket.Projected.cap_fiber"
+  },
+  "under_published_inputs": {
+    "II206–216": "PaperII.CubicSum.cubic_theorem",
+    "II210–214": "PaperII.CubicSum.cubic_moment",
+    "II716 homogeneous": "PaperII.CubicSum.cubic_uniform",
+    "II716 cube": "PaperII.CubicSum.cubic_cube"
+  },
+  "inputs": {
+    "cubic": [
+      "PublishedRealSemialgebraicity",
+      "PublishedCompactLojasiewicz"
+    ],
+    "orbit": [
+      "PublishedRealSemialgebraicity",
+      "PublishedPrincipalMinorCriterion"
+    ]
+  },
+  "conditional": {
+    "S645–657": "PaperI.PlanarPacket.Projected.full_period_volume_uniform uses the stated full stopping window and published inputs.",
+    "S663–673": "PaperI.PlanarPacket.Projected.cap_period_area_uniform uses the restricted layer, cap regime, short stopping window and published inputs.",
+    "S595–674": "PaperI.PlanarPacket.Projected.coupled_uniform retains the spacing, physical ranges, injectivity, window margins, stopping and midpoint hypotheses. No preimage count is assumed."
+  },
+  "remaining": [
+    "Instantiate the window geometry on the actual frequency windows and complete coupled overlap and packet reconstruction",
+    "Finish the other lower-degree arguments and final main-theorem assembly",
+    "Check the sharper intermediate comparison at II593 separately"
+  ]
+}
