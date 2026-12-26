@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-26",
+  "compiler": "Lean 4.19.0",
+  "scope": "Paper I under explicit published hypotheses",
+  "paper_i": {
+    "public_source": "https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/4670a42902a34d962c3eec24782714cfade1ecd3/Complete_Affine_Jets_I.tex",
+    "public_sha256": "e0516374dcb612a5eaa1cf39ca44fdefbb68083b3757c511a620b57d99e8764b",
+    "working_sha256": "3e3301926432030e8dbc1ae49cfed902a719ba8cb378c6ab5af2e8a5ee9219c2",
+    "byte_identical_ranges": [
+      {
+        "public_lines": [
+          91,
+          97
+        ],
+        "working_lines": [
+          91,
+          97
+        ],
+        "sha256": "12dad99a248c42e9772510981f3994ac7640f386af4177d03df0028e5926853c"
+      },
+      {
+        "public_lines": [
+          2888,
+          2903
+        ],
+        "working_lines": [
+          3001,
+          3016
+        ],
+        "sha256": "52f33226021bf28fb27fb2db561daaeb0e01eb6b713b262d2dca0de420fc1f76"
+      },
+      {
+        "public_lines": [
+          2888,
+          2926
+        ],
+        "working_lines": [
+          3001,
+          3039
+        ],
+        "sha256": "af758f62d48de0716dfc551d4223f3884b6952081c5f3e63b0fe851bb41b0c75"
+      }
+    ]
+  },
+  "endpoints": [
+    {
+      "name": "PaperI.Incidence.proposition_7_1",
+      "hypotheses": [
+        "PublishedQuantitativeHolomorphicImplicitFunction",
+        "PublishedPolydiscCauchyEstimates",
+        "SharpDescent.PublishedComplexClebschGordan",
+        "BalancedHermite.PublishedHermiteUniqueness",
+        "PublishedBivariateNonsingularBezout",
+        "PublishedEquispacedDividedDifferenceMeanValue",
+        "PublishedCylindricalInitialBandDecomposition",
+        "PublishedSemialgebraicCellDecomposition",
+        "PublishedFiniteConnectedCover",
+        "PublishedCompatibleSemialgebraicHardtTriviality",
+        "PublishedSemialgebraicHardtTriviality",
+        "PublishedSemialgebraicPathConnectedness",
+        "PublishedRealSemialgebraicity",
+        "PublishedQuantitativeRealQE",
+        "PublishedOneVariableNashRegularity",
+        "PublishedPiecewiseNashExtensions",
+        "PublishedOneVariableMonotonicity",
+        "PublishedSemialgebraicDefinableChoice",
+        "PublishedSemialgebraicPuiseuxTail"
+      ]
+    },
+    {
+      "name": "PaperI.Incidence.paper_I_main",
+      "hypotheses": [
+        "PublishedQuantitativeHolomorphicImplicitFunction",
+        "PublishedPolydiscCauchyEstimates",
+        "SharpDescent.PublishedComplexClebschGordan",
+        "BalancedHermite.PublishedHermiteUniqueness",
+        "PublishedBivariateNonsingularBezout",
+        "PublishedEquispacedDividedDifferenceMeanValue",
+        "PublishedCylindricalInitialBandDecomposition",
+        "PublishedSemialgebraicCellDecomposition",
+        "PublishedFiniteConnectedCover",
+        "PublishedCompatibleSemialgebraicHardtTriviality",
+        "PublishedSemialgebraicHardtTriviality",
+        "PublishedSemialgebraicPathConnectedness",
+        "PublishedRealSemialgebraicity",
+        "PublishedQuantitativeRealQE",
+        "PublishedOneVariableNashRegularity",
+        "PublishedPiecewiseNashExtensions",
+        "PublishedOneVariableMonotonicity",
+        "PublishedSemialgebraicDefinableChoice",
+        "PublishedSemialgebraicPuiseuxTail",
+        "NecessityAnalyticDLMF.PublishedDLMFMonomial"
+      ]
+    }
+  ],
+  "human_verification_complete": false,
+  "external_hypotheses_proved_in_this_check": false,
+  "standalone_build": false,
+  "aggregate": {
+    "modules": 74,
+    "new_modules": 28,
+    "public_theorems": 292,
+    "rechecked_bodies": 615,
+    "transitive_declarations": 88034,
+    "source_axiom_queries": 192,
+    "supplementary_axiom_queries": 135,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "matching_independent_rebuilds": [
+    "RealNullAtlas",
+    "CoefficientIncidence",
+    "Proposition71",
+    "PaperIMain"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "upstream": "historical",
+  "runtime_entries": 4417,
+  "parent_proof_objects": 110,
+  "baseline_objects": 2782,
+  "parent_manifest": "4ef1ba88be0f58532e3198f455708f3f168ceb97a36dc68b815a853a5a653cc9",
+  "compiler": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)"
+}

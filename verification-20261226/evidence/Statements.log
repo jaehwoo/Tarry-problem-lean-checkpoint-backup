@@ -1,0 +1,464 @@
+PaperI.Incidence.null_families (k : ℕ) (hIFT : PublishedQuantitativeHolomorphicImplicitFunction)
+  (hCauchy : PublishedPolydiscCauchyEstimates) (hQE : PublishedRealSemialgebraicity)
+  (hPlain : PublishedSemialgebraicHardtTriviality) (hCell : PublishedSemialgebraicCellDecomposition)
+  (hHardt : PublishedCompatibleSemialgebraicHardtTriviality) (hPath : PublishedSemialgebraicPathConnectedness) :
+  NullFamilies k hQE
+def PaperI.Incidence.NullFamilies : ℕ → PublishedRealSemialgebraicity → Prop :=
+fun k hQE =>
+  ∀ (B e b D C : ℕ), 2 ≤ B → 1 ≤ C → ∃ ν x NF, ∀ (defect M : ℕ), ∃ N, M ≤ N ∧ NullAtlas B N e b D C NF hQE defect
+def PaperI.Incidence.NullAtlas : {k : ℕ} →
+  {ν : Type} →
+    ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → (ν → SurfaceAssembly.NullChartFormat k) → PublishedRealSemialgebraicity → ℕ → Prop :=
+fun {k} {ν} B N e b D C NF hQE defect =>
+  ∀ (d ℓ : Fin 3 → ℝ) (labels : Finset ℕ) (P Λ : ℝ) (fixed : ℕ → Gp),
+    BinDomain d ℓ labels P Λ fixed →
+      ∃ R X params,
+        (∀ (i : ν),
+            d 0 / 4 ≤ (X i).d₁ ∧
+              (X i).Λ ≤ Λ ∧ (X i).δ ≤ (P ^ defect)⁻¹ ∧ ∀ (F : CoefficientSpace k), params i F ∘ Sum.inl = F) ∧
+          ∀ (H : CoefficientSpace k) (j : { x // x ∈ labels })
+            (w : ChartWitness e b D C B N P (normalizedState ℓ H (fixed ↑j))),
+            |originalGaussR w.actual.graph 0| < GaussNull.chartPivotBound (P ^ b) (P ^ e)⁻¹ →
+              GaussNull.NullChartAt w.actual.graph 0 (P ^ b) (P ^ e)⁻¹ →
+                ∃ i, C ≤ (NF i).windowPow ∧ (X i).sheet (params i H) ∧ ↑j ∈ (⋯.model ⋯ (X i).core).active (params i H)
+PaperI.Incidence.proposition_7_1 (hIFT : PublishedQuantitativeHolomorphicImplicitFunction)
+  (hCauchy : PublishedPolydiscCauchyEstimates) (cg : SharpDescent.PublishedComplexClebschGordan)
+  (hermite : BalancedHermite.PublishedHermiteUniqueness) (hBez : PublishedBivariateNonsingularBezout)
+  (hDD : PublishedEquispacedDividedDifferenceMeanValue) (hCAD : PublishedCylindricalInitialBandDecomposition)
+  (hCell : PublishedSemialgebraicCellDecomposition) (hCover : PublishedFiniteConnectedCover)
+  (hHardt : PublishedCompatibleSemialgebraicHardtTriviality) (hPlain : PublishedSemialgebraicHardtTriviality)
+  (hPath : PublishedSemialgebraicPathConnectedness) (hQE : PublishedRealSemialgebraicity)
+  (hQuant : PublishedQuantitativeRealQE) (hNash : PublishedOneVariableNashRegularity)
+  (hPiece : PublishedPiecewiseNashExtensions) (hMono : PublishedOneVariableMonotonicity)
+  (hChoice : PublishedSemialgebraicDefinableChoice) (hPuiseux : PublishedSemialgebraicPuiseuxTail) (k : ℕ) (hk : 14 ≤ k)
+  {p : ℝ} (hp : ↑(chi k) + 3 < p) (hp' : p < ↑(chi k) + 3 + 1 / 16) :
+  FixedFrameBound k p ∧
+    ∃ U V,
+      0 ≤ U ∧
+        0 ≤ V ∧
+          (∀ {Ap Bp Cnet : ℝ} (D : Family k p Ap Bp Cnet), UniformPhysical D U V) ∧
+            ∀ {Cnet : ℝ} (D : Family k p U V Cnet), assignedEvents D ∧ incidence D
+def PaperI.Incidence.FixedFrameBound : ℕ → ℝ → Prop :=
+fun k p =>
+  ∀ (e : ℕ),
+    1 ≤ e →
+      ∃ C A B,
+        0 < C ∧
+          ∀ (P : ℝ) (d : Fin 3 → ℝ) (Λ : ℝ),
+            2 ≤ P →
+              (∀ (i : Fin 3), 0 < d i) →
+                (∀ (i : Fin 3), d i ≤ 1) →
+                  0 ≤ Λ →
+                    ∀ {κ : Type} [inst : Fintype κ] (c : κ → PhysicalSpace) (L : κ → PositiveFrame),
+                      (∀ (j : κ), OriginalShape d (L j)) →
+                        UnitPacking c L Λ →
+                          ∀ (sub : CoefficientSpace k → κ → Prop),
+                            (∀ (F : CoefficientSpace k) (j : κ),
+                                sub F j →
+                                  AugmentedTranslationStopped (P ^ e)
+                                    ((affineCoefficientMap k (c j) ↑(L j)) F, c j, ↑(L j))) →
+                              Estimate (fun j => |(↑(L j)).det|) sub Set.univ p
+                                (C * P ^ A * Λ ^ (p - 1) * (1 + Real.log P + Real.log (d 0)⁻¹) ^ B)
+def PaperI.Incidence.UnitPacking : {κ : Type} →
+  [inst : Fintype κ] → (κ → PhysicalSpace) → (κ → PositiveFrame) → ℝ → Prop :=
+fun {κ} [Fintype κ] c B Λ =>
+  ∀ (i : κ),
+    ↑{j |
+            ‖(↑(B i))⁻¹ * ↑(B j)‖ ≤ 2 ∧
+              ‖((↑(B i))⁻¹ * ↑(B j))⁻¹‖ ≤ 2 ∧ physicalEuclideanNorm ((↑(B i))⁻¹.mulVec (c j - c i)) ≤ 2}.card ≤
+      Λ
+def PaperI.Incidence.OriginalShape : (Fin 3 → ℝ) → PositiveFrame → Prop :=
+fun d B => ∃ f, HasFrameSingularValues B f ∧ f 0 ≤ f 1 ∧ f 1 ≤ f 2 ∧ ∀ (i : Fin 3), d i / 4 < f i ∧ f i ≤ d i
+def PaperI.AugmentedTranslationStopped : {k : ℕ} → ℝ → AugmentedState k → Prop :=
+fun {k} P S =>
+  augmentedStateNorm S ≤ P ∧
+    ∀ (h : PhysicalSpace),
+      P ^ (-2) * physicalEuclideanNorm h ^ 2 ≤
+        coefficientEuclideanNorm ((directionalCoefficientMap k h) S.1) ^ 2 + physicalEuclideanNorm (S.2.2.mulVec h) ^ 2
+def PaperI.Incidence.Estimate : {k : ℕ} →
+  {κ : Type} →
+    [inst : Fintype κ] → (κ → ℝ) → (CoefficientSpace k → κ → Prop) → Set (CoefficientSpace k) → ℝ → ℝ → Prop :=
+fun {k} {κ} [Fintype κ] vol sel U p T =>
+  ∀ (b : κ → ℝ),
+    (∀ (j : κ), 0 ≤ b j) →
+      ∫⁻ (F : CoefficientSpace k) in U,
+          ENNReal.ofReal (∑ j, if sel F j then b j * vol j else 0) ^ p ∂coefficientMeasure k ≤
+        ENNReal.ofReal (T * ∑ j, b j ^ p * vol j ^ (p - ↑(chi k)))
+def PaperI.Incidence.UniformPhysical : {k : ℕ} → {p Ap Bp Cnet : ℝ} → Family k p Ap Bp Cnet → ℝ → ℝ → Prop :=
+fun {k} {p Ap Bp Cnet} D U V =>
+  ∀ (K : Set PhysicalSpace) (hK : IsCompact K),
+    ∃ B,
+      0 ≤ B ∧
+        ∀ (R : ℝ) (hR : 2 ≤ R),
+          let L := D.c_len K hK / R;
+          let hL := ⋯;
+          let θ := D.θ K hK;
+          let lam := sourceRegularization 2 2 R;
+          let hlam := ⋯;
+          let ρ := D.c0 K hK * √lam;
+          let γ := 1 * θ * ρ;
+          let hγ := ⋯;
+          let N := D.N K hK R hR;
+          let X := D.X K hK;
+          let hX := ⋯;
+          ∀ (d : CoarseShapeIndex L hL),
+            let J := fineAffineCatalogue L 1 θ (↑d) hL (N d) γ hγ X hX;
+            let sel := fun T F j => CoarseLowLinearSelected L θ hL N γ hγ X hX ρ 1 lam hlam F T ⟨d, ↑j⟩;
+            let vol := fun j => |(↑(coarseIndexFrame L θ hL ⟨d, ↑j⟩)).det|;
+            ∀ (T : ℝ),
+              1 ≤ T →
+                ∀ (sub : CoefficientSpace k → { x // x ∈ J } → Prop),
+                  (∀ F ∈ coefficientAnnulus k R, ∀ (j : { x // x ∈ J }), sub F j → sel T F j) →
+                    Estimate vol sub (coefficientAnnulus k R) p (B * T ^ U * sourceLogScale 2 R ^ V)
+PaperI.Incidence.UniformPhysical.literal {k : ℕ} {p Ap Bp Cnet U V : ℝ} {D : Family k p Ap Bp Cnet}
+  (h : UniformPhysical D U V) (K : Set PhysicalSpace) (hK : IsCompact K) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ (R : ℝ) (hR : 2 ≤ R),
+        let L := D.c_len K hK / R;
+        let hL := ⋯;
+        let θ := D.θ K hK;
+        let lam := sourceRegularization 2 2 R;
+        let hlam := ⋯;
+        let ρ := D.c0 K hK * √lam;
+        let γ := 1 * θ * ρ;
+        let hγ := ⋯;
+        let N := D.N K hK R hR;
+        let X := D.X K hK;
+        let hX := ⋯;
+        ∀ (d : CoarseShapeIndex L hL) (T : ℝ),
+          1 ≤ T → PhysicalIncidenceBound L θ hL N γ hγ X hX ρ 1 lam hlam p B U V 0 R T (sourceLogScale 2 R) d
+PaperI.Incidence.paper_I_main (hIFT : PublishedQuantitativeHolomorphicImplicitFunction)
+  (hCauchy : PublishedPolydiscCauchyEstimates) (cg : SharpDescent.PublishedComplexClebschGordan)
+  (hermite : BalancedHermite.PublishedHermiteUniqueness) (hBez : PublishedBivariateNonsingularBezout)
+  (hDD : PublishedEquispacedDividedDifferenceMeanValue) (hCAD : PublishedCylindricalInitialBandDecomposition)
+  (hCell : PublishedSemialgebraicCellDecomposition) (hCover : PublishedFiniteConnectedCover)
+  (hHardt : PublishedCompatibleSemialgebraicHardtTriviality) (hPlain : PublishedSemialgebraicHardtTriviality)
+  (hPath : PublishedSemialgebraicPathConnectedness) (hQE : PublishedRealSemialgebraicity)
+  (hQuant : PublishedQuantitativeRealQE) (hNash : PublishedOneVariableNashRegularity)
+  (hPiece : PublishedPiecewiseNashExtensions) (hMono : PublishedOneVariableMonotonicity)
+  (hChoice : PublishedSemialgebraicDefinableChoice) (hPuiseux : PublishedSemialgebraicPuiseuxTail)
+  (hDLMF : NecessityAnalyticDLMF.PublishedDLMFMonomial) : MainStatement
+def PaperI.MainStatement : Prop :=
+∀ (k : ℕ),
+  14 ≤ k →
+    ∀ (p : ℝ),
+      0 < p →
+        (MeasureTheory.MemLp cubeIntegral (ENNReal.ofReal p) (coefficientMeasure k) ↔ ↑(chi k) + 3 < p) ∧
+          (↑(chi k) + 3 < p →
+            (∀ (a : PhysicalSpace → ℂ),
+                SmoothCompactAmplitude a →
+                  MeasureTheory.MemLp (amplitudeIntegral a) (ENNReal.ofReal p) (coefficientMeasure k)) ∧
+              SmoothUniformBound k p)
+def PaperI.SmoothUniformBound : ℕ → ℝ → Prop :=
+fun k p =>
+  ∀ (K : Set PhysicalSpace),
+    IsCompact K →
+      ∃ m C,
+        0 ≤ C ∧
+          ∀ (a : PhysicalSpace → ℂ),
+            SmoothCompactAmplitude a →
+              tsupport a ⊆ K →
+                MeasureTheory.eLpNorm (amplitudeIntegral a) (ENNReal.ofReal p) (coefficientMeasure k) ≤
+                  ENNReal.ofReal C * smoothSeminorm m a
+def PaperI.PublishedQuantitativeHolomorphicImplicitFunction : Prop :=
+∀ (Q : (ℂ × ℂ) × ℂ → ℂ) (a : ℂ) (R ρ : ℝ),
+  a ≠ 0 →
+    0 < R →
+      0 < ρ →
+        AnalyticOnNhd ℂ Q (scalarImplicitDomain R (ρ + 1)) →
+          (∀ p ∈ Metric.ball 0 R, ∀ w ∈ Metric.closedBall 0 ρ, ‖deriv (fun u => Q (p, u)) w - a‖ ≤ ‖a‖ / 2) →
+            (∀ p ∈ Metric.ball 0 R, ‖Q (p, 0)‖ ≤ ‖a‖ * ρ / 4) →
+              ∃ f,
+                AnalyticOnNhd ℂ f (Metric.ball 0 R) ∧
+                  ∀ p ∈ Metric.ball 0 R,
+                    ‖f p‖ ≤ 2 * ‖Q (p, 0)‖ / ‖a‖ ∧
+                      ‖f p‖ < ρ ∧ Q (p, f p) = 0 ∧ ∀ (w : ℂ), ‖w‖ ≤ ρ → Q (p, w) = 0 → w = f p
+def PaperI.PublishedPolydiscCauchyEstimates : Prop :=
+∀ (N : ℕ),
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (f : ℂ × ℂ → ℂ) (R S A : ℝ),
+        0 < S →
+          S + 1 ≤ R →
+            0 ≤ A →
+              AnalyticOnNhd ℂ f (Metric.ball 0 R) →
+                (∀ p ∈ Metric.ball 0 R, ‖f p‖ ≤ A) → ∀ n ≤ N, ∀ p ∈ Metric.ball 0 S, ‖iteratedFDeriv ℂ n f p‖ ≤ C * A
+def PaperI.SharpDescent.PublishedComplexClebschGordan : Prop :=
+∀ (d e : ℕ),
+  ∃ B,
+    Function.Bijective B.mulVec ∧
+      B * (SharpDescent.tensorE d e).map ⇑(algebraMap ℚ ℂ) = (SharpDescent.stringsE d e).map ⇑(algebraMap ℚ ℂ) * B ∧
+        B * (SharpDescent.tensorH d e).map ⇑(algebraMap ℚ ℂ) = (SharpDescent.stringsH d e).map ⇑(algebraMap ℚ ℂ) * B
+structure PaperI.BalancedHermite.PublishedHermiteUniqueness : Prop
+number of parameters: 0
+fields:
+  PaperI.BalancedHermite.PublishedHermiteUniqueness.zero_of_jets : ∀ (M : ℕ) (nodes : Fin M → ℝ) (mult : Fin M → ℕ),
+      Function.Injective nodes →
+        0 < ∑ m, mult m →
+          ∀ (p : Polynomial ℝ),
+            p.degree < ↑(∑ m, mult m) →
+              (∀ (m : Fin M), ∀ j < mult m, Polynomial.eval (nodes m) ((⇑Polynomial.derivative)^[j] p) = 0) → p = 0
+constructor:
+  PaperI.BalancedHermite.PublishedHermiteUniqueness.mk
+    (zero_of_jets :
+      ∀ (M : ℕ) (nodes : Fin M → ℝ) (mult : Fin M → ℕ),
+        Function.Injective nodes →
+          0 < ∑ m, mult m →
+            ∀ (p : Polynomial ℝ),
+              p.degree < ↑(∑ m, mult m) →
+                (∀ (m : Fin M), ∀ j < mult m, Polynomial.eval (nodes m) ((⇑Polynomial.derivative)^[j] p) = 0) → p = 0) :
+    BalancedHermite.PublishedHermiteUniqueness
+structure PaperI.PublishedBivariateNonsingularBezout : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedBivariateNonsingularBezout.bounded_roots : ∀ (P Q : MvPolynomial (Fin 2) ℝ) (d e : ℕ),
+      0 < d →
+        0 < e →
+          P.totalDegree ≤ d →
+            Q.totalDegree ≤ e →
+              ∃ s,
+                (∀ (w : Fin 2 → ℝ),
+                    w ∈ s ↔
+                      (MvPolynomial.eval w) P = 0 ∧
+                        (MvPolynomial.eval w) Q = 0 ∧ (originalBivariateJacobian P Q w).det ≠ 0) ∧
+                  s.card ≤ d * e
+constructor:
+  PaperI.PublishedBivariateNonsingularBezout.mk
+    (bounded_roots :
+      ∀ (P Q : MvPolynomial (Fin 2) ℝ) (d e : ℕ),
+        0 < d →
+          0 < e →
+            P.totalDegree ≤ d →
+              Q.totalDegree ≤ e →
+                ∃ s,
+                  (∀ (w : Fin 2 → ℝ),
+                      w ∈ s ↔
+                        (MvPolynomial.eval w) P = 0 ∧
+                          (MvPolynomial.eval w) Q = 0 ∧ (originalBivariateJacobian P Q w).det ≠ 0) ∧
+                    s.card ≤ d * e) :
+    PublishedBivariateNonsingularBezout
+structure PaperI.PublishedEquispacedDividedDifferenceMeanValue : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedEquispacedDividedDifferenceMeanValue.mean_value : ∀ (j : ℕ),
+      0 < j →
+        ∀ (f : ℝ → ℝ) (a h : ℝ),
+          0 < h →
+            ContDiffOn ℝ (↑j) f (Set.Icc a (a + ↑j * h)) →
+              ∃ ξ ∈ Set.Ioo a (a + ↑j * h), h ^ j * iteratedDeriv j f ξ = equispacedDifference j f a h
+constructor:
+  PaperI.PublishedEquispacedDividedDifferenceMeanValue.mk
+    (mean_value :
+      ∀ (j : ℕ),
+        0 < j →
+          ∀ (f : ℝ → ℝ) (a h : ℝ),
+            0 < h →
+              ContDiffOn ℝ (↑j) f (Set.Icc a (a + ↑j * h)) →
+                ∃ ξ ∈ Set.Ioo a (a + ↑j * h), h ^ j * iteratedDeriv j f ξ = equispacedDifference j f a h) :
+    PublishedEquispacedDividedDifferenceMeanValue
+structure PaperI.PublishedCylindricalInitialBandDecomposition : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedCylindricalInitialBandDecomposition.decomposition : ∀ {ρ : Type} [inst : Finite ρ] (n : ℕ)
+      (P : Set (ρ → ℝ)) (E : Set (CADVariables (ρ ⊕ Unit) n → ℝ)),
+      HasPolynomialSignDescription P →
+        HasPolynomialSignDescription E → Nonempty (CylindricalInitialBandDecomposition n P E)
+constructor:
+  PaperI.PublishedCylindricalInitialBandDecomposition.mk
+    (decomposition :
+      ∀ {ρ : Type} [inst : Finite ρ] (n : ℕ) (P : Set (ρ → ℝ)) (E : Set (CADVariables (ρ ⊕ Unit) n → ℝ)),
+        HasPolynomialSignDescription P →
+          HasPolynomialSignDescription E → Nonempty (CylindricalInitialBandDecomposition n P E)) :
+    PublishedCylindricalInitialBandDecomposition
+structure PaperI.PublishedSemialgebraicCellDecomposition : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedSemialgebraicCellDecomposition.cell_decomposition : ∀ {α : Type} [inst : Finite α] (S : Set (α → ℝ)),
+      HasPolynomialSignDescription S → Nonempty (SemialgebraicCellDecomposition S)
+constructor:
+  PaperI.PublishedSemialgebraicCellDecomposition.mk
+    (cell_decomposition :
+      ∀ {α : Type} [inst : Finite α] (S : Set (α → ℝ)),
+        HasPolynomialSignDescription S → Nonempty (SemialgebraicCellDecomposition S)) :
+    PublishedSemialgebraicCellDecomposition
+structure PaperI.PublishedFiniteConnectedCover : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedFiniteConnectedCover.finite_preconnected_cover : ∀ {α : Type} [inst : Finite α] (S : Set (α → ℝ)),
+      HasPolynomialSignDescription S → ∃ n U, (∀ (i : Fin n), IsPreconnected (U i)) ∧ ∀ (x : ↑S), ∃ i, x ∈ U i
+constructor:
+  PaperI.PublishedFiniteConnectedCover.mk
+    (finite_preconnected_cover :
+      ∀ {α : Type} [inst : Finite α] (S : Set (α → ℝ)),
+        HasPolynomialSignDescription S → ∃ n U, (∀ (i : Fin n), IsPreconnected (U i)) ∧ ∀ (x : ↑S), ∃ i, x ∈ U i) :
+    PublishedFiniteConnectedCover
+structure PaperI.PublishedCompatibleSemialgebraicHardtTriviality : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedCompatibleSemialgebraicHardtTriviality.projection_trivialization : ∀ {ρ κ : Type} [inst : Finite ρ]
+      [inst : Finite κ] (A : Set (ρ ⊕ κ → ℝ)) (mark : Fin 2 → Set (ρ ⊕ κ → ℝ)),
+      HasPolynomialSignDescription A →
+        HasPolynomialSignDescription (projectionDomain A) →
+          (∀ (j : Fin 2), HasPolynomialSignDescription (mark j)) →
+            (∀ (j : Fin 2), mark j ⊆ A) → Nonempty (CompatibleProjectionHardtData A mark)
+constructor:
+  PaperI.PublishedCompatibleSemialgebraicHardtTriviality.mk
+    (projection_trivialization :
+      ∀ {ρ κ : Type} [inst : Finite ρ] [inst : Finite κ] (A : Set (ρ ⊕ κ → ℝ)) (mark : Fin 2 → Set (ρ ⊕ κ → ℝ)),
+        HasPolynomialSignDescription A →
+          HasPolynomialSignDescription (projectionDomain A) →
+            (∀ (j : Fin 2), HasPolynomialSignDescription (mark j)) →
+              (∀ (j : Fin 2), mark j ⊆ A) → Nonempty (CompatibleProjectionHardtData A mark)) :
+    PublishedCompatibleSemialgebraicHardtTriviality
+structure PaperI.PublishedSemialgebraicHardtTriviality : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedSemialgebraicHardtTriviality.projection_trivialization : ∀ {ι κ : Type} [inst : Finite ι]
+      [inst : Finite κ] (A : Set (ι ⊕ κ → ℝ)),
+      HasPolynomialSignDescription A →
+        HasPolynomialSignDescription (projectionDomain A) → Nonempty (ProjectionHardtData A)
+constructor:
+  PaperI.PublishedSemialgebraicHardtTriviality.mk
+    (projection_trivialization :
+      ∀ {ι κ : Type} [inst : Finite ι] [inst : Finite κ] (A : Set (ι ⊕ κ → ℝ)),
+        HasPolynomialSignDescription A →
+          HasPolynomialSignDescription (projectionDomain A) → Nonempty (ProjectionHardtData A)) :
+    PublishedSemialgebraicHardtTriviality
+structure PaperI.PublishedSemialgebraicPathConnectedness : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedSemialgebraicPathConnectedness.path : ∀ {κ : Type} [inst : Finite κ] (S : Set (κ → ℝ)),
+      HasPolynomialSignDescription S → IsPreconnected S → ∀ a ∈ S, ∀ b ∈ S, Nonempty (SemialgebraicUnitPath S a b)
+constructor:
+  PaperI.PublishedSemialgebraicPathConnectedness.mk
+    (path :
+      ∀ {κ : Type} [inst : Finite κ] (S : Set (κ → ℝ)),
+        HasPolynomialSignDescription S → IsPreconnected S → ∀ a ∈ S, ∀ b ∈ S, Nonempty (SemialgebraicUnitPath S a b)) :
+    PublishedSemialgebraicPathConnectedness
+structure PaperI.PublishedRealSemialgebraicity : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedRealSemialgebraicity.finite_sign_description : ∀ {α : Type} [inst : Finite α] (S : Set (α → ℝ)),
+      Set.univ.Definable FirstOrder.Language.ring S → HasPolynomialSignDescription S
+constructor:
+  PaperI.PublishedRealSemialgebraicity.mk
+    (finite_sign_description :
+      ∀ {α : Type} [inst : Finite α] (S : Set (α → ℝ)),
+        Set.univ.Definable FirstOrder.Language.ring S → HasPolynomialSignDescription S) :
+    PublishedRealSemialgebraicity
+structure PaperI.PublishedQuantitativeRealQE : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedQuantitativeRealQE.output_format : ∀ (α : Type) [inst : Fintype α] (blocks : QuantifierPrefix)
+      (s D : ℕ),
+      ∃ sOut DOut,
+        ∀ (p : Fin s → MvPolynomial (α ⊕ Fin (quantifierVariableCount blocks)) ℝ),
+          (∀ (i : Fin s), (p i).totalDegree ≤ D) →
+            ∀ (b : (Fin s → Bool × Bool) → Bool),
+              ∃ t ≤ sOut,
+                ∃ q c,
+                  (∀ (i : Fin t), (q i).totalDegree ≤ DOut) ∧ polynomialPrenexSet blocks p b = polynomialBooleanSet q c
+constructor:
+  PaperI.PublishedQuantitativeRealQE.mk
+    (output_format :
+      ∀ (α : Type) [inst : Fintype α] (blocks : QuantifierPrefix) (s D : ℕ),
+        ∃ sOut DOut,
+          ∀ (p : Fin s → MvPolynomial (α ⊕ Fin (quantifierVariableCount blocks)) ℝ),
+            (∀ (i : Fin s), (p i).totalDegree ≤ D) →
+              ∀ (b : (Fin s → Bool × Bool) → Bool),
+                ∃ t ≤ sOut,
+                  ∃ q c,
+                    (∀ (i : Fin t), (q i).totalDegree ≤ DOut) ∧
+                      polynomialPrenexSet blocks p b = polynomialBooleanSet q c) :
+    PublishedQuantitativeRealQE
+structure PaperI.PublishedOneVariableNashRegularity : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedOneVariableNashRegularity.finite_nonanalytic_locus : ∀ (f : ℝ → ℝ) (a b : ℝ),
+      a < b →
+        HasPolynomialSignDescription (openScalarGraph f a b) →
+          ∃ C, (∀ c ∈ C, c ∈ Set.Ioo a b) ∧ ∀ x ∈ Set.Ioo a b, x ∉ C → AnalyticAt ℝ f x
+constructor:
+  PaperI.PublishedOneVariableNashRegularity.mk
+    (finite_nonanalytic_locus :
+      ∀ (f : ℝ → ℝ) (a b : ℝ),
+        a < b →
+          HasPolynomialSignDescription (openScalarGraph f a b) →
+            ∃ C, (∀ c ∈ C, c ∈ Set.Ioo a b) ∧ ∀ x ∈ Set.Ioo a b, x ∉ C → AnalyticAt ℝ f x) :
+    PublishedOneVariableNashRegularity
+structure PaperI.PublishedPiecewiseNashExtensions : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedPiecewiseNashExtensions.finite_analytic_pieces : ∀ (κ : Type) [inst : Fintype κ] (F : (κ → ℝ) → ℝ)
+      (S : Set (κ → ℝ)),
+      HasPolynomialSignDescription {v | v ∘ Sum.inl ∈ S ∧ v (Sum.inr ()) = F (v ∘ Sum.inl)} →
+        ∃ n V,
+          (∀ (i : Fin n), HasPolynomialSignDescription (V i) ∧ V i ⊆ S ∧ HasLocalAnalyticExtensionOn F (V i)) ∧
+            ∀ x ∈ S, ∃ i, x ∈ V i
+constructor:
+  PaperI.PublishedPiecewiseNashExtensions.mk
+    (finite_analytic_pieces :
+      ∀ (κ : Type) [inst : Fintype κ] (F : (κ → ℝ) → ℝ) (S : Set (κ → ℝ)),
+        HasPolynomialSignDescription {v | v ∘ Sum.inl ∈ S ∧ v (Sum.inr ()) = F (v ∘ Sum.inl)} →
+          ∃ n V,
+            (∀ (i : Fin n), HasPolynomialSignDescription (V i) ∧ V i ⊆ S ∧ HasLocalAnalyticExtensionOn F (V i)) ∧
+              ∀ x ∈ S, ∃ i, x ∈ V i) :
+    PublishedPiecewiseNashExtensions
+structure PaperI.PublishedOneVariableMonotonicity : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedOneVariableMonotonicity.finite_strict_subdivision : ∀ (f : ℝ → ℝ) (a b : ℝ),
+      a < b →
+        HasPolynomialSignDescription (openScalarGraph f a b) →
+          ∃ C, a ∈ C ∧ b ∈ C ∧ (∀ c ∈ C, c ∈ Set.Icc a b) ∧ StrictMonotoneOnCutIntervals f C
+constructor:
+  PaperI.PublishedOneVariableMonotonicity.mk
+    (finite_strict_subdivision :
+      ∀ (f : ℝ → ℝ) (a b : ℝ),
+        a < b →
+          HasPolynomialSignDescription (openScalarGraph f a b) →
+            ∃ C, a ∈ C ∧ b ∈ C ∧ (∀ c ∈ C, c ∈ Set.Icc a b) ∧ StrictMonotoneOnCutIntervals f C) :
+    PublishedOneVariableMonotonicity
+structure PaperI.PublishedSemialgebraicDefinableChoice : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedSemialgebraicDefinableChoice.section_exists : ∀ {ρ κ : Type} [inst : Finite ρ] [inst : Finite κ]
+      (A : Set (ρ ⊕ κ → ℝ)),
+      HasPolynomialSignDescription A →
+        ∃ f,
+          HasPolynomialSignDescription (selectedFunctionGraph (projectionDomain A) f) ∧
+            ∀ p ∈ projectionDomain A, Sum.elim p (f p) ∈ A
+constructor:
+  PaperI.PublishedSemialgebraicDefinableChoice.mk
+    (section_exists :
+      ∀ {ρ κ : Type} [inst : Finite ρ] [inst : Finite κ] (A : Set (ρ ⊕ κ → ℝ)),
+        HasPolynomialSignDescription A →
+          ∃ f,
+            HasPolynomialSignDescription (selectedFunctionGraph (projectionDomain A) f) ∧
+              ∀ p ∈ projectionDomain A, Sum.elim p (f p) ∈ A) :
+    PublishedSemialgebraicDefinableChoice
+structure PaperI.PublishedSemialgebraicPuiseuxTail : Prop
+number of parameters: 0
+fields:
+  PaperI.PublishedSemialgebraicPuiseuxTail.positive_tail : ∀ (m : ℝ → ℝ),
+      (∀ (P : ℝ), 2 ≤ P → 0 < m P) →
+        HasPolynomialSignDescription {v | 2 ≤ v (Sum.inl ()) ∧ v (Sum.inr ()) = m (v (Sum.inl ()))} →
+          ∃ q c₁ c₂ T, 0 < c₁ ∧ 0 < c₂ ∧ ∀ (P : ℝ), 2 ≤ P → T ≤ P → c₁ * P ^ ↑q ≤ m P ∧ m P ≤ c₂ * P ^ ↑q
+constructor:
+  PaperI.PublishedSemialgebraicPuiseuxTail.mk
+    (positive_tail :
+      ∀ (m : ℝ → ℝ),
+        (∀ (P : ℝ), 2 ≤ P → 0 < m P) →
+          HasPolynomialSignDescription {v | 2 ≤ v (Sum.inl ()) ∧ v (Sum.inr ()) = m (v (Sum.inl ()))} →
+            ∃ q c₁ c₂ T, 0 < c₁ ∧ 0 < c₂ ∧ ∀ (P : ℝ), 2 ≤ P → T ≤ P → c₁ * P ^ ↑q ≤ m P ∧ m P ≤ c₂ * P ^ ↑q) :
+    PublishedSemialgebraicPuiseuxTail
+def PaperI.NecessityAnalyticDLMF.PublishedDLMFMonomial : Prop :=
+(∀ (k : ℕ),
+    2 ≤ k →
+      Filter.Tendsto (fun R => ∫ (u : ℝ) in 0 ..R, Real.cos (u ^ k)) Filter.atTop
+        (nhds (NecessityAnalyticDLMF.shape k * Real.cos (NecessityAnalyticDLMF.angle k)))) ∧
+  ∀ (k : ℕ),
+    2 ≤ k →
+      Filter.Tendsto (fun R => ∫ (u : ℝ) in 0 ..R, Real.sin (u ^ k)) Filter.atTop
+        (nhds (NecessityAnalyticDLMF.shape k * Real.sin (NecessityAnalyticDLMF.angle k)))

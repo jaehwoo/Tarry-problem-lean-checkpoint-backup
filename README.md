@@ -1,6 +1,6 @@
-> **[Paper I · 20 December 2026](verification-20261220/)**. Lean verified Lemma 4.3 and Theorem 4.1 under the stated published inputs. Proposition 7.1 still requires a uniform family of null charts. Theorem 1.1 remains open in Lean.
+> **[Paper I · 26 December 2026](verification-20261226/)**. Lean 4.19.0 checked Proposition 7.1 under 19 explicit published hypotheses and Theorem 1.1 for $k\ge14$ under 20. The proof now supplies the real-null charts and the estimates on the same physical families. [Report](verification-20261226/reports/Paper_I_Incidence_and_Main_Verification_20261226.pdf) · [Main theorem](verification-20261226/proof/PaperIMain.lean#L18) · [Exact hypotheses](verification-20261226/evidence/Statements.log#L164-L464). Human review and the lower-degree theorem remain open.
 
-> [Lean verification records through December 13, 2026](verification-20261213/) include the November portfolios, Paper I shell replays and the Paper II corridor and Theorem 7.29(ii) checks. The main theorem remains open in Lean.
+> [20 December](verification-20261220/) records Lemma 4.3, Theorem 4.1 and the earlier incidence reduction. [13 December](verification-20261213/) includes the November portfolios, Paper I shell replays, the Paper II corridor estimate and the local check for Theorem 7.29(ii). These dated records describe the status at the time of each check.
 
 > **Earlier checkpoint-import backup:** All 1,087 originals inventoried in that effort are saved. [Verified catalog and recovery report](checkpoint-import/updates/2026-10-24-all-checkpoints/BACKUP_STATUS.md). Historical checkpoints 72–75 remain unconfirmed.
 

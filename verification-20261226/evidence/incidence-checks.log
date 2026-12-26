@@ -1,0 +1,12 @@
+Checking RealNullAtlas
+PASS RealNullAtlas 24.5 seconds
+MATCH RealNullAtlas
+Checking CoefficientIncidence
+PASS CoefficientIncidence 42.5 seconds
+MATCH CoefficientIncidence
+Checking Proposition71
+PASS Proposition71 50.2 seconds
+MATCH Proposition71
+Checking PaperIMain
+PASS PaperIMain 40.3 seconds
+MATCH PaperIMain
