@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-26",
+  "parent": "ad31cd3c525a7a38f3b31b1a4311996dee16460a",
+  "source": "d71348906cf361c69f542ce735d0ab86f70f6211",
+  "modules": [
+    "TailInputs",
+    "TailSelection",
+    "ResolvedTail",
+    "CubicSumShapes",
+    "CubicSumWindow",
+    "CubicSumApplication",
+    "CubicSumGrid",
+    "CubicSumGroups",
+    "CubicSumConclusion",
+    "CubicSumMass",
+    "CubicSumTransfer",
+    "CubicSumBorel",
+    "AnnularOrder",
+    "AnnularNorm",
+    "AnnularReduction",
+    "AnnularWeighted",
+    "RetainCells",
+    "RetainNorms",
+    "RetainResolved",
+    "RetainScale",
+    "OrbitDerivative",
+    "OrbitCapJacobian",
+    "OrbitLayerCount",
+    "OrbitDisplacement",
+    "OrbitAnglePacking",
+    "OrbitShort",
+    "OrbitBounded"
+  ],
+  "parents": 88,
+  "baseline": 393,
+  "runtime": 4264,
+  "overrides": 23,
+  "audit": [
+    "public entries = 82",
+    "rechecked portfolio bodies = 174",
+    "transitive declarations scanned = 56211",
+    "allowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+  ],
+  "verified": {
+    "II648–665": "PaperII.AdaptiveTail.resolved_linear_tail",
+    "II624–635": "PaperII.CubicSum.grouped_measurable",
+    "II677–679": "PaperII.CubicSum.grouped_le_mass",
+    "II688–698": "PaperII.CubicSum.shape_sum",
+    "S701–708": "PaperI.PlanarPacket.Retained.retained_low_cutoffs",
+    "S607–617": "PaperI.PlanarPacket.bounded_eccentricity"
+  },
+  "conditional": {
+    "II668–698": "PaperII.CubicSum.small_linear from integrable per-shape moments",
+    "II683": "PaperII.CubicSum.shape_integral from II610, II639 and measurability",
+    "II703–714": "PaperII.CubicSum.annular_of_weighted_bounds from the weighted estimates on the actual grid with fixed polynomial losses",
+    "S663–671": "PaperI.PlanarPacket.restricted_stopped_minor with the two stated published inputs",
+    "S595–674": "PaperI.PlanarPacket.coupled_from_measure with explicit continuous volume, restricted area and window hypotheses"
+  },
+  "remaining": [
+    "Instantiate the weighted mass and incidence estimates for the adaptive mesh at II610 and II639",
+    "Complete the annular-to-global and cube deductions and remaining degree arguments",
+    "Prove the continuous orbit-volume and cap-area estimates and apply the count to the actual frequency windows",
+    "Complete the packet reconstruction, overlap and final assembly"
+  ]
+}

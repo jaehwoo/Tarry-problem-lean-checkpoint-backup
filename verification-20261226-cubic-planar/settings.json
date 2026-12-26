@@ -1,0 +1,462 @@
+{
+  "State": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "Differential": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "Shape": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "Uniform": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "LocalControl": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "Taylor": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PhaseExpansion": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "Composition": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "Relative": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "Neighborhood": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "Haar": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PhysicalFrame": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "Containment": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "WindowMass": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "StateNeighborhoods": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "Tangents": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "MinorProjection": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "MatrixShift": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "FinalProjection": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "QChart": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "QVelocity": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "QDensity": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "QBridge": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "TailFrame": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "RecoveredWindow": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "WeightedEstimate": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "QRot": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QAtlas": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QHaarUpper": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QPoly": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QPatch": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QDegree": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QArea": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QFiber": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "RootPersistence": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "RootDimension": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "JetVelocity": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "PoseVelocity": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "PatchConclusion": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "ProjectionBox": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AmbientPacking": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QVolumeDef": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QPoseVolume": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QPoseReduction": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QPoseTransfer": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "QPatchVolume": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "RegularStateCount": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "WeightedRegular": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "CubicArrays": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "CubicEvaluation": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "WeightedSubincidence": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "RecoveredComparison": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveBins": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveCatalogue": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveMesh": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "AdaptiveParameters": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "AdaptiveCarrier": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptivePacking": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveSelection": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveTest": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveComparison": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveExactComparison": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptivePass": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveClose": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveMovement": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveCover": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "AdaptivePieces": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptivePiecesBounds": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptivePiecesDerivatives": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveConstruction": {
+    "synchronous": true,
+    "heartbeats": 200000
+  },
+  "AdaptiveContinuous": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "AdaptiveMembership": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "AdaptiveResolution": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "AdaptivePartition": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "TailScales": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "TailAssembly": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "AdaptiveTail": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "ResolutionTail": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PacketMasks": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PacketReconstruction": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PacketMinors": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PacketOrbit": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PacketBoxes": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PacketPacking": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PacketVariation": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PacketCap": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PacketBound": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "PacketLayer": {
+    "synchronous": false,
+    "heartbeats": 200000
+  },
+  "TailInputs": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "TailSelection": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "ResolvedTail": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "CubicSumShapes": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "CubicSumWindow": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "CubicSumApplication": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "CubicSumGrid": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "CubicSumGroups": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "CubicSumConclusion": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "CubicSumMass": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "CubicSumTransfer": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "CubicSumBorel": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "AnnularOrder": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "AnnularNorm": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "AnnularReduction": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "AnnularWeighted": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "RetainCells": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "RetainNorms": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "RetainResolved": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "RetainScale": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "OrbitDerivative": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "OrbitCapJacobian": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "OrbitLayerCount": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "OrbitDisplacement": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "OrbitAnglePacking": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "OrbitShort": {
+    "synchronous": true,
+    "heartbeats": 800000
+  },
+  "OrbitBounded": {
+    "synchronous": true,
+    "heartbeats": 800000
+  }
+}
