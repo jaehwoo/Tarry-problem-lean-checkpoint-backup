@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-26",
+  "manuscript": "https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/commit/46ffd43b3fe2c3d8b711971b8c921528f9b44763",
+  "public_paper_II_tex_sha256": {
+    "before": "14a5105234fe02a53c3dee42dc577ba7764500ee753ab2151f51ab9390c3f42b",
+    "after": "fc8ffc479c4be80316ae45c6efc9266fb779af0530129e61b74cfac33457be1a"
+  },
+  "edit": "II491 only, add H ≥ 1 to Lemma 3.10(ii). This also governs (iii). II507 supplies it for II518.",
+  "checked": [
+    "II506–525 Lemma 3.11(i) and (ii), fixed fine side cap, no lower side ratio",
+    "II520 projected volume estimate, 9^6 regular solutions sufficient",
+    "II527–550 active label bound and weighted inequalities under explicit selector, frame and coefficient bounds"
+  ],
+  "open": [
+    "Coefficient norm and realized jet identification",
+    "II559–577 adaptive partition",
+    "Full coupled overlap in Supplement",
+    "Lower-degree main theorem and human review"
+  ],
+  "sharp_general_bezout_established": false,
+  "lean_modules": 22,
+  "audit": [
+    "public entries = 164",
+    "rechecked portfolio bodies = 243",
+    "transitive declarations scanned = 46883",
+    "allowed axioms encountered = #[propext, Quot.sound, Classical.choice]"
+  ],
+  "historical_objects": 259,
+  "historical_mathlib_variants": [
+    "Mathlib.Algebra.MvPolynomial.Rename",
+    "Mathlib.Algebra.Order.CauSeq.Basic",
+    "Mathlib.Algebra.Polynomial.Coeff",
+    "Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno",
+    "Mathlib.Analysis.Convex.Function",
+    "Mathlib.Analysis.SpecialFunctions.Bernstein",
+    "Mathlib.CategoryTheory.Products.Basic",
+    "Mathlib.Data.Finset.NoncommProd",
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.List.Sublists",
+    "Mathlib.Data.Nat.Bits",
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.GroupTheory.SpecificGroups.Cyclic",
+    "Mathlib.MeasureTheory.Covering.Besicovitch",
+    "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue",
+    "Mathlib.MeasureTheory.Measure.Stieltjes",
+    "Mathlib.SetTheory.Cardinal.Pigeonhole",
+    "Mathlib.Topology.MetricSpace.Completion",
+    "Mathlib.Topology.UniformSpace.Cauchy"
+  ]
+}

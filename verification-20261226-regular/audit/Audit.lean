@@ -1,0 +1,102 @@
+import QRot
+import QAtlas
+import QHaarUpper
+import QPoly
+import QPatch
+import QDegree
+import QArea
+import QFiber
+import RootPersistence
+import RootDimension
+import JetVelocity
+import PoseVelocity
+import PatchConclusion
+import ProjectionBox
+import AmbientPacking
+import QVolumeDef
+import QPoseVolume
+import QPoseReduction
+import QPoseTransfer
+import QPatchVolume
+import RegularStateCount
+import WeightedRegular
+import Lean
+open Lean Elab Command
+
+/- Mathematical declaration audit on the checked kernel environment. -/
+set_option maxRecDepth 8192
+set_option maxHeartbeats 0
+
+run_cmd do
+  let env ← getEnv
+  let mut targets : Array Name := #[]
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let newModules : Array Name := #[`QRot, `QAtlas, `QHaarUpper, `QPoly, `QPatch, `QDegree, `QArea, `QFiber, `RootPersistence, `RootDimension, `JetVelocity, `PoseVelocity, `PatchConclusion, `ProjectionBox, `AmbientPacking, `QVolumeDef, `QPoseVolume, `QPoseReduction, `QPoseTransfer, `QPatchVolume, `RegularStateCount, `WeightedRegular]
+  let mut localNames : NameHashSet := {}
+  let mut modules := #[]
+  for m in env.header.moduleNames, md in env.header.moduleData do
+    if newModules.contains m then
+      modules := modules.push m
+      for n in md.constNames do
+        localNames := localNames.insert n
+        let some ci := env.checked.get.find? n | throwError "missing local result {n}"
+        if ci.isTheorem && !n.isInternalDetail then
+          targets := targets.push n
+  for m in newModules do
+    unless modules.contains m do throwError "module missing from audit {m}"
+  let mut pending := targets
+  let mut seen : NameHashSet := {}
+  let mut checked := 0
+  let mut used := #[]
+  let mut rows := #[]
+  while !pending.isEmpty do
+    let n := pending.back!
+    pending := pending.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let some ci := env.checked.get.find? n | throwError "missing declaration {n}"
+    if ci.isUnsafe || ci.isPartial then throwError "unsafe or partial mathematical dependency {n}"
+    if ci.type.hasSorry || ci.type.hasMVar || ci.type.hasFVar then throwError "unclosed or placeholder type {n}"
+    pending := pending ++ ci.type.getUsedConstants
+    match ci with
+    | .axiomInfo _ =>
+      unless allowed.contains n do throwError "unapproved transitive axiom {n}"
+      used := used.push n
+    | .inductInfo v =>
+      pending := pending ++ v.ctors.toArray
+    | _ => pure ()
+    if let some body := ci.value? true then
+      if body.hasSorry || body.hasMVar || body.hasFVar then throwError "unclosed or placeholder body {n}"
+      pending := pending ++ body.getUsedConstants
+      if localNames.contains n then
+        match Kernel.check env {} ci.type with
+        | .error _ => throwError "kernel type failure {n}"
+        | .ok _ => pure ()
+        let actual ← match Kernel.check env {} body with
+          | .error _ => throwError "kernel body failure {n}"
+          | .ok t => pure t
+        unless Kernel.isDefEqGuarded env {} actual ci.type do throwError "kernel type mismatch {n}"
+        checked := checked+1
+        rows := rows.push s!"{n}\t{ci.type.hash}\t{body.hash}"
+    else if localNames.contains n then
+      match ci with
+      | .inductInfo _ | .ctorInfo _ | .recInfo _ =>
+        match Kernel.check env {} ci.type with
+        | .ok _ => pure ()
+        | .error _ => throwError "kernel inductive/constructor/recursor type failure {n}"
+      | _ => throwError "unexpected bodyless portfolio declaration {n}"
+  for n in targets do
+    unless localNames.contains n && seen.contains n do throwError "uncounted public result {n}"
+    logInfo m!"{n} -> checked in dependency union"
+  let resultDir : String := "evidence/"
+  liftIO <| IO.FS.createDirAll resultDir
+  liftIO <| IO.FS.writeFile (resultDir ++ "all-imports.txt") (String.intercalate "\n" (env.header.moduleNames.toList.map toString) ++ "\n")
+  liftIO <| IO.FS.createDirAll resultDir
+  liftIO <| IO.FS.writeFile (resultDir ++ "kernel-bodies.tsv") (String.intercalate "\n" rows.toList ++ "\n")
+  liftIO <| IO.FS.writeFile (resultDir ++ "visited.txt") (String.intercalate "\n" (seen.toList.map toString) ++ "\n")
+  liftIO <| IO.FS.writeFile (resultDir ++ "closure-summary.txt")
+    s!"public entries = {targets.size}\nrechecked portfolio bodies = {checked}\ntransitive declarations scanned = {seen.toList.length}\nallowed axioms encountered = {used}\n"
+  let mods := env.header.moduleNames.filter fun n => n.getRoot == `PaperILean || newModules.contains n
+  liftIO <| IO.FS.writeFile (resultDir ++ "loaded-project-modules.txt") (String.intercalate "\n" (mods.toList.map toString) ++ "\n")
+  logInfo m!"PASS: {targets.size} public entries, {checked} portfolio bodies, {seen.toList.length} transitive mathematical declarations, axioms {used}."
+
