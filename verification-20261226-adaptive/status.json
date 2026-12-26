@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-26",
+  "scope": "Paper II Propositions 3.12 and 3.13",
+  "source": "46ffd43b3fe2c3d8b711971b8c921528f9b44763",
+  "parent": "ad4a205e4eaf323b3e477ace70fc6d3575f131b7",
+  "modules": [
+    "CubicArrays",
+    "CubicEvaluation",
+    "WeightedSubincidence",
+    "RecoveredComparison",
+    "AdaptiveBins",
+    "AdaptiveCatalogue",
+    "AdaptiveMesh",
+    "AdaptiveParameters",
+    "AdaptiveCarrier",
+    "AdaptivePacking",
+    "AdaptiveSelection",
+    "AdaptiveTest",
+    "AdaptiveComparison",
+    "AdaptiveExactComparison",
+    "AdaptivePass",
+    "AdaptiveClose",
+    "AdaptiveMovement",
+    "AdaptiveCover",
+    "AdaptivePieces",
+    "AdaptivePiecesBounds",
+    "AdaptivePiecesDerivatives",
+    "AdaptiveConstruction",
+    "AdaptiveContinuous",
+    "AdaptiveMembership",
+    "AdaptiveResolution",
+    "AdaptivePartition"
+  ],
+  "audit": [
+    "public entries = 103",
+    "rechecked portfolio bodies = 214",
+    "transitive declarations scanned = 53326",
+    "allowed axioms encountered = #[Classical.choice, propext, Quot.sound]"
+  ],
+  "prior_files": {
+    "PaperIICubicLocalComparison.lean": "a54cb02827efaea9a21f555ab16bdb767bb35c57dcd6a458245102420461cc5f",
+    "PaperIIRegularizer.lean": "68d98e63fec2af6dd34841b1a12f6e46e0b44a5ee58092413867c5434fc8ed8c"
+  },
+  "statements": {
+    "II535–550": "PaperII.DifferentialWeight.weighted_subincidence",
+    "II559–599": "PaperII.Adaptive.adaptive_partition"
+  },
+  "remaining": [
+    "Apply the construction to the existing adaptive-tail theorem, including the minimizing-jet bound on the enlarged center set",
+    "Verify the Supplement retained cutoffs, continuous orbit volume, cap area and coupled overlap",
+    "Complete further lower-degree arguments and the main theorem"
+  ]
+}
