@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-27",
+  "title": "Paper II · The regular d-chart on the full pivot set",
+  "source": "d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5",
+  "prior_lean": "71f590601d02a5126f359540b7809490a0e2c1e5",
+  "modules": [
+    "PivotChoice",
+    "PivotWindow",
+    "PivotRank",
+    "PivotUnit",
+    "PivotPrice",
+    "PivotRestriction",
+    "PivotTail",
+    "PivotEstimate",
+    "PivotFamily",
+    "PivotSum",
+    "PivotSummation"
+  ],
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "scope": "Paper II II781–801 and II870. Regular d-chart theorem for every admissible label satisfying the pivot test in a fixed prepared RQ presentation, with full-rank priority at I1406.",
+  "statement": "low:4:rd:theorem",
+  "status": "All three clauses proved under the accepted published inputs. The mask is the original selection intersected with the II785 inequality. The identification with only the allocated d mode would miss the full-rank overlap.",
+  "main": "PaperII.DChart.Pivot.pivot_summation",
+  "fixed_shape": "PaperII.DChart.Pivot.fixed_shape",
+  "inputs": [
+    "PublishedCylindricalInitialBandDecomposition",
+    "PublishedFiniteConnectedCover",
+    "PublishedRealSemialgebraicity"
+  ],
+  "parameters": "38 < p < 39, 0 < η < (39-p)/(p-1). The incidence powers precede the family. The assignment precedes the amplitude and weights.",
+  "powers": [
+    "p-38",
+    "1-η(p-1)",
+    "p-34"
+  ],
+  "decay": "σ=(1-δ)(p-38)/(32p) in the proof, with the original physical cutoff δ.",
+  "audit": {
+    "public_entries": 22,
+    "local_bodies": 40,
+    "transitive_declarations": 63698,
+    "explicit_axiom_checks": 22,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "correspondence": {
+    "II781–785": [
+      "columns",
+      "window_closed",
+      "deletion_fifth",
+      "pivot_fifth"
+    ],
+    "I1406": [
+      "pivot_residual_le",
+      "pivot_mode",
+      "pivot_split"
+    ],
+    "II791–794": [
+      "unit_volume",
+      "rqPart_restrict_d",
+      "pivot_tail",
+      "volume_side",
+      "fixed_shape"
+    ],
+    "II796–799": [
+      "fixed_shape",
+      "printed_moment"
+    ],
+    "II801 and II870": [
+      "pivot_allocation",
+      "pivot_measurable",
+      "pivot_annulus",
+      "pivot_dyadic",
+      "pivot_physical",
+      "pivot_summation"
+    ]
+  },
+  "remaining": [
+    "Residual regular coefficient volume II871–881, starting with the small-D chart omitting T_z at II883.",
+    "Complete the other quartic assignments, later degrees and final assembly."
+  ],
+  "manuscript_modified": false,
+  "whole_statement_credit": 1,
+  "human_review": "pending",
+  "report": "Tarry_Regular_D_Pivot_Verification_20261227.pdf",
+  "report_sha256": "afc8472069d73e5ddc0f4b6680fb552065764dc751739c30c0521018827b31ec",
+  "sources_archive": "Lean_Sources_Regular_D_Pivot_20261227.zip"
+}

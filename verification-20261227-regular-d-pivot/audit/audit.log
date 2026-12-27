@@ -1,0 +1,25 @@
+PaperII.DChart.pivot_mode -> checked in dependency union
+PaperII.DChart.pivot_tests -> checked in dependency union
+PaperII.DChart.pivot_split -> checked in dependency union
+PaperII.DChart.pivot_inr -> checked in dependency union
+PaperII.DChart.pivot_residual_le -> checked in dependency union
+PaperII.DChart.Pivot.columns -> checked in dependency union
+PaperII.DChart.Pivot.window_closed -> checked in dependency union
+PaperII.DChart.deletion_fifth -> checked in dependency union
+PaperII.DChart.pivot_fifth -> checked in dependency union
+PaperII.DChart.Pivot.unit_volume -> checked in dependency union
+PaperII.DChart.Pivot.volume_side -> checked in dependency union
+PaperII.DChart.Pivot.printed_moment -> checked in dependency union
+PaperII.DChart.Pivot.log_side -> checked in dependency union
+PaperII.DChart.rqPart_restrict_d -> checked in dependency union
+PaperII.DChart.pivot_tail -> checked in dependency union
+PaperII.DChart.Pivot.fixed_shape -> checked in dependency union
+PaperII.DChart.Pivot.pivot_allocation -> checked in dependency union
+PaperII.DChart.Pivot.pivot_measurable -> checked in dependency union
+PaperII.DChart.Pivot.pivot_dyadic -> checked in dependency union
+PaperII.DChart.Pivot.pivot_annulus -> checked in dependency union
+PaperII.DChart.Pivot.pivot_physical -> checked in dependency union
+PaperII.DChart.Pivot.pivot_summation -> checked in dependency union
+PASS: 22 public entries, 40 portfolio bodies, 63698 transitive mathematical declarations, axioms [propext,
+ Quot.sound,
+ Classical.choice].

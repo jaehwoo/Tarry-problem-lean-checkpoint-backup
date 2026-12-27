@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. The regular d-chart on the full pivot set},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}27 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-regular-d-pivot/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+\heading{The regular \(d\)-chart on the full pivot set}
+\block{\textbf{Paper II, \src{781}{II781--801} and \src{870}{II870}.} The estimates extend to every admissible label satisfying the inequality at II785 in the fixed upper-affine presentation. A label in the overlap retains its full-rank assignment. Its contribution is included at unit length.}
+\sect{What the pivot condition selects}
+Write \(\mathcal R\) for the augmented orbit matrix at the pulled-back label. The columns have order \(A,C,T_x,D,T_y,T_z\). Deleting \(D\) gives the matrix \(L_d\) of II783, including the physical coordinates. For \(P\ge2\) and a fixed integer \(a\ge1\), the new event is
+\[
+ \mathcal A_j^d=\{F:\ j\text{ is selected at }F,\quad \sigma_{\min}(L_d)\ge P^{-a}\}.
+\]
+The pivot is evaluated before chart selection. The \leanfile{PivotWindow}{column and closedness checks} use the original coefficient variable. The physical selection is Borel.
+\sect{Entry into the regular assignment}
+The \leanfile{PivotRank}{deletion inequality} gives \(\sigma_{\min}(L_d)\le\sigma_5(\mathcal R)\). Indeed, the five-dimensional coordinate hyperplane \(x_D=0\) meets the span of the last two right singular vectors in a nonzero vector \(x\). On that vector,
+\[
+ \sigma_{\min}(L_d)\|x\|\le\|\mathcal R x\|\le\sigma_5(\mathcal R)\|x\|.
+\]
+This argument permits ties and zero singular values. The stopped-state and frame bounds come from the prepared catalogue, so every selected pivot label receives one piece.
+\sect{Where the overlap goes}
+In the common preparation \(n\ge a\) is the rank exponent. Its residual cutoff satisfies \(\mu\le P^{-n}\le P^{-a}\). Thus no secondary five-column mode can occur on this event. With \(\varepsilon\) the full-rank cutoff, the \leanfile{PivotChoice}{priority equivalences} on the pivot set are
+\[
+ \text{full mode}\ \Longleftrightarrow\ \sigma_6(\mathcal R)\ge\varepsilon,
+ \qquad d\text{ mode}\ \Longleftrightarrow\ \sigma_6(\mathcal R)<\varepsilon.
+\]
+Equality at the pivot threshold is included. Equality at the full-rank threshold goes to full rank, as specified at \href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_I.tex\#L1406}{I1406}. Full pieces have level \code{none}. The \leanfile{PivotRestriction}{representative image} at each level \code{some n}, including \code{some 0}, is unchanged by restricting to the assigned \(d\) branch.
+\newpage
+\heading{Bounds on the same selection}
+\sect{I. Count and coefficient volume}
+The \leanfile{PivotEstimate}{fixed-shape theorem} quantifies over the RQ data before forming the event. It retains the count \(P^C\Lambda H\), multiplicity and cutoff \(H\le P^C/d_2\) of the common assignment. In the representative coordinates of each original frame, \leanfile{PivotUnit}{unit length} costs at most \(P^{(a+1)\dim \mathcal P_4}\), where \(\dim \mathcal P_4=34\) counts nonconstant monomials. For every \leanfile{PivotTail}{dyadic level} \(H=2^n\), the bound is
+\[
+ \big[P(1+\log P+\log d_1^{-1})\big]^s H^{-36}
+ \le P^{2s}(1+\log d_1^{-1})^s H^{-36}.
+\]
+The \leanfile{PivotPrice}{comparison} uses \(\log P\le P-1\) and \(0<d_1\le1\). Both unit cases can be combined by subadditivity.
+\sect{II. The fixed-shape moment}
+For \(38<p<39\), take \(0<\eta<(39-p)/(p-1)\) and \(q=(1+\eta)(p-1)\). On the coefficient region \(S\) of the prepared catalogue, for every fixed \(b_j\ge0\) and \(v_j=|\det B_j|\), the measurable majorant yields
+\[
+ \int_S\!\left(\sum_j b_jv_j\mathbf1_{\mathcal A_j^d}(F)\right)^p dF
+ \lesssim_p P^{C_p}\Lambda^{p-1}(1+\log d_1^{-1})^{C_p}
+ d_2^{-(q-36)}\sum_j b_j^p v_j^{p-35}.
+\]
+The same estimate holds after restriction. The constants precede the family and the weights. The bounded contribution uses the original stopped window.
+\sect{III. Physical summation}
+On the \leanfile{PivotFamily}{original physical catalogue}, the event is measurable and precedes the amplitude. For smooth amplitudes with fixed compact support and a common sup bound, the \leanfile{PivotSum}{annular estimate} is \(O(R^{-\sigma})\) for some \(\sigma>0\). The \leanfile{PivotSummation}{summation theorem} gives \(L^p\) membership for the positive and complex sums on each annulus and summability of the larger norm over dyadic radii.
+\sect{Scope and checks}
+The three accepted published inputs are cylindrical initial-band decomposition, finite connected covers and real semialgebraicity. The residual regular estimate starting at \src{871}{II871} and the full quartic incidence argument remain separate. The overlap was a gap in the earlier formalization. The manuscript needs no change here.
+\block{Lean 4.19.0 checked 11 modules and 22 explicit axiom queries. The audit checked 22 public entries and 40 local bodies and traversed 63,698 declarations. Only \code{propext}, \code{Classical.choice} and \code{Quot.sound} occurred as axioms. Human review remains pending.}
+\end{document}
