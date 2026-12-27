@@ -1,0 +1,2 @@
+PASS 290 signed/zero/transition cases, original box and four sharp costs, H^-73 endpoint
+PASS signed centre, exact character and threshold tests [('Cf', 144), ('Mf', 648), ('Pf', 384)]

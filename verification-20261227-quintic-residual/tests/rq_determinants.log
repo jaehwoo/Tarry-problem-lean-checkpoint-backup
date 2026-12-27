@@ -1,0 +1,13 @@
+Mf absolute determinant 5546527766851092480 output (26, 114, 14) samples [18, 17, 10, 10]
+Pf absolute determinant 10983370863150 output (24, 70, 32) samples [20, 14, 13, 8]
+Cf absolute determinant 330176000/6561 output (17, 50, 56) samples [19, 12, 12, 12]
+Pa absolute determinant 772886014477410984630681600 output (24, 32, 70) samples [20, 14, 13, 8]
+Me absolute determinant 5546527766851092480 output (26, 14, 114) samples [18, 17, 10, 10]
+Le absolute determinant 17433922005 output (24, 24, 84) samples [19, 14, 14, 8]
+Ce absolute determinant 487/1161683025219092623645605888 output (23, 27, 107) samples [20, 18, 17]
+Md absolute determinant 1150471189139816448000 output (16, 24, 103) samples [16, 14, 13, 12]
+Cd absolute determinant 310841/2821109907456 output (17, 18, 120) samples [15, 14, 13, 13]
+PASS 495 ordered row pairs, nine exact determinants, four gradings, grade-lowering perturbations and singularity at colliding nodes.
+PASS RQData and VSampleData match S1056–1174, II1181–1189 and the ordered quintic input basis.
+PASS the lower-grade invariance can fail at nonzero Pf a_t, Me d_t and Pa z-shears.
+PASS Pa changing f_2 from 0 to 1 gives absolute ratio 1 at zero shears and 487/28 with just b_1=1.

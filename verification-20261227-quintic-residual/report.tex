@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Quintic residual regular tail},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}27 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 3}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-quintic-residual/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+\heading{The quintic residual regular tail}
+\block{\textbf{Result under three published hypotheses.} Lean verifies parts (i) and (ii) of \src{1161}{Paper II, lines 1161--1170} for the common residual assignment. The \leanfile{RQActual}{final theorem} uses the original labels for both the count and the volume. This completes one numbered statement.}
+\sect{The assigned event}
+Fix the prepared physical catalogue, \(P\geq2\), the original index \(j\), and \(H\geq1\). Let \(E_j(H)\) denote the coefficient image in the original frame of \(j\), restricted to selected phases for which \(j\) receives a residual piece of length \(H\). Fix the phase for the count. The cutoff applies to received pieces, and the volume estimate holds for every length, with an empty event at unattained lengths.
+\[
+ \begin{aligned}
+  \#\{j \text{ selected on a fixed residual piece}\}&\le P^C\Lambda H,\\
+  1\le H&\le P^C d_2^{-1},\\
+  \operatorname{vol}_{55}E_j(H)&\le P^C H^{-73}(1+\log P+\log d_1^{-1})^C .
+ \end{aligned}
+\]
+The constants are fixed before the physical shape, phase, index and length. The \leanfile{RQTEvent}{assignment} takes full rank and the regular \(d\) pivot into account first. Each selected residual label has one receiving piece. Indices with coincident frames keep their multiplicity in the \leanfile{RQFAssignment}{count and weight identity}.
+\sect{Why the exponent is \(73\)}
+In the chart omitting \(T_z\), the significant-\(\alpha\) test \(M_f\) costs the most. Write \(u=H^2\sup|\delta|\). For \(u\lesssim_P H\) each additional sample has net cost at most \(P^CH^5\), and the volume power is \(H^{-85}\). In the enlarged box, \(u\lesssim_P H^2\), and \src{1210}{II1210--1214} gives
+\[
+   H^{-100}(H u^4)^3=H^{-97}u^{12}\lesssim_P H^{-73}.
+\]
+There are four samples, including the anchor. The \leanfile{RQTUnion}{union estimate} can use the same upper bound \(P^CH^9\) for each of the three additional nets throughout this chart. This covers the endpoint without summing an extra net at the anchor.
+\sect{Returning to the original coordinates}
+The \leanfile{RQHeight}{length event} also includes \(H=1\). Both a piece with no dyadic level and one with exponent zero have that length. The first is covered by the bounded coefficient window. At a dyadic level, strict increase of \(2^e\) identifies the only possible exponent. The \leanfile{RQOriginal}{restricted change of frame} costs at most \(8^{70}\), absorbed by increasing the power of \(P\) by \(3\cdot70\).
+\newpage
+\heading{The nine sampling certificates}
+The \supp{1056}{Supplement, lines 1056--1174} specifies 495 ordered sample and monomial pairs. Lean uses the 55 nonconstant input monomials in total degree and lexicographic order. The \leanfile{RQPrinted}{exact determinant table} below gives the unit-scale absolute values at \(t=0,\ldots,m-1\). For a diagonal change with entries \(x,y,z\ne0\), the signed multiplier is \(x^{70-r_x}y^{70-r_y}z^{70-r_z}\).
+\begin{center}\small\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccr@{}}
+Minor & \(m\) & Extra nets & \((r_x,r_y,r_z)\) & \(|\det|\)\\\hline
+\(M_f\)&4&3&\((26,114,14)\)&\(5546527766851092480\)\\
+\(P_f\)&4&3&\((24,70,32)\)&\(10983370863150\)\\
+\(C_f\)&4&3&\((17,50,56)\)&\(330176000/6561\)\\
+\(P_a\)&4&3&\((24,32,70)\)&\(772886014477410984630681600\)\\
+\(M_e\)&4&3&\((26,14,114)\)&\(5546527766851092480\)\\
+\(L_e\)&4&3&\((24,24,84)\)&\(17433922005\)\\
+\(C_e\)&3&2&\((23,27,107)\)&\(487/1161683025219092623645605888\)\\
+\(M_d\)&4&3&\((16,24,103)\)&\(1150471189139816448000\)\\
+\(C_d\)&4&3&\((17,18,120)\)&\(310841/2821109907456\)\\\hline
+\end{tabular*}
+\end{center}
+The certificates \(C_f,C_e,C_d\) use different rows of the cubic model \(Q\). The \(M_d\) certificate uses the model \(R\). Lean reuses \(R_4\) after permuting the rows and identifies \(C_d\) with \(Q_4\) in the printed order.
+\sect{Exact transfer and perturbation}
+For \(M_f\) and \(M_e\), the grades are \(x\)-degree plus \(y\)-degree and \(x\)-degree plus \(z\)-degree, respectively. The \leanfile{RQGrades}{multiplicities} are \((5,10,12,12,10,6)\). For \(P_f\) and \(P_a\), the respective \(y\)- and \(z\)-degrees have counts \((20,15,10,6,3,1)\).
+The \leanfile{RQBlocks}{exact identities} use \(a_t=0\) for \(P_f\), \(d_t=0\) for \(M_e\), and the limiting \(P_a\) model with \(b_t=d_t=0\). For example, at \(P_a\) a translation in \(z\) lowers the grade, whereas a shear adding \(z\) to \(x\) or \(y\) can raise it. The \leanfile{RQMarginCore}{comparison argument} handles the nonzero errors by rescaling before applying determinant continuity. The rescaling is chosen after fixing the determinant margin.
+\sect{A test of the implicit restriction at II1200}
+In the \(P_a\) model start from \((a_t,b_t,c_t,d_t,e_t,f_t)=(2t,0,t^2,0,t,0)\) at \(t=0,1,2,3\). Changing \(f_2\) to one leaves the absolute determinant unchanged. If we first set just \(b_1=1\), the same change of \(f_2\) instead gives
+\[
+\frac{|\det(b_1=1,\ f_2=1)|}{|\det(b_1=1,\ f_2=0)|}=\frac{487}{28}.
+\]
+This \href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-quintic-residual/tests/rq_determinants.py}{exact elimination test} concerns arbitrary sample arrays. It rules out extending the identity to unrestricted shears. The prepared-curve proof uses the limiting identity and a separate estimate for errors.
+\newpage
+\heading{From the samples to the tail}
+\sect{Accounting for the nets}
+The table records the manuscript's scale calculation at \src{1206}{II1206--1278}. Each row charges the original net to the \(m-1\) additional samples. Determinant gains appear in the denominator. Powers of \(P\) and the allowed logarithms are suppressed. The formal proof uses common upper bounds where they suffice for \(H^{-73}\).
+\begin{center}\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+Range & Minor & Net per extra sample & Volume at most\\\hline
+\(T_z\), small \(u\), significant \(\alpha\) & \(M_f\)& \(H^5\)&\(H^{-85}\)\\
+\(T_z\), large \(u\), significant \(\alpha\) & \(M_f\)& \(Hu^4\)&\(H^{-73}\)\\
+\(T_z\), small \(u\), significant \(\chi\) & \(P_f\)& \(H^5\)&\(H^{-115}\)\\
+\(T_z\), ordered parabolic & \(P_f\)& \(Hv^2u^2\)&\(H^{-109}\)\\
+\(T_z\), cubic & \(C_f\)& \(r^3u^4/H^2\)&\(H^{-125}\)\\\hline
+Significant \(A\), \(UW\lesssim_P H\) & \(P_a\)&\(H^4U^2W\)&\(H^{-112}W^{-3}\)\\
+Significant \(A\), \(uw\gg_P H\) & \(C_e\)&\(H^2u^4w^3\)&\(H^{-90}(uw/H)^{-47}u^{-35}\)\\\hline
+Central, both bounded & \(M_e\)&\(H^2UV_0^2WM\)&\(H^{-85}\)\\
+Central, only \(UV_0/H\) large & \(L_e\)&\(H^3U^3\)&\(H^{-83}U^{-23}\)\\
+Central, both large & \(C_e\)&\(U^3V_0^3W^3\)&\(H^{-84}\)\\
+Interchanged, \(u_*W\) bounded & \(M_d\)&\(HU^2V_0^2W^3\)&\(H^{-91}\)\\
+Interchanged, \(u_*W\) large & \(C_d\)&\(HU^2V_0^2W^3\)&\(H^{-89}(u_*W)^{-53}\)\\\hline
+\end{tabular*}\end{center}
+Here \(U,W\) are the widths for the indicated chart. In the central chart \(M=\max(U,W)\), and the two ratios are \(UV_0/H\) and \(V_0W/H\). Interchange applies when only the second ratio is large. The \leanfile{RQYCentral}{interchanged comparison} keeps the original \(b\) levels. After the \leanfile{RQACentralSum}{scalar estimates}, the actual union uses a \leanfile{RQYTrade}{common gain} \(H^{98}W^9\) for both cases, using \(W\lesssim_P H\) and the cubic threshold.
+\sect{Scope of verification}
+The published inputs retained in the theorem are cylindrical initial-band decomposition, finite connected covers and real semialgebraicity. Lean 4.19.0 compiled 118 modules. The 1434 axiom queries and the independent audit of 715 public entries, 3131 local bodies and 58,959 transitive declarations found only \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+No fatal flaw, repairable mathematical error or typo was found in the checked claims. The \(P_a\) restriction is implicit in the model at \src{1200}{II1200--1204}. The manuscripts were unchanged. Human review and the main theorem remain open. The next target is the \src{1285}{sextic regular count at II1285--1301}.
+\end{document}
+
