@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Significant A in the quartic chart},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}27 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-significant-a/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+\heading{The significant-\(A\) estimate}
+\block{\textbf{Step 2 at \src{947}{II947--974} is verified on the assigned event.} For the residual regular quartic family, only the central \(T_y\) contribution remains in the coefficient-volume estimate at \src{877}{II877}. The full statement remains open.}
+
+\sect{Which coefficients are counted}
+Fix a physical label \(j\) and dyadic length \(H=2^e\). Write \(V_A(j,e)\) for the coefficient image in the original RQ coordinates of the assigned pieces omitting \(A\), with any further restriction on the event. The \leanfile{ASharpLong}{long-section theorem} gives integers \(s,d\) such that
+\[
+  \operatorname{vol} V_A(j,e)\le P^s H^{-46},\qquad P\ge 2,\qquad H\ge P^d.
+\]
+The exponents precede the scale, bin, assignment and restricted event. The \leanfile{AComplete}{catalogue theorem} supplies the required preparation. It assumes the three accepted published inputs on cylindrical initial-band decomposition, finite connected cover and real semialgebraicity. The assignment respects full-rank priority.
+
+\sect{Why the transverse rate cannot cancel}
+In the signed \(a\)-clock, the bounded frame change at \href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_I.tex\#L1584-L1593}{I1584--1593} yields
+\[
+ \widetilde V=A+(\delta-\beta')D+(\eta+\beta\gamma-\tau')T_y+\gamma T_z .
+\]
+The \leanfile{ARank}{rank exponent} is fixed before the terminal cutoff. This order matters because \(\eta+\beta\gamma\) can vanish if the cutoff is fixed too early. The \leanfile{AFullSlot}{selected slot} now has \(|\eta+\beta\gamma-\tau'|\ge P^{-C}\) throughout. Relative preparation compares \(u=H\sup|\delta-\beta'|\) and \(w=H\sup|\gamma|\) to their anchor values within powers of \(P\), including zero. Set \(U=\max(1,u)\), \(W=\max(1,w)\).
+
+\sect{Two sampling scales}
+The \leanfile{ABand}{signed construction} chooses the same sample levels throughout each occupied band. It uses \(B=P^n\ge8\) large enough for all determinant margins. The test is applied to the anchor versions of \(U,W\). Conditioning factors are suppressed below.
+\[
+\begin{array}{c|c|c|c}
+ \text{range} & \text{states} & \text{determinant gain} & \text{cost per extra state}\\ \hline
+ UW\le B^{12}H &4& H^{66}&H^4U^2W\\
+ UW>B^{12}H &3& H^{29}u^{43}w^{27}& H^2u^4w^3
+\end{array}
+\]
+The smaller-product case uses spacing \(H/B^{24}\). The \(z\)-degree grading removes the independent translations and the \(W\) power. In the other case \(U=u,\ W=w\) at the anchor before division, and spacing \(H/B^5\) controls the middle-translation error. Both clock signs are retained.
+
+The \leanfile{AFixed}{original-coordinate net} is charged three times or twice respectively. Dividing the third or second power of the net cost by the corresponding determinant gives
+\[
+ H^{-54}U^6 W^3\quad\text{or}\quad H^{-25}u^{-35}w^{-21}=H^{-46}(uw/H)^{-21}u^{-14}.
+\]
+In the first range, summing \(U\) leaves \(H^{-48}W^{-3}\) up to conditioning. In the second, sum first over \(w\) with \(uw\ge H\). The \leanfile{ASharp}{dyadic sums} give \(H^{-48}\) and \(H^{-46}\) up to powers of \(P\). The \leanfile{ASharpRealized}{combined bound} gives exponent \(46\) on long sections. The all-level argument only needs \(38\).
+\newpage
+\heading{The remaining central chart}
+\block{The \leanfile{AYReuseCatalogue}{all-level bound} on the same physical assignment is
+\[
+ \operatorname{vol}V_{\rm RQ}(j,e)\le P^{s'}H^{-36}+\operatorname{vol}V_{T_y}(j,e).
+\]
+Here \(V_{T_y}\) denotes the residual chart omitting \(T_y\). The catalogue retains the length cutoff, multiplicity, count and weight identities.}
+
+\sect{What is available at \src{975}{II975--1059}}
+The \leanfile{AYEvent}{central path theorem} uses nine prepared expressions. It controls the two transformed rates \(\alpha+\tau'\) and \(\beta-\tau\delta\) directly. The central rate stays significant. The signed primitive has differential \(de-d\,df\), so a prescribed clock value does not in general prescribe an \(e\) level. The \leanfile{AYPortion}{width estimates} retain the terms from changing back to the original coordinates.
+
+All six \leanfile{AMargins}{determinant margins} are available, including the two models used after coordinate interchange. At \(d_i=0\) the mixed certificate is independent of \(a_i,c_i,f_i\). No lower bound on \(\alpha+\beta\gamma\) is used. The \leanfile{AYMeshE}{fixed-\(e\)} and \leanfile{AYMeshB}{fixed-\(b\)} nets cost an extra \(V_0\) and \(U\), respectively. A \leanfile{AYMeshD}{fixed-\(d\)} slice needs no extra factor. The \leanfile{ACentralClock}{crossing criteria} retain the \(\tau_0 d\) correction in the original relative \(b\) coordinate. They require quantitative rate bounds.
+
+The \leanfile{ACentralSlice}{central summation theorem} gives \(H^{-36}\) up to conditioning and logarithmic factors, conditional on the actual group estimates and the upper bound for the exact \(u_*\) in the interchange case.
+
+\sect{What must still be proved}
+For each occupied central group, select common relative levels of \(e,d\) or \(b\) on the actual paths. Establish the determinant comparison and sampling costs on those same tuples. For \src{1030}{II1030--1057}, the interchange must retain \(X=\max(1,u_*W)\), the lower-shear and diagonal errors, and the stated order of the comparison fractions. The triangular model alone does not transfer the estimate to the full system. Then sum the groups and insert the resulting bound in \src{877}{II877}.
+
+\sect{Manuscript checks and reproducibility}
+\textbf{Sign convention.} In the listed row order with the project's monomial order, exact rational arithmetic gives \(+624127031377920\) at \src{955}{II955} and \(+2125764\) at \src{1010}{II1010}. Both printed signs are negative. Lean verifies the absolute constants used at \supp{833}{S833--843}. This convention difference has no effect on volume. No fatal flaw or required technical correction was found in the verified step. The manuscripts are unchanged.
+
+Lean 4.19.0 compiled 112 modules. The 334 explicit axiom checks found no dependencies beyond \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The audit checked 344 public entries, rechecked 1709 local bodies and visited 57,681 declarations. Run \code{python3 -B replay.py check --objects compiled} with the pinned packages to reproduce the audit. The archive includes the exact determinant calculation and 6,400 signed calibration tests.
+
+\textbf{Status.} No additional whole theorem is counted. Human review remains pending.
+\end{document}
