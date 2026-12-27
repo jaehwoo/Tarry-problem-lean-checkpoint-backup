@@ -1,0 +1,2 @@
+PASS k=7, χ=210, all 13 residual rows checked against 10 physical characters. Case 19 equality 243. Case 20 gives 252, substituting case 16 gives 221.
+PASS k=8, χ=330, all 13 residual rows checked against 10 physical characters. Case 19 equality 382. Case 20 gives 392, substituting case 16 gives 343.

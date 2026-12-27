@@ -1,0 +1,427 @@
+import RUVLeftSheet
+import RUVSection
+import DRoster
+import RUVNetApplication
+import RUVSlotActual
+import RUVSlotVelocity
+
+/-! Construct the actual original net samples and the comparison tuple
+from stopped rates. In particular the anchor block on the left is zero. -/
+noncomputable section
+open PaperI PaperI.OriginalNets PaperI.SharpNet
+namespace PaperII.UVChart
+
+theorem witness_of_rates {Z : CoefficientSpace 7} {f : ℝ → Gp}
+    {K c k : ℕ} {A P H σ δ u w : ℝ} {r : Row} (hP : 2 ≤ P) (hH : 1 ≤ H)
+    (h : DTrace (P^k) H Z σ f) (hd : 0 < δ) (hroom : δ*4 ≤ H/2)
+    (hreg : r.regime (P^c) H u w)
+    (hr : SampleRates K c A P H r u w (fun t => f (δ*t))) :
+    LeftWitness (gridChoice r u w σ δ) K k (9+3*c) (c+2) A P H Z := by
+  let x := fun t => f (δ*t)
+  obtain ⟨v,b,e,db,de,hx,hv,hb,hclose⟩ := hr
+  have hz : ‖x 0‖ ≤ 1/2 := by simpa only [x,mul_zero] using h.initial
+  have hW : 1 ≤ max 1 w := le_max_left _ _
+  have hfit := path_box_pow x v hx hz hH (le_max_left _ _) hW hP hv
+  have hmin := rate_nodes (x:=moved x b e) (zero_lt_one.trans_le hH)
+    (zero_lt_one.trans_le (r.band_one hreg)) (zero_lt_one.trans_le hW) (moved_zero x b e)
+    (fun t ht => moved_deriv (hx t ht) (hb t ht).2.2.1 (hb t ht).2.2.2) hclose
+  let l := moving (x 0) (b 0) (e 0)
+  let p : Fin r.cert.m → Gp := fun i => moved x b e i.val
+  refine ⟨l,originalGrid r x,p,original_window h r hd hroom,rfl,?_,hmin,?_,?_⟩
+  · intro i
+    have hi := node_room r i
+    refine ⟨hfit _ hi,?_⟩
+    change f (δ*((i.val:ℝ)+1)) 3 = σ*((i.val:ℝ)+1)*δ
+    rw [h.level _ ⟨mul_nonneg hd.le hi.1,(mul_le_mul_of_nonneg_left hi.2 hd.le).trans hroom⟩]
+    ring
+  · have h0 := hb 0 ⟨le_rfl,by norm_num⟩
+    change ‖originalUpperAffineComp l (moved x b e ((0:ℕ):ℝ))‖ ≤ _
+    rw [Nat.cast_zero,moved_zero]
+    have hl : originalUpperAffineComp l 0 = l := by
+      funext j
+      fin_cases j <;> simp [originalUpperAffineComp]
+    rw [hl]
+    exact moving_bound hP hz h0.1 h0.2.1
+  · intro i
+    let t := (i.val:ℝ)+1
+    have ht := hb t (node_room r i)
+    refine Or.inl ⟨gauge (b t) (e t),?_,(gauge_bound ht.1 ht.2.1).trans
+      (pow_le_pow_right₀ (by linarith : 1 ≤ P) (by omega))⟩
+    change x t = originalUpperAffineComp
+      (originalUpperAffineComp l (moved x b e ((i.val+1:ℕ):ℝ))) _
+    rw [Nat.cast_add,Nat.cast_one]
+    exact (moved_comp x b e t).symm
+
+theorem rates_to_cover {U : Set (CoefficientSpace 7)} {K c k e : ℕ} {A P Q H : ℝ}
+    (hP : 2 ≤ P) (hQ : P ≤ Q) (hH : 1 ≤ H) (hc : 1 ≤ c) (he : c ≤ e)
+    (spacing : Row → ℝ)
+    (h : ∀ Z ∈ U, ∃ σ f, DTrace (P^k) H Z σ f ∧ ShortRates K c A P H spacing f) :
+    LeftCover K k (9+3*c+c+c) e (c+2) (A+2) P Q H U := by
+  apply left_cover_of_pointwise hP hQ hH hc he
+  refine ⟨spacing,?_⟩
+  intro Z hZ
+  obtain ⟨σ,f,ht,r,u,w,hd,hh,hu,hw,hu',hw',hg,hr⟩ := h Z hZ
+  exact ⟨gridChoice r u w σ (spacing r),σ,ht.sign,fun _ => rfl,hu,hw,hu',hw',hg,
+    witness_of_rates hP hH ht hd hh hg hr⟩
+
+#print axioms witness_of_rates
+#print axioms rates_to_cover
+end PaperII.UVChart
+end
+
+/-! II1425–1562. Recover a prepared signed trace on the actual restricted RQ
+image by keeping the phase, its selected mode and its allocated label. -/
+noncomputable section
+open PaperI PaperI.OriginalNets PaperI.GlobalChart PaperI.RegularSectionDifferential
+namespace PaperII.UVChart
+
+variable {κ ρ : Type} {r N : ℕ} {K M W L : ℝ} {F : ∀ b : Five 7, Family b K M r N W}
+
+def DSelected (A : Universal F L) (q : κ → ρ) (ℓ : ρ → Fin 3 → ℝ) (g : κ → Gp)
+    (S : Set (CoefficientSpace 7)) (sub : CoefficientSpace 7 → κ → Prop)
+    (j : κ) (n : ℕ) : Prop :=
+  ∀ Y ∈ phasePart A q ℓ g S sub j n, ∃ (b : Five 7) (l : (F b).Labels),
+    b.1.index = 3 ∧
+    input (FollowLabel.diagonalState (ℓ (q j)) Y) (g j) ∈ A.receive ⟨.inr b,l⟩ ∧
+    GlobalChart.level (F:=F) ⟨.inr b,l⟩ = some n
+
+theorem representative_pullback (v : Fin 3 → ℝ) (z : Gp) (Y : CoefficientSpace 7) :
+    originalUpperCoefficientPullback (FollowLabel.diagonalState v Y).1 z =
+      FollowLabel.representative v z Y := by
+  change affineCoefficientMap 7 ![z 2,z 4,z 5] (originalUpperLinearMatrix z)
+      (affineCoefficientMap 7 0 (Matrix.diagonal v) Y) = _
+  rw [affineCoefficientMap_comp, zero_add]
+  rfl
+
+theorem rq_slot (A : Universal F L) (q : κ → ρ) (ℓ : ρ → Fin 3 → ℝ) (g : κ → Gp)
+    (S : Set (CoefficientSpace 7)) (sub : CoefficientSpace 7 → κ → Prop)
+    (j : κ) (n m : ℕ) (hK : 1 ≤ K) (h : DSelected A q ℓ g S sub j n)
+    (Z : CoefficientSpace 7) (hZ : Z ∈ rqPart A q ℓ g S sub j n) :
+    ∃ Y ∈ phasePart A q ℓ g S sub j n, FollowLabel.representative (ℓ (q j)) (g j) Y = Z ∧
+      ∃ (b : Five 7) (l : (F b).Labels), b.1.index = 3 ∧
+        input (FollowLabel.diagonalState (ℓ (q j)) Y) (g j) ∈ A.receive ⟨.inr b,l⟩ ∧
+        GlobalChart.level (F:=F) ⟨.inr b,l⟩ = some n ∧
+        ∃ σ f, DTrace K ((2:ℝ)^n) Z σ f ∧
+          OnSlot (F b) l (augmentedStateCoordinates 7 (FollowLabel.diagonalState (ℓ (q j)) Y))
+            (g j) n m σ f := by
+  obtain ⟨Y,hY,rfl⟩ := hZ
+  obtain ⟨b,l,hb,hx,he⟩ := h Y hY
+  obtain ⟨σ,f,ht,hs⟩ := actual_d_slot A (FollowLabel.diagonalState (ℓ (q j)) Y)
+    (g j) b l n m hK hb hx he
+  rw [representative_pullback] at ht
+  exact ⟨Y,hY,rfl,b,l,hb,hx,he,σ,f,ht,hs⟩
+
+#print axioms representative_pullback
+#print axioms rq_slot
+end PaperII.UVChart
+end
+
+/-! On a single allocated d-section retain the common ordinary parameter,
+the six original rates and the three mixed expressions, with relative
+estimates referred to any one point of the closed sampling interval. -/
+noncomputable section
+open Set RegularIntervalPreparation PaperI PaperI.GlobalChart
+open PaperI.ShellAssembly PaperI.RegularArcExpressions PaperI.RegularSectionDifferential
+open PaperI.OriginalPiecePacking PaperI.OriginalNets PaperI.CorrectionMotion
+open PaperI.RegularOrdinarySheets PaperI.RegularCorrectionPacking
+open PaperI.RegularOriginalReadout
+
+namespace PaperII.UVChart
+export PaperII.DChart (mixedAgenda mixed mixed_legal mixed_relative MixedJets)
+section Gap
+variable {k r B : ℕ} {K M U : ℝ} {b : Five k} {q : Fin 5 → ℝ}
+
+structure AllJets (A : Sheet b K M q) (j : Fin 6) (h : Fin (A.F j).C.count)
+    (x : Base k) (r : ℕ) (U : ℝ) (e : ℕ) (I : Set ℝ) : Prop where
+  rates : ∀ v : Fin 6, ∀ y ∈ I, ∀ l ≤ r, ∀ s ∈ I,
+    |(A.F j).val h x (jet (observed (.inl v)) l) s| ≤
+      (2*U/2^e)^l * (U * |(A.F j).val h x (observed (.inl v)) y|)
+  mixed : MixedJets A j h x r U e I
+
+private theorem rate_listed (Z : Agenda k) (r : ℕ) (v : Fin 6) :
+    ∃ m, Z.table r m = observed (.inl v) := by
+  let p : Z.Index r := (.inl (.inl v),0)
+  refine ⟨Fintype.equivFin _ p,?_⟩
+  rw [Agenda.table, Equiv.symm_apply_apply]
+  rfl
+
+/-- Compare the maximizing point of each original rate from SlotEstimate
+with the requested point. The six rates and three mixed entries share U. -/
+theorem all_jets_on_slot (S : Sheet b K M q) (j : Fin 6) (h : Fin (S.F j).C.count)
+    (t : Fin ((S.T j h).n+1)) (x : Base k) {d₀ e₀ : ℕ}
+    (hd : (S.F j).MatchesDegree h d₀ e₀ ((mixedAgenda k).table r) (S.T j h))
+    (hU : ClockBounds.width d₀ e₀ ≤ U) (d : Bool) (n e : ℕ) (a b' : ℝ)
+    (hn : n < ((S.F j).arc h (S.T j h) t).stop d x)
+    (ha : a ∈ Icc (((S.F j).arc h (S.T j h) t).lo d n x) (((S.F j).arc h (S.T j h) t).hi d n x))
+    (hb : b' ∈ Icc (((S.F j).arc h (S.T j h) t).lo d n x) (((S.F j).arc h (S.T j h) t).hi d n x))
+    (hab : a < b') (hm : ((S.F j).arc h (S.T j h) t).mass x a b' = (2:ℝ)^e)
+    (hest : SlotEstimate S j h t x r U e (Icc a b')) :
+    AllJets S j h x r U e (Icc a b') := by
+  let F := S.F j
+  let T := S.T j h
+  let A := F.arc h T t
+  refine ⟨?_,mixed_relative F h T t x hd hU d n a b' _ hn ha hb hab (by positivity) hm⟩
+  have hu : 0 < U := (ClockBounds.width_pos _ _).trans_le hU
+  have active : x ∈ T.active t := by
+    by_contra hx
+    have gap := A.peeled_open hn
+    change T.left t x < T.right t x at gap
+    simp [Table.left,Table.right,indicator_of_not_mem hx] at gap
+  have al : A.a x = T.u t.castSucc x := indicator_of_mem active _
+  have ar : A.b x = T.u t.succ x := indicator_of_mem active _
+  have hL : A.a x < a := (hest.gap (left_mem_Icc.mpr hab.le)).1
+  have hR : b' < A.b x := (hest.gap (right_mem_Icc.mpr hab.le)).2
+  have room := A.room d n x ha hb
+  rw [al] at hL
+  rw [ar] at hR
+  rw [al,ar] at room
+  intro v y hy l hl s hs
+  obtain ⟨m,he⟩ := rate_listed (mixedAgenda k) r v
+  obtain ⟨z,hz,_,hj⟩ := hest.relative (.inl v)
+  have cmp := F.degree_bounds h T _ hd x t a b' hab.le hL hR room.1 room.2 m (by
+    intro u hu
+    rw [he]
+    have hg := hest.gap hu
+    exact F.jet_domain h T t x u hg (observed (.inl v))
+      ((F.basic_legal h T t x u hg).1 v) 0)
+  rw [he] at cmp
+  exact (hj l hl s hs).trans (mul_le_mul_of_nonneg_left
+    ((cmp z hz y hy).trans (mul_le_mul_of_nonneg_right hU (abs_nonneg _))) (by positivity))
+
+theorem all_sample_gap (F : Family b K M r B U) (hZ : F.agenda = mixedAgenda k)
+    (hk : 1 ≤ K) (i : F.Target) (x : Base k) (z u : Gp)
+    (hu : ‖u‖ ≤ 1/2)
+    (j : Fin 6) (h : Fin ((F.A i).F j).C.count) (t : Fin (((F.A i).T j h).n+1))
+    (d : Bool) (n e m : ℕ)
+    (ho : Sum.elim x (originalUpperAffineComp z u) ∈
+      (F.A i).owner (⟨j,h,.inr (t,d)⟩,some (n,some e))) :
+    ∃ p w, GlobalChart.Sampled F i x z j h t e m u p w ∧
+      AllJets (F.A i) j h x r U e (Icc (min p w) (max p w)) := by
+  let A := F.A i
+  let v := originalUpperAffineComp z u
+  let arc := (A.F j).arc h (A.T j h) t
+  have hv : v = path (A.F j) h x (v j) := owner_value _ _ x v ho.2.1
+  have ht : arc.takes d x (v j) (some (n,some e)) := ho.2.2.2
+  obtain ⟨s,hs,hi⟩ := owner_interval arc d n e x (v j) ht
+  obtain ⟨p,w,hp,hw,hord,hm,hest⟩ := actual_slot A (F.data i) j h t d n s e ⟨x,hs⟩
+  have hz := hi p w hp hw
+  refine ⟨p,w,⟨hu,hv,hz,hm,hest,choose_nodes_ordered arc x p w _ e m hz hest.gap hm,?_⟩,?_⟩
+  · intro a ha ha'
+    have he : originalUpperAffineComp z u = path (A.F j) h x (a 0) := by rw [ha]; exact hv
+    exact interval_certificate A j h t x a z u hk (hu.trans (by norm_num)) he hest.gap hm ha'
+  · obtain ⟨d₀,e₀,hU,hd⟩ := (F.data i).2 j h
+    rw [hZ] at hd
+    have hlt : min p w < max p w := by
+      split at hord
+      · exact (min_le_right p w).trans_lt (hord.trans_le (le_max_left p w))
+      · exact (min_le_left p w).trans_lt (hord.trans_le (le_max_right p w))
+    exact all_jets_on_slot A j h t x hd hU d n e _ _ hs.1
+      ⟨le_min hp.1.1 hw.1.1,(min_le_left _ _).trans hp.1.2⟩
+      ⟨hp.1.1.trans (le_max_left _ _),max_le hp.1.2 hw.1.2⟩ hlt hm hest
+
+#print axioms rate_listed
+end Gap
+
+section Assigned
+variable {r B : ℕ} {K M U L : ℝ} {b : Five 7}
+
+/-- The same inverse clock, owner, endpoints and rate bounds are used for
+the whole trace. Expose ψ so later rescalings can refer to it directly. -/
+def OnJetSlot (F : Family b K M r B U) (l : F.Labels) (x : Base 7) (z : Gp)
+    (e m : ℕ) (σ : ℝ) (f : ℝ → Gp) (ψ : ℝ → ℝ) : Prop :=
+  let i := l.1
+  let j := l.2.1.1
+  let h := l.2.1.2.1
+  let I := Icc 0 (((2:ℝ)^e)/2)
+  ∃ t d n u p w, l.2.1.2.2 = .inr (t,d) ∧ l.2.2 = some (n,some e) ∧
+    Sum.elim x (originalUpperAffineComp z u) ∈ (F.A i).owner l.2 ∧
+    GlobalChart.Sampled F i x z j h t e m u p w ∧
+    AllJets (F.A i) j h x r U e (Icc (min p w) (max p w)) ∧ u 3 = 0 ∧ f 0 = u ∧
+    ψ 0 = originalUpperAffineComp z u j ∧ (StrictMonoOn ψ I ∨ StrictAntiOn ψ I) ∧
+    ∀ y ∈ I, ψ y ∈ Icc (min p w) (max p w) ∧
+      f y = originalUpperRelativeFrame z (path ((F.A i).F j) h x (ψ y)) ∧ f y 3 = σ*y
+
+theorem OnJetSlot.onSlot {F : Family b K M r B U} {l : F.Labels} {x : Base 7} {z : Gp}
+    {e m : ℕ} {σ : ℝ} {f : ℝ → Gp} {ψ : ℝ → ℝ} (h : OnJetSlot F l x z e m σ f ψ) :
+    OnSlot F l x z e m σ f := by
+  obtain ⟨t,d,n,u,p,w,ht,hl,ho,hc,_,hs⟩ := h
+  exact ⟨t,d,n,u,p,w,ψ,ht,hl,ho,hc,hs⟩
+
+theorem OnJetSlot.velocity {F : Family b K M r B U} {l : F.Labels} {x : Base 7}
+    {z : Gp} {e m : ℕ} {σ : ℝ} {f : ℝ → Gp} {ψ : ℝ → ℝ}
+    (hs : OnJetSlot F l x z e m σ f ψ) (hb : b.1.index = 3) {δ : ℝ} (hδ : 0 < δ)
+    (hlen : δ*4 ≤ ((2:ℝ)^e)/2) :
+    let i := l.1
+    let j := l.2.1.1
+    let h := l.2.1.2.1
+    ∃ t d u p w, l.2.1.2.2 = .inr (t,d) ∧
+      GlobalChart.Sampled F i x z j h t e m u p w ∧
+      AllJets (F.A i) j h x r U e (Icc (min p w) (max p w)) ∧
+      f 0 = u ∧ ψ 0 = originalUpperAffineComp z u j ∧
+      ScaledSlot (F.A i) j h t x z (Icc (min p w) (max p w)) σ δ f ψ := by
+  obtain ⟨t,d,_,u,p,w,ht,_,_,hc,hj,_,h0,hψ0,_,hψ⟩ := hs
+  exact ⟨t,d,u,p,w,ht,hc,hj,h0,hψ0,rescale_signed F l.1 x _ _ t z u e m p w σ δ f ψ
+    hb hδ hlen hc hψ⟩
+
+private theorem jets_of_owner (F : Family b K M r B U) (hZ : F.agenda = mixedAgenda 7)
+    (i : F.Target) (l : (F.A i).Label) (x : Base 7) (z u : Gp)
+    (e m : ℕ) (hK : 1 ≤ K) (hb : b.1.index = 3) (hu : ‖u‖ ≤ 1/2) (hu' : u 3 = 0)
+    (ho : Sum.elim x (originalUpperAffineComp z u) ∈ (F.A i).owner l)
+    (he : scale l.2 = some e)
+    (hf : ∀ α, |originalUpperCoefficientPullback ((augmentedStateCoordinates 7).symm x).1 z α| ≤ 2*K) :
+    ∃ σ f ψ, DTrace K ((2:ℝ)^e)
+      (originalUpperCoefficientPullback ((augmentedStateCoordinates 7).symm x).1 z) σ f ∧
+      f 0 = u ∧ OnJetSlot F ⟨i,l⟩ x z e m σ f ψ := by
+  rcases l with ⟨⟨j,h,c⟩,code⟩
+  rcases code with _ | ⟨n,_|y⟩
+  · contradiction
+  · contradiction
+  · have hy : y = e := Option.some.inj he
+    subst y
+    rcases c with l|⟨t,d⟩
+    · have hn : (some (n,some e) : ShellAssembly.Code) = none := ho.2.2.2
+      contradiction
+    obtain ⟨p,w,hc,hj⟩ := all_sample_gap F hZ hK i x z u hu j h t d n e m ho
+    obtain ⟨σ,f,ψ,ht,h0,hψ⟩ := trace_of_sampled F i x j h t z u e m p w hb hu' hc hf
+    exact ⟨σ,f,ψ,ht,h0,t,d,n,u,p,w,rfl,rfl,ho,hc,hj,hu',h0,hψ⟩
+
+variable {F : ∀ b : Five 7, Family b K M r B U}
+
+/-- Reuse the selected correction in the assigned label. The endpoints
+and the signed trace are chosen together with all nine jet estimates. -/
+theorem actual_d_jet_slot (A : Universal F L) (S : AugmentedState 7) (z : Gp)
+    (b : Five 7) (l : (F b).Labels) (e m : ℕ)
+    (hK : 1 ≤ K) (hb : b.1.index = 3) (hZ : (F b).agenda = mixedAgenda 7)
+    (hx : input S z ∈ A.receive ⟨.inr b,l⟩)
+    (he : GlobalChart.level (F:=F) ⟨.inr b,l⟩ = some e) :
+    ∃ σ f ψ, DTrace K ((2:ℝ)^e) (originalUpperCoefficientPullback S.1 z) σ f ∧
+      OnJetSlot (F b) l (augmentedStateCoordinates 7 S) z e m σ f ψ ∧
+      ∃ hu : input S z ∈ (A.Q b).piece l.1,
+        f 0 = correctionFrame b.1.index.succAbove ((A.Q b).u l.1 ⟨input S z,hu⟩).val ∧
+        ‖f 0‖ ≤ (2*K)⁻¹ := by
+  rcases l with ⟨i,l⟩
+  obtain ⟨σ₀,f₀,ht,hs,hu,hc,hn⟩ := selected_d_slot A S z b ⟨i,l⟩ e m hK hb hx he
+  obtain ⟨_,_,_,u,_,_,_,_,_,ho,_,hu',h0,_⟩ := hs
+  have hub : ‖u‖ ≤ 1/2 := h0 ▸ ht.initial
+  have hf : ∀ α, |originalUpperCoefficientPullback
+      ((augmentedStateCoordinates 7).symm (augmentedStateCoordinates 7 S)).1 z α| ≤ 2*K := by
+    simpa only [LinearEquiv.symm_apply_apply] using ht.fixed
+  obtain ⟨σ,f,ψ,ht',hf0,hj⟩ := jets_of_owner (F b) hZ i l _ z u e m hK hb hub hu' ho he hf
+  have hv := hf0.trans h0.symm
+  refine ⟨σ,f,ψ,?_,hj,hu,hv.trans hc,hv ▸ hn⟩
+  simpa only [LinearEquiv.symm_apply_apply] using ht'
+
+#print axioms jets_of_owner
+end Assigned
+
+section Restricted
+variable {κ ρ : Type} {r N : ℕ} {R M W L : ℝ} {F : ∀ b : Five 7, Family b R M r N W}
+
+theorem rq_jet_slot (A : Universal F L) (q : κ → ρ) (ℓ : ρ → Fin 3 → ℝ) (g : κ → Gp)
+    (S : Set (CoefficientSpace 7)) (sub : CoefficientSpace 7 → κ → Prop)
+    (j : κ) (n m : ℕ) (hK : 1 ≤ R) (h : DSelected A q ℓ g S sub j n)
+    (ha : ∀ b, (F b).agenda = mixedAgenda 7)
+    (Z : CoefficientSpace 7) (hZ : Z ∈ rqPart A q ℓ g S sub j n) :
+    ∃ Y ∈ phasePart A q ℓ g S sub j n, FollowLabel.representative (ℓ (q j)) (g j) Y = Z ∧
+      ∃ (b : Five 7) (l : (F b).Labels), b.1.index = 3 ∧
+        input (FollowLabel.diagonalState (ℓ (q j)) Y) (g j) ∈ A.receive ⟨.inr b,l⟩ ∧
+        GlobalChart.level (F:=F) ⟨.inr b,l⟩ = some n ∧
+        ∃ σ f ψ, DTrace R ((2:ℝ)^n) Z σ f ∧
+          OnJetSlot (F b) l (augmentedStateCoordinates 7 (FollowLabel.diagonalState (ℓ (q j)) Y))
+            (g j) n m σ f ψ := by
+  obtain ⟨Y,hY,rfl⟩ := hZ
+  obtain ⟨b,l,hb,hx,he⟩ := h Y hY
+  obtain ⟨σ,f,ψ,ht,hs,_⟩ := actual_d_jet_slot A (FollowLabel.diagonalState (ℓ (q j)) Y)
+    (g j) b l n m hK hb (ha b) hx he
+  rw [representative_pullback] at ht
+  exact ⟨Y,hY,rfl,b,l,hb,hx,he,σ,f,ψ,ht,hs⟩
+
+/-- Only the remaining short-interval rate comparison is assumed on each
+trace. Its data include both the stopped windows and all nine jet bounds. -/
+def AssignedJetRates (K c m : ℕ) (A₀ P : ℝ) (A : Universal F L)
+    (q : κ → ρ) (ℓ : ρ → Fin 3 → ℝ) (g : κ → Gp)
+    (S : Set (CoefficientSpace 7)) (sub : CoefficientSpace 7 → κ → Prop)
+    (j : κ) (n : ℕ) : Prop :=
+  DSelected A q ℓ g S sub j n ∧
+  ∃ spacing : Row → ℝ, ∀ Y ∈ phasePart A q ℓ g S sub j n,
+    let X := FollowLabel.diagonalState (ℓ (q j)) Y
+    ∀ (b : Five 7) (l : (F b).Labels), b.1.index = 3 →
+      input X (g j) ∈ A.receive ⟨.inr b,l⟩ →
+      GlobalChart.level (F:=F) ⟨.inr b,l⟩ = some n →
+      ∀ σ f ψ, DTrace R ((2:ℝ)^n) (FollowLabel.representative (ℓ (q j)) (g j) Y) σ f →
+        OnJetSlot (F b) l (augmentedStateCoordinates 7 X) (g j) n m σ f ψ →
+        ShortRates K c A₀ P ((2:ℝ)^n) spacing f
+
+theorem assigned_jet_cover {K c k m e : ℕ} {A₀ P Q : ℝ}
+    {G : ∀ b : Five 7, Family b (P^k) M r N W} {A : Universal G L}
+    {q : κ → ρ} {ℓ : ρ → Fin 3 → ℝ} {g : κ → Gp}
+    {S : Set (CoefficientSpace 7)} {sub : CoefficientSpace 7 → κ → Prop} {j : κ} {n : ℕ}
+    (hP : 2 ≤ P) (hQ : P ≤ Q) (hc : 1 ≤ c) (he : c ≤ e)
+    (ha : ∀ b, (G b).agenda = mixedAgenda 7)
+    (h : AssignedJetRates K c m A₀ P A q ℓ g S sub j n) :
+    LeftCover K k (9+3*c+c+c) e (c+2) (A₀+2) P Q ((2:ℝ)^n) (rqPart A q ℓ g S sub j n) := by
+  obtain ⟨hd,spacing,hr⟩ := h
+  apply rates_to_cover hP hQ (one_le_pow₀ (by norm_num)) hc he spacing
+  intro Z hZ
+  obtain ⟨Y,hY,rfl,b,l,hb,hx,hl,σ,f,ψ,ht,hs⟩ :=
+    rq_jet_slot A q ℓ g S sub j n m (one_le_pow₀ (by linarith)) hd ha Z hZ
+  exact ⟨σ,f,ht,hr Y hY b l hb hx hl σ f ψ ht hs⟩
+
+end Restricted
+#print axioms all_jets_on_slot
+#print axioms all_sample_gap
+#print axioms OnJetSlot.onSlot
+#print axioms OnJetSlot.velocity
+#print axioms actual_d_jet_slot
+#print axioms rq_jet_slot
+#print axioms assigned_jet_cover
+
+section Freeze
+variable {r e : ℕ} {K M U : ℝ} {b : Five 7} {q : Fin 5 → ℝ}
+    {A : Sheet b K M q} {j : Fin 6} {h : Fin (A.F j).C.count}
+    {t : Fin ((A.T j h).n+1)} {x : Base 7} {z : Gp} {I : Set ℝ}
+    {σ δ ε : ℝ} {f : ℝ → Gp} {ψ : ℝ → ℝ}
+
+/-- Freeze against the actual assigned anchor, with no lower bound on
+the reference magnitude. -/
+private theorem slot_rel (S : ScaledSlot A j h t x z I σ δ f ψ)
+    (hsmall : 8*|σ*δ| * U^2 ≤ ε*(2:ℝ)^e) (w : RosterExpr 7)
+    (hw : ∀ s ∈ I, w.legal ((A.F j).C.sectionMap h) b.1.index (pack x s))
+    (hj : ∀ y ∈ I, ∀ s ∈ I, |(A.F j).val h x (jet w 1) s| ≤
+      (2*U/2^e)^1 * (U * |(A.F j).val h x w y|))
+    (y : ℝ) (hy : y ∈ Icc 0 4) :
+    Rel ε ((A.F j).val h x w (ψ (δ*y))) ((A.F j).val h x w (ψ 0)) := by
+  let g := fun s => (A.F j).val h x w (ψ (δ*s))
+  let d := fun s => (A.F j).val h x (jet w 1) (ψ (δ*s))
+  have hd (s : ℝ) (hs : s ∈ Icc 0 4) : HasDerivWithinAt g (σ*δ * d s) (Icc 0 4) s :=
+    S.step s hs w (hw _ (S.member s hs)) 0
+  have hb (s : ℝ) (hs : s ∈ Icc 0 4) : |d s| ≤ (2*U/2^e) * (U * |g 0|) := by
+    simpa only [pow_one] using hj _ (S.member 0 ⟨le_rfl,by norm_num⟩) _ (S.member s hs)
+  simpa only [g,mul_zero] using rel_of_jet hd hb hsmall (by positivity) y hy
+
+theorem AllJets.rate_rel (H : AllJets A j h x r U e I)
+    (S : ScaledSlot A j h t x z I σ δ f ψ)
+    (hr : 1 ≤ r) (hsmall : 8*|σ*δ| * U^2 ≤ ε*(2:ℝ)^e)
+    (y : ℝ) (hy : y ∈ Icc 0 4) (v : Fin 6) :
+    Rel ε ((A.F j).val h x (observed (.inl v)) (ψ (δ*y)))
+      ((A.F j).val h x (observed (.inl v)) (ψ 0)) :=
+  slot_rel S hsmall (observed (.inl v))
+    (fun s hs => ((A.F j).basic_legal h (A.T j h) t x s (S.gap hs)).1 v)
+    (fun a ha => H.rates v a ha 1 hr) y hy
+
+theorem AllJets.mixed_rel (H : AllJets A j h x r U e I)
+    (S : ScaledSlot A j h t x z I σ δ f ψ)
+    (hr : 1 ≤ r) (hsmall : 8*|σ*δ| * U^2 ≤ ε*(2:ℝ)^e)
+    (y : ℝ) (hy : y ∈ Icc 0 4) (v : Fin 3) :
+    Rel ε ((A.F j).val h x (PaperII.UVChart.mixed 7 v) (ψ (δ*y)))
+      ((A.F j).val h x (PaperII.UVChart.mixed 7 v) (ψ 0)) :=
+  slot_rel S hsmall (PaperII.UVChart.mixed 7 v)
+    (fun s hs => mixed_legal (A.F j) h (A.T j h) t x s (S.gap hs) v)
+    (fun a ha => H.mixed v a ha 1 hr) y hy
+
+#print axioms slot_rel
+end Freeze
+#print axioms AllJets.rate_rel
+#print axioms AllJets.mixed_rel
+end PaperII.UVChart
+end

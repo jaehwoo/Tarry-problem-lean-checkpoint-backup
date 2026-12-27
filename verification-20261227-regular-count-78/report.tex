@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Regular incidence in degrees seven and eight},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}27 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 3}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-regular-count-78/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+\heading{Regular incidence in degrees seven and eight}
+\textsf{\color{accent}Paper II \quad / \quad \src{1425}{II1425--1439} \quad / \quad \src{1451}{II1451} \quad / \quad \src{1560}{II1560--1562}}
+\block{\textbf{Result.} Lean verifies parts (i)--(iii) of \code{low:78:h3r:regular-count} with three published results as hypotheses. The combined theorem is \leanfile{RGComplete}{\code{PaperII.regular_count_78}}. The earlier finite calculation supplies the minors used here.}
+\sect{The physical assignment}
+Fix positive integers $m,r,a$ and real preparation parameters $\tau,\beta$. The theorem gives a threshold $b_0$ and, for each $b\ge b_0$, a threshold $v_0$. For every $v\ge v_0$ the conclusions hold for both degrees. These thresholds precede the choice of $p$. The proof takes the maximum of the two degree thresholds at each step.
+For each coarse shape, use the original catalogue of physical centers and frames with $P\ge2$, $\Lambda\ge0$ and $0<\theta\le1$. The hypothesis \code{Incidence.PreparedAt} provides the frame comparison, packing and stopped augmented translation condition on selected pairs. The annular application obtains these data internally. For a selected index and a coefficient in the window, unique receipt is equivalent to the fifth augmented orbit singular value of the prepared representative being at least $P^{-a}$. The rule respects the priority of the full-rank case.
+\sect{What the estimates count}
+At length $H$ the number of original indices received by one piece is at most $P^{C}\Lambda H$. Fixing an original index $j$ instead, let $E_j(H)$ denote the coefficient set for receipt at that exact length in the original phase coordinates. For $H\ge1$ the bound is
+\[
+ \operatorname{vol}_{\dim V_k} E_j(H)\le P^C H^{-b_k}\bigl(1+\log P+\log d_1^{-1}\bigr)^C.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{c r r r c}
+$k$ & $\dim V_k$ & $\chi_k$ & $b_k$ & Verified open interval \\ \hline
+$7$ & $119$ & $210$ & $243$ & $213<p<214$ \\
+$8$ & $164$ & $330$ & $382$ & $333<p<334$
+\end{tabular}
+\end{center}
+The intervals suffice for part (iii). No endpoint claim is made. The power $C$ may change between estimates. It is uniform in the catalogue, the original index and the length once the preparation parameters have been fixed.
+\sect{Where to check the quantifiers}
+The statements \leanfile{RUPieces}{\code{UVChart.PreparedRegular}} and \leanfile{RWPieces}{\code{WVChart.PreparedRegular}} record the packing, measurable assignment, length cutoff, count and both original-coordinate bounds. The degree-specific conclusions are \leanfile{RUComplete}{\code{regular_count_7}} and \leanfile{RWComplete}{\code{regular_count_8}}.
+\newpage
+\heading{From the minors to physical volumes}
+\sect{Keeping the sampling choices separate}
+The \src{1468}{finite proposition} supplies 22 cases in each degree. The transfer uses the six upper-affine group coordinates, the actual sample times and $m_{\rm samp}-1$ free samples. The nine $D$-omitted cases and the remaining thirteen cases use different charts. The sample count alone does not identify a minor.
+For the ten distinct residual choices per degree, write $R_i$ for the sum of the selected output exponents in coordinate $i$. The absolute diagonal multiplier at axes $(x,y,z)$ is
+\[
+ |x|^{\chi_k-R_1}|y|^{\chi_k-R_2}|z|^{\chi_k-R_3}.
+\]
+\leanfile{RGHeight}{Clearing the denominators} gives a nonzero integer after multiplication of the model determinant by $6^{3\chi_k}$. Since $2\cdot6^{990}\le 2^{2600}$, retaining half its absolute value costs at most $2^{2600}$. The comparison of signed axes with positive reference axes within a factor $B\ge1$ costs at most $B^{2000}$ in the residual estimates. Both costs are independent of $H$.
+\sect{Two checks at the limiting scales}
+\block{\textbf{Case 19.} For $L_e$ the gains are $H^{249}U^{130}V^3$ and $H^{387}U^{200}V^4$. At $U=1$, $V=H$, the three free samples cost $H^9$. The remaining exponents are $249+3-9=243$ and $387+4-9=382$. This explains why the logarithmic losses must stay separate from the power of $H$.}
+\textbf{Cases 16 and 20.} Both use three samples of $Q$. At the case 20 vertex with axes $(H,H,1)$, the free sample cost is $H^6$. The following numbers use the actual row sums.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c c c c}
+$k$ & Case 16 rows, if substituted & Case 20 rows & Required \\ \hline
+$7$ & $165+62-6=221$ & $141+117-6=252$ & $243$ \\
+$8$ & $255+94-6=343$ & $218+180-6=392$ & $382$
+\end{tabular}
+\end{center}
+The central branch uses case 20. The significant-$A$ branch keeps case 16. These counterfactual losses concern a possible implementation error. The manuscript distinguishes the rows.
+\sect{Summing at one original index}
+The proof uses the stopped rates and the full swapped equation. For $T_z$ it takes one enlarged box. The three free nodes cost $H^{27}$ against gains $H^{290}$ and $H^{444}$, leaving exponents $263$ and $417$. The finer costs are checked separately. The cutoff on the auxiliary scales gives the logarithmic factor. At $H=1$ the proof covers both the unscaled event and level zero. The original phase map is restored before the fixed-index conclusion in \leanfile{RUPieces}{degree seven} and \leanfile{RWPieces}{degree eight}.
+\newpage
+\heading{Regular summation and verification scope}
+\sect{Convergence at \src{1562}{II1562}}
+For $p$ in the indicated interval the admissible range is nonempty. The proof works for every
+\[
+ 0<\eta<\frac{b_k+1-p}{p-1},\qquad q=(1+\eta)(p-1)<b_k.
+\]
+Thus the length sum has strict decay and $p-\chi_k-3>0$ supplies the shape gain. The fixed-shape estimates allow nonnegative weights and restrictions of the selected family. The physical reduction supplies a family of source data. For each admissible family and compact support it fixes a measurable regular rule before the amplitude is chosen. The count, coefficient tails and summation within this application use that rule.
+The positive majorant and the complex sum have finite $L^p$ norms on the coefficient annulus. The proof obtains a power saving with $\sigma=(1-\delta)(p-\chi_k-3)/(8kp)>0$ for the source parameter $\delta$. Summing over the dyadic radii is therefore finite. See \leanfile{RUSummation}{\code{UVChart.RegularSummation}} and \leanfile{RWSummation}{\code{WVChart.RegularSummation}}. Separately quantified preparations in different conclusions need not be identical.
+\sect{Inputs and kernel checks}
+The combined theorem takes the following published results as explicit hypotheses. Their proofs are outside this verification.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \code{PublishedCylindricalInitialBandDecomposition}
+\item \code{PublishedFiniteConnectedCover}
+\item \code{PublishedRealSemialgebraicity}
+\end{itemize}
+Lean 4.19.0 compiled 150 new modules against 1,205 preceding modules. The logs contain 1905 explicit axiom checks. The audit examined 2041 public theorem entries, rechecked 3868 local bodies and traversed 67,304 declarations. The only permitted foundational axioms are \code{propext}, \code{Classical.choice} and \code{Quot.sound}. A replay with pinned objects checks imports, visited declarations and local proof terms. The separate Python tests check arithmetic and boundary cases.
+\sect{Findings and limits}
+\textbf{Fatal flaws.} None identified in the checked implications. The regular contribution alone does not settle the full incidence estimate.
+\textbf{Readily repairable technical errors.} No change to the manuscript was required. Cases 16 and 20 must remain distinct when transporting the minors.
+\textbf{Typos.} None identified in the statements checked. The review covers the stated proof stages. Human verification remains pending.
+\block{\textbf{Next dependency.} The earlier record covers the lift at \src{1567}{II1567--1576}. At \src{1578}{II1578--1590} check the 55 appended rows per case, the 219-row minors and the degree-nine regular tail $H^{-518}$. The full theorem remains open.}
+\end{document}
