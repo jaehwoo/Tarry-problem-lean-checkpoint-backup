@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-27",
+  "title": "Paper II · Assigned regular d sections",
+  "source": "d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5",
+  "prior_lean": "a7c974d42427024dc12583b114d1f6f2828cceb1",
+  "modules": [
+    "DRoster",
+    "DOriginalBox",
+    "DFlowModel",
+    "DLeftData",
+    "DSlotTrace",
+    "DTagScale",
+    "DFlow",
+    "DTerminalMinor",
+    "DSlotClock",
+    "DTagBox",
+    "DMotion",
+    "DScaledFlow",
+    "DLeftMinor",
+    "DSlotArc",
+    "DTagCover",
+    "DSpacedRates",
+    "DRateNodes",
+    "DLeftSheet",
+    "DSlotActual",
+    "DSlotInverse",
+    "DFreeze",
+    "DSection",
+    "DRQSlot",
+    "DSlotRescaled",
+    "DFrozenModels",
+    "DWitness",
+    "DSlotVelocity",
+    "DReferenceScale",
+    "DAssigned",
+    "DVariation",
+    "DRateMoment",
+    "DAllJets",
+    "DAtAnchor",
+    "DAnchorTransfer",
+    "DThreshold",
+    "DResidual",
+    "DPrincipal",
+    "DShearStop",
+    "DWidths",
+    "DStoppedPoint",
+    "DReady",
+    "DLongSlot",
+    "DSignificant",
+    "DSectionCover",
+    "DActualCover",
+    "DAllocatedTail",
+    "DAllocatedMoment"
+  ],
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "scope": "II790–870, long assigned sections, dyadic coefficient volume and fixed-bin incidence. No whole numbered statement added.",
+  "status": "Verified on the actual allocated d branch, conditional on the catalogue hypotheses and three stated published inputs. The physical-family sum remains open.",
+  "main": "PaperII.DChart.regular_d_allocated_moment",
+  "volume": "PaperII.DChart.allocated_tail",
+  "cover": "PaperII.DChart.actual_cover",
+  "inputs": [
+    "PublishedCylindricalInitialBandDecomposition",
+    "PublishedFiniteConnectedCover",
+    "PublishedRealSemialgebraicity",
+    "Incidence.PreparedAt and the parameter and selection conditions in DAllocatedMoment.lean"
+  ],
+  "geometry": "The earlier FrameCover interface only permits separate right changes. LeftCover keeps the common left input change from I1454–1458. It yields LongSheet directly. The terminal P4 determinant is independent of the first-coordinate terms. Neither comparison removes any original coordinates from the net.",
+  "thresholds": {
+    "auxiliary": "B = P^n, n chosen uniformly from stability and preparation",
+    "long": "H ≥ B^24",
+    "cutoff": "B^20",
+    "spacing": {
+      "M5": "H/B^24",
+      "R4": "H/B^13",
+      "others": "H/B^4"
+    },
+    "sign_tags": 2
+  },
+  "nets": {
+    "Q3": 2,
+    "L4": 3,
+    "P4": 3,
+    "R4": 3,
+    "Q4": 3,
+    "L5": 4,
+    "M5": 4
+  },
+  "audit": {
+    "public_entries": 161,
+    "local_bodies": 356,
+    "transitive_declarations": 55265,
+    "explicit_axiom_checks": 138,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "correspondence": {
+    "I1454–1458, II839": [
+      "common_left_abs_det",
+      "left_shear_obstruction",
+      "left_to_sheets"
+    ],
+    "I1510–1514, II806": [
+      "stopped_lower",
+      "AllJets.long_stopped",
+      "actual_long_points"
+    ],
+    "II806–812": [
+      "rq_jet_slot",
+      "ScaledSlot.body",
+      "AllJets.rate_rel",
+      "AllJets.mixed_rel"
+    ],
+    "II837–845": [
+      "flow_stability",
+      "compatible_det",
+      "path_box",
+      "OnJetSlot.short_rates",
+      "witness_of_rates"
+    ],
+    "II845–868": [
+      "choose_ready",
+      "left_cover_of_pointwise",
+      "actual_cover"
+    ],
+    "II790–799, II866–870": [
+      "allocated_tail",
+      "regular_d_allocated_moment"
+    ]
+  },
+  "remaining": [
+    "Assemble the allocated estimates across the physical families and verify the summation at II801 and II870.",
+    "Handle the other quartic branches and remaining degrees before main-theorem assembly."
+  ],
+  "manuscript_modified": false,
+  "whole_statement_credit": 0,
+  "human_review": "pending",
+  "report": "Tarry_Regular_D_Sections_Verification_20261227.pdf",
+  "report_sha256": "7a6f213d6b83f9b9e84dc2a13a23cf7c3fbf39d6005011241b8691919dbd49de",
+  "sources_archive": "Lean_Sources_Regular_D_Sections_20261227.zip"
+}
