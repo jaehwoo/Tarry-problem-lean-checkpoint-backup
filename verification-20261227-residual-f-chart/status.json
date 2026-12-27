@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-27",
+  "title": "Paper II · Residual regular pieces and the small-D chart",
+  "source": "d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5",
+  "prior_lean": "3d816bc8caff001a60bdd0435799d58587f9c3d6",
+  "modules": [
+    "FCharge",
+    "FSlice",
+    "FAssignment",
+    "FDyadic",
+    "FGrade",
+    "FData",
+    "FGauge",
+    "FSlot",
+    "FOrdered",
+    "FVolume",
+    "FTerminal",
+    "FBlocks",
+    "FChecks",
+    "FScale",
+    "FBody",
+    "FBranchData",
+    "FUniform",
+    "FGain",
+    "FMinor",
+    "FBranches",
+    "FFraction",
+    "FCost",
+    "FMargins",
+    "FTransfer",
+    "FGeometry",
+    "FResidual",
+    "FOriginal",
+    "FTail"
+  ],
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "scope": "Paper II II746, II871–945, Paper I I1562–1582 and Supplement 833–911.",
+  "statement": "low:4:rr:tail",
+  "status": "Part (i), range, multiplicity and preservation of original weights verified under the published inputs. Part (ii) verified at short lengths. The long Tz estimate requires SectionCover and the two later terms remain explicit.",
+  "main": "PaperII.FChart.residual_reduction",
+  "catalogue": "PaperII.FChart.residual_catalogue",
+  "small_D": "PaperII.FChart.small_D",
+  "inputs": [
+    "PublishedCylindricalInitialBandDecomposition",
+    "PublishedFiniteConnectedCover",
+    "PublishedRealSemialgebraicity"
+  ],
+  "parameters": "P ≥ 2. Closed fifth singular-value cutoff and strict full-rank and D residual cutoffs in the domain. 1 ≤ H ≤ P^E / d₂. Dyadic multiplicity with d₁.",
+  "decay": "Under SectionCover the Tz term is at most 2^31 M P^E C^6 B^46 H^(-657/17). At H ≤ P^d the entire volume is at most P^(34(a+1)+36d) H^(-36).",
+  "signs": "The first three signed values of II895–898 reverse in the tested row and column order. S833–843 uses magnitudes and these agree exactly.",
+  "audit": {
+    "public_entries": 181,
+    "local_bodies": 993,
+    "transitive_declarations": 53964,
+    "explicit_axiom_checks": 155,
+    "axiom_free_queries": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "correspondence": {
+    "II746, II873 and II878–880": [
+      "secondary_assigned",
+      "residual_catalogue",
+      "original_grouping"
+    ],
+    "II875–881": [
+      "split_event",
+      "short_event",
+      "residual_reduction"
+    ],
+    "II883–888 and I1563–1569": [
+      "original_f_trace",
+      "OnSlot.velocity",
+      "scaled_body",
+      "fPath_level"
+    ],
+    "II895–902": [
+      "exact_table",
+      "dilated_det",
+      "mixed_grade",
+      "parab_grade",
+      "parab_window"
+    ],
+    "II904–945": [
+      "shared_net",
+      "ordered_net",
+      "parab_short_window",
+      "branch_sum",
+      "transfer",
+      "small_D"
+    ]
+  },
+  "remaining": [
+    "Derive SectionCover from the stopped rates of all actual long Tz sections, with controlled uniform losses and band multiplicity.",
+    "Complete Steps 2 and 3 from II947 and II975 and assemble II877.",
+    "Other quartic assignments, remaining degrees and final theorem assembly."
+  ],
+  "manuscript_modified": false,
+  "whole_statement_credit": 0,
+  "human_review": "pending",
+  "report": "Tarry_Residual_F_Chart_Verification_20261227.pdf",
+  "report_sha256": "15a04656d4e1a43d8dcf6a44f8128aeb248e75d68eaceac86e95477be9addf83",
+  "sources_archive": "Lean_Sources_Residual_F_Chart_20261227.zip"
+}

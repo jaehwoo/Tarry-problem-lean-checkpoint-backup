@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Residual regular pieces and the small-D chart},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}27 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-residual-f-chart/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+\heading{Residual regular pieces and the small-\(D\) chart}
+\block{\textbf{Paper II, \src{871}{II871--881}.} Lean verifies the count in part (i), the length cutoff, the multiplicity bound and the preservation of weights under the three accepted published inputs. The coefficient-volume bound in part (ii) remains open.}
+\sect{Which labels enter the estimate?}
+On the admissible domain of the common preparation, use \(\kappa=(P^a)^{-1}\) and the preparation's full and residual thresholds \(\varepsilon,\mu\). The condition at \src{746}{II746} is
+\[
+ \sigma_5(R)\ge\kappa,\qquad \sigma_6(R)<\varepsilon,\qquad \sigma_{\min}(L_d)<\mu.
+\]
+At equality in either upper test the point leaves the residual region. Equality at the lower test is allowed. \leanfile{FAssignment}{\code{residual_catalogue}} identifies these labels with the unique receiving piece omitting \(T_z\), \(A\) or \(T_y\). The \(A\) omission handles the significant-\(A\) subcase of the \(T_y\) chart at \src{947}{II947--948}.
+\par
+For the same fine catalogue and the same RQ bin, the bound on an individual piece of length \(H\) and the number of occupied pieces at one length are respectively
+\[
+ P^{C_1}\Lambda H,\qquad P^{C_2}(1+\log P+\log d_1^{-1})^{C_2},
+ \qquad 1\le H\le P^{C_3}/d_2 .
+\]
+The multiplicity estimate is simultaneous over coefficient values. The exact regrouping identity holds for arbitrary additive weights, including repeated original frames. The proof takes cylindrical decomposition, a finite connected cover and real semialgebraicity as published hypotheses.
+\sect{The actual \(f\)-clock and frame change}
+For each representative in the \(T_z\) part, \leanfile{FOriginal}{\code{original_f_trace}} recovers the selected correction and a signed half-interval of length \(H/2\). For any \(s>0\) with \(4s\le H/2\), the tuple starts at the original label. Its other \(m-1\) frames have \(f\)-levels \(\sigma s i\), \(1\le i<m\), with \(\sigma^2=1\). Every frame has the original coefficient window. The correction at time zero has \(f=0\) and norm at most \(1/(2K)\).
+\par
+The change \(S(x,y,z)=(x-\tau z,y-\eta z,z)\) at I1563--1569 is inverted on the right and based at the initial frame. \leanfile{FBody}{\code{scaled_body}} verifies the equations on the rescaled slot. In the unit \(f\)-clock, writing \(\chi=\beta+\alpha\eta+\tau'\) and \(\widetilde\delta=\delta+\eta'\), they are
+\[
+ a'=\alpha,\quad d'=\widetilde\delta,\quad b'=a\widetilde\delta+\chi,\quad
+ e'=d,\quad c'=b,\quad f'=1 .
+\]
+The signed rescaling multiplies the body rate by \(\sigma s\). At II886 the symbol \(\delta\) already denotes the transformed rate \(\widetilde\delta\).
+\sect{The short-length part of \src{877}{II877}}
+Let \(E_j(H)\) be the RQ representative image and \(K=P^{T.\mathrm{grid}}\) the coefficient window. For every fixed nonnegative integer \(d\), \leanfile{FResidual}{\code{short_event}} proves
+\[
+  1\le H\le P^d \quad\Longrightarrow\quad
+  \operatorname{vol} E_j(H)\le P^{34(a+1)+36d}H^{-36}.
+\]
+For \(H>P^d\), \leanfile{FResidual}{\code{split_event}} gives the exact union of the three mode images. This split uses the same representative map and original label, so it does not require distinct images or a measurable choice of test matrices.
+\newpage
+\heading{What the four sampling tests yield}
+\sect{The literal rows at \supp{876}{Supplement 876--911}}
+Each matrix has 34 columns, indexed by the nonconstant monomials of degree at most four. \leanfile{FChecks}{\code{exact_table}} checks the magnitudes using integer certificates. The final column below gives signs from a separate rational computation in printed row order and increasing total degree, then lexicographic input order.
+\par
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}lclll@{}}
+\hline
+Model & \(m\) & Output sums & Absolute determinant after dilation & Sign\\ \hline
+\(\mathcal M_f\)&5&\((0,70,15)\)&\(15850845241344\,H^{55}\)&\(-\)\\
+\(\mathcal P_f\)&4&\((4,35,31)\)&\((18600435/64)\,H^{35}v^{31}\)&\(-\)\\
+\(\mathcal C_{f,5}\)&5&\((8,48,8)\)&\(4173258660249600\,H^{54}U^{14}\)&\(+\)\\
+\(\mathcal C_{f,4}\)&4&\((6,29,29)\)&\((416912/19683)\,H^6r^{29}u^{35}\)&\(+\)\\ \hline
+\end{tabular}
+\end{center}
+\textbf{Sign convention.} The first three signs differ from \src{895}{II895--897}. An odd row permutation reverses a sign. \supp{833}{Supplement 833--843} explicitly uses absolute values. This is harmless for the volume estimate. No manuscript change was made.
+\par
+The graded blocks have sizes \(4,8,9,8,5\) for the mixed test and \(14,10,6,3,1\) for the parabolic test. The former ignores \(b,c,d,e\). At \(a=0\) the latter ignores \(d,e\). For a normalized tolerance \(\epsilon=P^{-k}\), the parabolic test retains half its magnitude when \(|a|\le\epsilon^2/B\), \(|d|,|e|\le B\) and the \(b,c,f\) errors are at most \(\epsilon\).
+\sect{From boxes to volume at \src{904}{II904--945}}
+The shared \(D\) grid costs \(Q\lesssim H^2v/U\) once, and \(N\lesssim H^2v^2U\) per additional state. For ordered lengths \(X,Y,Z\) the net costs \(O(X^3Y/Z^2)\) per additional state. The constants depend on the box bounds. In the paired case the same coefficient set has both prices
+\[
+ H^{-55}N^4Q\lesssim H^{-45}v^9U^3,\qquad
+ H^{-35}v^{-31}N^3Q\lesssim H^{-27}v^{-24}U^2 .
+\]
+Summing through \(U\lesssim v\) gives the crossover \(v=H^{9/17}\). For all seven alternatives, \leanfile{FGeometry}{\code{small_D}} gives \(2^{31}M P^E C^6 B^{46}H^{-657/17}\), conditional on the stated frame comparisons, boxes, regimes and band multiplicity \(M\). Here \(C\) controls the net and determinant losses and \(B\) bounds the regime constants.
+\block{\textbf{Open obligation.} \leanfile{FTail}{\code{residual_reduction}} proves the short-level bound and separates the three long-level terms. Derive \code{SectionCover} from the stopped rates on every long \(T_z\) piece with uniform polynomial losses. Steps 2 and 3 at II947 and II975 remain separate.}
+{\small 28 modules compiled with Lean 4.19.0. 155 axiom queries and 993 rechecked bodies used only standard axioms. Human review is pending.}
+\end{document}
