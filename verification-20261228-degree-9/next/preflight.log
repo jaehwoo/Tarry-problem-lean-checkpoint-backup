@@ -1,0 +1,12 @@
+10 byte-identical N 285 chi 715 minimum 819 case 19 central-linear (0,1) residue 409212
+  old row sets retained 2 homogeneous lifts up to reordering [1, 6]
+  obstructed cases and capacity upper bounds 7 <= 783, 11 <= 808, 16 <= 810, 17 <= 768, 18 <= 768, 19 <= 776, 20 <= 702, 21 <= 783
+11 byte-identical N 363 chi 1001 minimum 1139 case 19 central-linear (0,1) residue 994638
+  old row sets retained 22 homogeneous lifts up to reordering [1, 6]
+  obstructed cases and capacity upper bounds 20 <= 1104
+12 byte-identical N 454 chi 1365 minimum 1544 case 19 central-linear (0,1) residue 536692
+  old row sets retained 22 homogeneous lifts up to reordering [1, 6]
+  obstructed cases and capacity upper bounds 20 <= 1497
+13 byte-identical N 559 chi 1820 minimum 2046 case 19 central-linear (0,1) residue 520784
+  old row sets retained 22 homogeneous lifts up to reordering [1, 6]
+  obstructed cases and capacity upper bounds 20 <= 1985

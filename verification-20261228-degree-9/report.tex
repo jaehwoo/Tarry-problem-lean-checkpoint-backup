@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Degree-nine regular incidence},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}28 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261228-degree-9/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+{\sffamily\color{accent}\bfseries PAPER II \quad / \quad II1567--1590}\par
+{\sffamily\bfseries\color{ink}\LARGE The degree-nine regular estimate}\par
+\textbf{Scope.} This report concerns the regular physical family in degree nine. The three published inputs remain explicit hypotheses. There is no assertion here about the thin or singular families, or about completion of the lower-degree theorem.
+\sect{The lifted sampling matrix}
+Let \(i\) be one of the 22 cases. The input basis comprises the 164 nonconstant monomials of degree at most eight followed by the 55 homogeneous monomials of degree nine. The output rows are the original ordered degree-eight rows followed by the degree-nine rows specified in the Supplement. Lean checks injectivity of these 219 rows, the bijection on inputs, admissibility of every sample time, and use of every original sample time. Thus the lift introduces no new sample states.
+
+For the saved model, write \(A_i\) for the old rational evaluation matrix and \(D_i\) for the new homogeneous block. For every lower-degree input, the coefficient of an output of degree nine vanishes. For a degree-nine input and output, the coefficient depends only on the linear part. With the specified ordering,
+\[
+ M_i=\begin{pmatrix} A_i&B_i\\0&D_i\end{pmatrix},\qquad
+ \det M_i=\det A_i\,\det D_i .
+\]
+The proof identifies the old block after embedding its indices into the larger basis. It imposes no restriction on \(B_i\).
+
+\sect{Exact arithmetic}
+Each column of \(D_i\) is cleared by \(6^9\), giving the factor \(6^{495}\) in its determinant. Combined with \(6^{990}\) from \(A_i\), the full factor is \(6^{1485}\). The numerical stability loss uses \(2\cdot6^{1485}\le 2^{3900}\). For every model, Lean checks the entries and a pivoted triangular factorization modulo \(1\,000\,033\). The full determinant is nonzero over \(\mathbb Q\) and consequently over \(\mathbb R\).
+
+\textbf{Sign convention.} Lean verifies the pivot permutations as products of transpositions and checks their signs. It recovers the residues of the reduced rationals in the order of the supplied rows. In case 20 the two signed factors are \(116464\) and \(185553\), with product \(531495\) modulo \(1\,000\,033\).
+
+\sect{A check specific to degree nine}
+Encoding \((a,b,c)\) as \(a+9b+81c\) would identify \(x^9\) with \(y\). The new code uses \(a+10b+100c\). Lean proves injectivity on the required box and checks that \(306^9<2^{96}\) prevents carries between coefficient slots. This change concerns the verification software only.
+\newpage
+{\sffamily\bfseries\color{ink}\LARGE From row sums to the regular bound}\par
+\sect{All 22 minima}
+The entries below are the minima of the actual row exponents over their prescribed scale domains, with \(\chi_9=495\) and the original net cost. Each minimum includes a witness for attainment.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{l|rrrrrrrrrrr}
+Case &1&2&3&4&5&6&7&8&9&10&11\\ \hline
+Minimum&867&867&711&811&611&637&533&637&576&570&558\\[5pt]
+Case &12&13&14&15&16&17&18&19&20&21&22\\ \hline
+Minimum&714&708&746&711&626&570&570&526&\textbf{518}&533&614
+\end{tabular}
+\end{center}
+Only case 20 attains the uniform minimum. Its data give
+\[
+ R=(182,251,835),\qquad b(\theta)=307\theta_1+551\theta_2+211\theta_3.
+\]
+The minimum is \(b(1,0,1)=518\). At the other tested vertex \(b(0,1,0)=551\). Substituting the rows from case 16 at this vertex would give \(471\). These central cases require separate choices of rows.
+
+\sect{Transfer to physical families}
+The matching grades are total degree for \(L\), \(x+y\) for \(M_f\), \(y\) for \(P_f\), \(z\) for \(P_a\), and \(x+z\) for \(M_e\). Their multiplicities agree on the full inputs and outputs. The determinant comparison uses the exact allowed coordinate variations in each chart. In particular the three-state and four-state cubic choices remain distinct.
+
+The coefficient estimate for case 20 retains
+\[
+ H^{518}V^{33}\le U^{307}V^{551}W^{211}.
+\]
+In case 14 the diagonal gain contains \(H^{-70}\). The scale argument keeps this denominator in the estimate. The determinant gains are checked in the original coefficient coordinates.
+\sect{The estimate in original coordinates}
+For a fixed index \(j\), let \(E_j(H)\) be the coefficient set received at length \(H\) in the original phase coordinates. For \(H\ge 1\), the result gives
+\[
+ \operatorname{vol}_{219} E_j(H)\le P^C H^{-518}
+ \bigl(1+\log P+\log d_1^{-1}\bigr)^C.
+\]
+Here \(d_1\) denotes the first coarse width. The estimate also holds on the \(D\)-branch. Each piece receives at most \(P^C\Lambda H\) indices. The proof uses one assignment for the packing, length and volume estimates. It retains the full-rank priority in that assignment.
+\newpage
+\heading{Scope of the Lean theorem}
+\sect{Parameters and assumptions}
+Fix positive integers \(m,r,a\) and reals \(\tau,\beta\). There is a threshold \(b_0\). For each \(b\ge b_0\) there is a threshold \(v_0\). For all \(v\ge v_0\) the preparation and summation conclusions hold, uniformly in the subsequent choice of \(p\) in the interval below. At a fixed coarse shape, the local preparation conclusion uses the manuscript's \code{Incidence.PreparedAt} hypotheses on the physical catalogue, with \(P\ge2,\ \Lambda\ge0,\ 0<\theta\le1\).
+
+The three permitted published inputs occur as hypotheses of the theorem. They concern the cylindrical initial-band decomposition, the finite connected cover and real semialgebraicity. Their proofs are outside the present verification.
+\sect{Regular summation}
+For the degree-nine threshold \(3+\chi_9=498\), the regular-family argument applies in the range
+\[
+     498<p<499,\qquad 0<\eta<\frac{519-p}{p-1}.
+\]
+The strict inequalities give \(p-\chi_9-3>0\) and \(518-(p-1)(1+\eta)>0\). The first supplies the shape gain and the second supplies decay in the length sum. The theorem includes measurability of the selected events and convergence of the regular annular sum for smooth compact amplitudes with the prescribed support.
+
+\sect{Proof locations and audit}
+\begin{tabular}{@{}l@{\hspace{12pt}}l}
+\leanfile{HNLift}{\code{HNLift.lean}} & Degree-nine block identity and translation invariance\\
+\leanfile{HNComplete}{\code{HNComplete.lean}} & All 22 complete minors and the sharp floor\\
+\leanfile{HNExact}{\code{HNExact.lean}} & Signed residues in the supplied row order\\
+\leanfile{HNPieces}{\code{HNPieces.lean}} & Physical preparation and coefficient measures\\
+\leanfile{HNRegular}{\code{HNRegular.lean}} & \code{PaperII.NVChart.regular_count_9}
+\end{tabular}
+
+Lean 4.19.0 compiled all 138 new modules. The audit covered 1,241 public entries, rechecked 3,065 proof and definition bodies in these modules and traced 66,452 declarations. The only axioms encountered were \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+\sect{Findings and limits}
+\textbf{Fatal flaws.} None identified in the checked degree-nine implications.
+\textbf{Technical issues.} The degree-eight encoding required the software change on page 1. The manuscript and the certificate files are unchanged.
+\textbf{Typos.} None identified in the statements examined.
+
+\block{\textbf{Next dependency.} \src{1592}{II1592 onward} treats regular degrees ten through thirteen. The remaining thin and singular contributions and the final lower-degree assembly require separate proofs. Human review remains pending.}
+\newpage
+\heading{Why the same lift stops at degree ten}
+\sect{The obstruction at case 20}
+Here the question is whether one can keep the entire degree-nine case 20 and append only homogeneous rows at its three sample times. The degree-ten target is \(819\). At \(\theta=(1,0,1)\) the scale weights are \((2,1,1)\), the net costs \(12\) in the exponent and \(\chi_{10}=715\). The original rows contribute
+\[
+  2\cdot182+251+835=1450.
+\]
+Each new homogeneous output \((x,y,z)\) costs \(2x+y+z=10+x\). A full lift needs 66 distinct new rows. At the three times there are at most \(3\cdot11=33\) choices with \(x=0\) and at most \(3\cdot10=30\) with \(x=1\). Even before checking independence or grade constraints, the total new cost is at least
+\[
+  66\cdot10+(66-33)+(66-33-30)=696.
+\]
+Hence the exponent from any lift of this form is at most
+\[
+  4\cdot715-1450-696-12=\boxed{702}<819 .
+\]
+\leanfile{HNObstruction}{\code{HNObstruction.lean}} formalizes this counting bound. The supplied degree-ten certificate changes the old rows. The obstruction applies only to the attempted shortcut.
+\sect{Separate computation for the next four degrees}
+The Supplement's verifier was run on the original fixed certificates. All 88 records reproduced the supplied exact-verification files byte for byte. The entries below are computational checks. The corresponding sampling and physical-family proofs in Lean remain open.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{r r r r r}
+Degree & Dimension & Minimum & Case & Signed residue\\ \hline
+10 & 285 & 819 & 19 & 409212\\
+11 & 363 & 1139 & 19 & 994638\\
+12 & 454 & 1544 & 19 & 536692\\
+13 & 559 & 2046 & 19 & 520784
+\end{tabular}
+\end{center}
+
+In each degree the central linear case attains the minimum at its two-parameter vertex \((0,1)\). For degree ten, only cases 1 and 6 retain the preceding row sets. The next formal step is to check the 22 supplied \(285\times285\) matrices with their own row sets and grades. Reproduction instructions are in the archive.
+\end{document}

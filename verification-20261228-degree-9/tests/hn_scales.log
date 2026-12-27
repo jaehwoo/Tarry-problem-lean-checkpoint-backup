@@ -1,0 +1,2 @@
+PASS II1578–1590. 22 exact domains and affine costs, 66 slack checks, unchanged sample sets, all 22 ledger rows.
+PASS Case 20. The old witness gives 551. The new witness (1,0,1) gives 518. Case 19 has minimum 526.

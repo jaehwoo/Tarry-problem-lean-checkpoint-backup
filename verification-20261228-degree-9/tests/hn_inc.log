@@ -1,0 +1,3 @@
+PASS 9 chi 495 p 498 499 tail 518 interior 27 strict endpoints checked
+PASS 408 short lengths, double level zero and frame budget
+PASS exponents in degree-nine Lean statements
