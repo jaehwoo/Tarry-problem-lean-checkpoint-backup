@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Sextic regular count},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}27 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 3}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-sextic-regular/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+\heading{Sextic regular count}
+\block{\textbf{Verified under three published hypotheses.} The \leanfile{SXComplete}{Lean theorem} covers parts (i)--(iii) of \src{1285}{Paper II, II1285--1301}. One prepared assignment gives the count, both fixed-frame estimates and the summable regular incidence bound.}
+\sect{Which coefficients are assigned?}
+Fix the admissible physical family, an original index $j$, and the scale parameter $P\ge 2$. The singular values refer to the six augmented orbit columns in the order $(A,C,T_x,D,T_y,T_z)$ at the stopped state. For the selected labels, the fifth singular value is at least $(P^a)^{-1}$ if and only if there is a unique receiving piece. The \leanfile{SXPieces}{assignment} has Borel fibers. The count at a piece of length $H$ is at most $P^C\Lambda H$.
+
+The formal statement quantifies over catalogues satisfying \code{Incidence.PreparedAt}. The \leanfile{SXVFamily}{physical application} supplies such catalogues from the original low-linear selection on a coefficient annulus. The good chart is the part assigned to the mode with omitted column $D$ after the full-rank test.
+
+The preparation exponents $m,r,a$ are positive integers. For all sufficiently large $b$, then all sufficiently large $v$, the constants are uniform in the catalogue, shape, label, coefficients and length. These $m,r$ belong to the preparation. In the sampling table on page 2, $m$ denotes the sample count.
+\sect{Fixed-frame volume}
+Write $E_j(H)$ for the received coefficients at length $H$ in the original frame of $j$, and $E_j^D(H)$ for the restriction to the good chart omitting $D$. With $L=1+\log P+\log d_1^{-1}$, the conclusions for $H\ge1$ are
+\[
+ \operatorname{vol}_{83} E_j(H)\le P^C L^C H^{-148},\qquad
+ \operatorname{vol}_{83} E_j^D(H)\le P^C L^C H^{-164}.
+\]
+The \leanfile{SXFromCharts}{joint preparation} uses the same ten extra expressions for both estimates. In particular, the stronger bound is a restriction of the same allocation. A second choice of good frames depending on the coefficient vector would not establish this conclusion.
+
+The \leanfile{SXHeight}{length event} includes both the bounded piece and dyadic level zero at $H=1$. No piece is received at a non-dyadic length greater than one. The \leanfile{SXOriginal}{frame change} acts on all 83 positive-degree coefficients. Restricting to the good chart keeps the same original frame and assignment.
+\sect{Scope and review}
+The entry point is \code{PaperII.SVChart.sextic_regular_count}. The determinant tables are proved inside the development. The only external hypotheses of the final implication are the published cylindrical initial-band decomposition, finite connected cover and real semialgebraicity results. Their proofs are outside this check. The preparation and assignment respect the full-rank priority in Paper I.
+
+No fatal flaw, repairable mathematical error or typo was identified in the checked steps. The two different terminal exponents on page 2 are intentional. The manuscripts are unchanged. Human review and the main theorem remain open.
+\newpage
+\heading{Sixteen sampling determinants}
+The \supp{1182}{Supplement, S1182--1361} specifies the 83 ordered rows of each minor. The columns are the nonconstant monomials through degree six in total-degree and then lexicographic order. The two Lean tables cover \leanfile{SXVPrinted}{II1315--1321} and \leanfile{SXPrinted}{II1322--1330}. They record the sample count, selected output sums and absolute determinant at the printed model.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ccll@{}}
+\hline
+Certificate & $m$ & $(R_x,R_y,R_z)$ & $|\det|$\\
+\hline
+$L_4$ & $4$ & $(10,118,250)$ & $3^{40}/2^{36}$\\
+$Q_3$ & $3$ & $(27,73,192)$ & $11/(2^{29}3^{82})$\\
+$P_4$ & $4$ & $(126,46,55)$ & $2^3 3^{38}5^2\cdot7\cdot11$\\
+$M_5$ & $5$ & $(17,48,204)$ & $2^{93}3^{39}5$\\
+$L_5$ & $5$ & $(46,30,302)$ & $2^{43}3^{48}$\\
+$R_4$ & $4$ & $(31,46,181)$ & $2^{46}3^{38}5^4$\\
+$Q_4$ & $4$ & $(35,35,205)$ & $7\cdot53\cdot101/(2^{33}3^{24})$\\
+\hline
+$M_f$ & $4$ & $(50,202,27)$ & $2^{60}3^{26}5$\\
+$P_f$ & $4$ & $(46,126,55)$ & $2^3 3^{38}5^2\cdot7\cdot11$\\
+$C_f$ & $4$ & $(34,89,96)$ & $2^{15}5^3\cdot7\cdot11\cdot13/3^{24}$\\
+$P_a$ & $4$ & $(46,55,126)$ & $2^{83}3^{38}5^2\cdot7\cdot11$\\
+$M_e$ & $4$ & $(50,27,202)$ & $2^{60}3^{26}5$\\
+$L_e$ & $4$ & $(46,46,143)$ & $2\cdot3^{41}$\\
+$C_e$ & $3$ & $(46,49,183)$ & $11\cdot23\cdot241/(2^{37}3^{75})$\\
+$M_d$ & $4$ & $(30,47,181)$ & $2^{46}3^{37}5^4$\\
+$C_d$ & $4$ & $(35,35,205)$ & $7\cdot53\cdot101/(2^{33}3^{24})$\\
+\hline
+\end{tabular}
+\end{center}
+\sect{Two checks on the row choices}
+The ordered lists for $Q_4$ and $C_d$ agree. The set for $R_4$ contains $(1,xz^5)$ where $M_d$ uses $(0,yz^5)$. The powers of $w$ in $R_4$ and $W$ in $M_d$ are respectively $126-46+126-181=25$ and $126-47+126-181=24$.
+\sect{Grading and perturbations}
+For $L_4,L_5$ the total-degree counts are $(3,6,10,15,21,28)$. For $M_f,P_f,P_a,M_e$ the mixed counts are $(6,12,15,16,15,12,7)$ and the coordinate counts are $(27,21,15,10,6,3,1)$ with the prescribed coordinate choices. The independence arguments use the model restrictions. The \leanfile{SXMargins}{perturbation estimates} then apply to normalized samples on the actual charts.
+
+\sect{How the entries are checked}
+For exponents at most six, $i+7j+49k$ uniquely encodes $(i,j,k)$. After clearing denominators the \leanfile{SXPackDigits}{coefficient bound} $306^6<2^{54}$ prevents carries in the encoded products. Lean checks each decoded matrix against its integer factorization. The \leanfile{SXCheckCd}{identity of the $Q_4,C_d$ matrices} allows one factorization to serve both certificates.
+
+An independent exact-arithmetic test compares all 1,328 row choices with the Lean data, recomputes the determinants, and checks rank loss when the sample times collide. Dropping the coordinate restrictions can change the determinant.
+\newpage
+\heading{From sampling to summation}
+\sect{The good chart omitting $D$}
+In \src{1339}{II1339--1360} the actual anchor gives the first sample. The original net costs at most $P^CH^3U^3W^3$ per additional sample. For $L_5$ in the large-$u$, bounded-$w$ case, the four additional samples give, up to powers of $P$,
+\[
+ \frac{(H^3U^3)^4}{H^{176}U^{80}}=H^{-164}U^{-68}.
+\]
+In the last row, $u<1$ and $uw$ is large. The bound $H^{-173}(uw)^{-91}w^{-3}$ retains decay in both summation variables. The \leanfile{SXYTenD}{good-chart estimate} uses the original samples on the same prepared pieces as the other charts.
+\sect{Why the exponent is 148}
+For the significant-$\alpha$ chart omitting $T_z$, the mixed model gives $H^{175}$. In \src{1389}{II1389}, $H\lesssim_P u\lesssim_P H^2$. Each additional sample costs at most $P^CHu^4\lesssim_P H^9$. With three additional samples the resulting power is $27-175=-148$.
+
+The \leanfile{SXTUnion}{uniform estimate} uses this power throughout the $T_z$ chart. In the cubic case the sharper \leanfile{SXTVariants}{scalar calculation} uses $ru\gtrsim_P H^2$ and $u\gtrsim_P H$ to bound $H^{-36}r^{-83}u^{-117}$ by $P^C H^{-236}$.
+
+The \leanfile{SXASharpRealized}{significant-$A$ argument} and the \leanfile{SXYCentral}{central cases} use the original nets. In the swapped case the common gain $H^{173}W^9$, up to powers of $P$, suffices. It uses the original $b$ levels. The proof of the theorem does not require every sharper intermediate estimate in the table.
+\sect{No upper cutoff in the incidence sum}
+For $129<p<130$ and $0<\eta<(149-p)/(p-1)$ we have $q=(1+\eta)(p-1)<148$. The \leanfile{SXVHeight}{dyadic cost} is controlled by $\sum_{n\ge0}2^{-n(148-q)}$. This bound is independent of the geometric cutoff on actual pieces. The \leanfile{SXSummation}{physical summation} uses $k=6$ and zero middle-side loss. It applies to the selected regular part only.
+\sect{Reproducibility}
+Lean 4.19.0 compiled 174 modules. 2788 explicit axiom queries and an independent kernel audit of 1140 public entries, 8051 local bodies and 70,042 reachable declarations found only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The checkpoint includes the build settings, pinned dependencies, tests and replay instructions.
+
+The full archive includes the Lean sources and objects, logs, exact-arithmetic tests and the audit of imported proof terms. The source archive includes a manifest for checking the files independently.
+
+Next is \src{1468}{II1468--1473}, the complete regular minors in degrees seven and eight, for the count at \src{1425}{II1425}.
+\end{document}
+
+

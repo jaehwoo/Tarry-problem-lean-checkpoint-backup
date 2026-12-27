@@ -1,0 +1,19 @@
+L4 absolute determinant 12157665459056928801/68719476736 output (10, 118, 250) samples [29, 20, 20, 14]
+Q3 absolute determinant 11/714188349443990895607688915982498382841546539008 output (27, 73, 192) samples [30, 27, 26]
+P4 absolute determinant 20803116452164078170600 output (126, 46, 55) samples [29, 20, 20, 14]
+M5 absolute determinant 200672811413379270052898891778053818053631672320 output (17, 48, 204) samples [23, 21, 15, 12, 12]
+L5 absolute determinant 701633053354829913752725347618521088 output (46, 30, 302) samples [23, 19, 17, 13, 11]
+R4 absolute determinant 59411086839305484745950426562560000 output (31, 46, 181) samples [24, 21, 19, 19]
+Q4 absolute determinant 37471/2426051245220667850752 output (35, 35, 205) samples [22, 21, 21, 19]
+Mf absolute determinant 14652858876529000390675943915520 output (50, 202, 27) samples [28, 22, 21, 12]
+Pf absolute determinant 20803116452164078170600 output (46, 126, 55) samples [29, 20, 20, 14]
+Cf absolute determinant 4100096000/282429536481 output (34, 89, 96) samples [22, 21, 21, 19]
+Pa absolute determinant 25149424607471034821082706163590729150601625600 output (46, 55, 126) samples [29, 20, 20, 14]
+Me absolute determinant 14652858876529000390675943915520 output (50, 27, 202) samples [28, 22, 21, 12]
+Le absolute determinant 72945992754341572806 output (46, 46, 143) samples [29, 20, 20, 14]
+Ce absolute determinant 60973/83599550735099071456592758340886870602394107904 output (46, 49, 183) samples [29, 27, 27]
+Md absolute determinant 19803695613101828248650142187520000 output (30, 47, 181) samples [25, 20, 19, 19]
+Cd absolute determinant 37471/2426051245220667850752 output (35, 35, 205) samples [22, 21, 21, 19]
+PASS 1328 ordered row pairs, sixteen exact determinants, six grading checks, grade-lowering perturbations and singularity at colliding nodes.
+PASS the basis, all 1328 ordered Lean row pairs and exponents, distinct R4 and Md, and identical Q4 and Cd.
+PASS the grade invariances can fail if the limiting restrictions on Pf, Me and Pa are dropped.
