@@ -1,0 +1,3 @@
+PASS k=7: exact 119-column input order, 22 ordered row lists and inverses, all sample ranges, output sums and nine grade histograms.
+PASS k=8: exact 164-column input order, 22 ordered row lists and inverses, all sample ranges, output sums and nine grade histograms.
+PASS all 6226 ordered pairs against the two JSON files with SHA-256 values from the supplied manifest.

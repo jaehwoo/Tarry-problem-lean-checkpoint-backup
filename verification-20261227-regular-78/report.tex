@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Complete regular minors in degrees seven and eight},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}27 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 3}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-regular-78/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+\heading{Complete regular minors in degrees 7 and 8}
+\textbf{Paper II}\quad \src{1468}{II1468--1473}\quad $\cdot$\quad \code{low:78:h3r:exact-certificates}
+
+\block{\textbf{Both parts verified in Lean.} For each of the 22 cases at each degree, the specified complete sampling minor has the printed output sums, grade multiplicities and nonzero determinant residue up to sign. The least exponents after the free sample costs are $243$ and $382$. Both occur in case 19.}
+
+\sect{What the result proves}
+\textbf{(i) Sampling.} The columns are all nonconstant monomials through degree $k$, ordered by total degree and then by the first two exponents. Each saved row is a distinct pair $(t,\nu)$ at a time $0\leq t<m$. Each time occurs. At the prescribed affine states, Lean extracts the coefficient
+\[
+[x^{\nu_x}y^{\nu_y}z^{\nu_z}](x+a_ty+b_tz+c_t)^{\mu_x}(y+d_tz+e_t)^{\mu_y}(z+f_t)^{\mu_z}.
+\]
+The \leanfile{HEModel}{comparison with Paper I, I1683} identifies the rational matrix after casting to the reals. For its rational determinant $q$, the reduced denominator is invertible modulo $1\,000\,033$, the numerator is nonzero modulo this prime, and $\mathrm{num}(q)\equiv\pm r\,\mathrm{den}(q)$ for the tabulated $r$.
+
+\textbf{(ii) Scale optimization.} For $H\geq1$, write the diagonal scales as $H^{a_j}$ and the free net cost per sample as $H^n$, apart from powers of $P$. Let $R_j$ be the actual output exponent sum. The \leanfile{HEDiagonal}{diagonal determinant identity} and the $m-1$ free samples give
+\[
+ b_k=\sum_{j=1}^{3}(\chi_k-R_j)a_j-(m-1)n,\qquad \chi_7=210,\quad\chi_8=330.
+\]
+The \leanfile{HEScale}{lower bounds} hold on the full real scale domains of Paper I, I1936--1957. Feasible witnesses give equality. For case 19, $(\theta_1,\theta_2)=(0,1)$ gives $(a_1,a_2,a_3)=(1,1,0)$ and $n=3$. With $m=4$, the two calculations are
+\[
+ (210-80)+(210-88)-9=243,\qquad (330-130)+(330-139)-9=382.
+\]
+
+\sect{Scope of the check}
+The \leanfile{HEComplete}{combined theorem} takes only $k\in\{7,8\}$. No published result is assumed for this finite proposition. Its exponents describe the powers $H^{-243}$ and $H^{-382}$ in the sampling calculation. Applying them to the physical coefficient sets requires the geometric argument at \src{1425}{II1425--1439}. That proposition remains open, as do the final assembly and human review. The manuscripts are unchanged.
+\newpage
+\heading{The 44 sampling certificates}
+The case numbers follow \src{1491}{II1491--1501}. Each triple $R$ gives the output sums in $x,y,z$ order. The residue $r$ is the representative in \src{1514}{II1514--1535}, up to row order sign. The column $b$ is the attained minimum on that case's domain, as in \src{1545}{II1545--1555}.
+
+\begin{center}
+\setlength{\tabcolsep}{4.7pt}
+\renewcommand{\arraystretch}{1.27}
+\small
+\begin{tabular}{rcr rrr rrr}
+\hline
+& & &\multicolumn{3}{c}{Degree 7\quad $\boldsymbol{119\times119}$}&\multicolumn{3}{c}{Degree 8\quad $\boldsymbol{164\times164}$}\\
+ID & Flow & $m$ & $R$ & $r$ & $b$ & $R$ & $r$ & $b$\\ \hline
+1 & $L$ & 4 & $(20,200,410)$ & 923056 & 372 & $(36,318,636)$ & 901154 & 582\\
+2 & $Q$ & 3 & $(51,123,305)$ & 201270 & 393 & $(82,201,472)$ & 133186 & 613\\
+3 & $P$ & 4 & $(210,80,91)$ & 638780 & 361 & $(330,130,142)$ & 998542 & 570\\
+4 & $Q$ & 3 & $(81,116,228)$ & 62019 & 416 & $(135,180,356)$ & 833545 & 652\\
+5 & $M$ & 5 & $(32,84,336)$ & 344894 & 292 & $(51,136,524)$ & 660493 & 461\\
+6 & $L$ & 5 & $(80,54,496)$ & 855435 & 274 & $(130,90,770)$ & 286685 & 428\\
+7 & $R$ & 4 & $(82,80,220)$ & 470786 & 249 & $(129,130,346)$ & 229701 & 392\\
+8 & $Q$ & 4 & $(64,62,318)$ & 787571 & 285 & $(95,109,511)$ & 252651 & 447\\
+9 & $Q$ & 4 & $(97,52,255)$ & 729946 & 262 & $(168,86,375)$ & 42270 & 397\\[3pt]
+10 & $M_f$ & 4 & $(86,334,44)$ & 383432 & 275 & $(141,519,75)$ & 20247 & 429\\
+11 & $M_f$ & 4 & $(86,334,44)$ & 383432 & 263 & $(141,519,75)$ & 20247 & 417\\
+12 & $P_f$ & 4 & $(80,210,91)$ & 361253 & 364 & $(130,330,142)$ & 1491 & 573\\
+13 & $P_f$ & 4 & $(80,210,91)$ & 361253 & 358 & $(130,330,142)$ & 1491 & 567\\
+14 & $Q$ & 4 & $(78,117,166)$ & 386368 & 386 & $(130,184,256)$ & 819200 & 605\\
+15 & $P_a$ & 4 & $(80,91,210)$ & 430444 & 361 & $(130,142,330)$ & 990511 & 570\\
+16 & $Q$ & 3 & $(45,148,273)$ & 945236 & 319 & $(75,236,424)$ & 683387 & 500\\
+17 & $M_e$ & 4 & $(86,44,334)$ & 616601 & 275 & $(141,75,519)$ & 20247 & 429\\
+18 & $M_e$ & 4 & $(86,44,334)$ & 616601 & 275 & $(141,75,519)$ & 20247 & 429\\[3pt]
+\bfseries 19 & $L_e$ & 4 & $(80,88,213)$ & 373054 & \textbf{243} & $(130,139,334)$ & 780344 & \textbf{382}\\
+20 & $Q$ & 3 & $(69,93,328)$ & 397179 & 252 & $(112,150,511)$ & 116464 & 392\\
+21 & $R$ & 4 & $(82,80,220)$ & 470786 & 249 & $(129,130,346)$ & 229701 & 392\\
+22 & $Q$ & 4 & $(81,59,274)$ & 767455 & 271 & $(132,95,430)$ & 488863 & 424\\
+\hline
+\end{tabular}
+\end{center}
+
+\sect{Why the cases stay separate}
+The \supp{1371}{ordered lists in S1371--1387} give 6,226 row positions in total. Cases 7 and 21, 10 and 11, and 17 and 18 share ordered matrices at each degree. Cases 12 and 13 contain the same rows in different orders. For cases 12 and 13, the respective minima are 364 and 358 in degree 7, and 573 and 567 in degree 8. No exponent is reused on the basis of the residue alone.
+
+\sect{Grades and model restrictions}
+The \leanfile{HEGrades}{grade counts} agree for every grade. The \leanfile{HEBlocks}{independence argument at II1477} uses total degree for $L$, $\nu_x+\nu_y$ for $M_f$, $\nu_y$ for $P_f$, $\nu_z$ for $P_a$ and $\nu_x+\nu_z$ for $M_e$. In the notation of page 1 the last three comparisons impose, respectively, $a_t=0$, $b_t=d_t=0$ and $d_t=0$ on the limiting states. These restrictions keep the relevant blocks triangular.
+\newpage
+\heading{Verification and remaining work}
+\sect{Arithmetic checked by the kernel}
+\textbf{Rows and entries.} The input order, inverse tables for row injectivity and exponent sums are checked in Lean. The \leanfile{HEPackDigits}{coefficient calculation} clears column $\mu$ by $6^{|\mu|}$. With $B=2^{96}$, a term of exponent $\nu$ occupies position $\nu_x+9\nu_y+81\nu_z$ in base $B$. Exponents at most eight give distinct positions. The total coefficient mass is at most $306^8<B$, so no carry reaches an adjacent digit.
+
+\textbf{Determinants.} For each integer matrix $A$, Lean checks a row permutation, the two triangular factors and their product modulo $1\,000\,033$. The \leanfile{HELink}{determinant comparison} removes the column factors $6^{630}$ or $6^{990}$. The integer calculations use kernel reduction. The independent Python check expands the monomials and performs modular elimination. It also collapses every time to zero, which gives singular matrices in all 44 cases.
+
+\textbf{Source data.} The two original JSON row files match the supplied SHA-256 manifest. Their stored echelon products use the earlier prime $1\,000\,003$. The computations here read the rows and recompute the residues at the prime in \src{1457}{II1457}. The archive includes the two original files without changes.
+
+\sect{Perturbation and scale losses}
+For each fixed bound on the normalized limiting states, \leanfile{HETransfer}{the perturbation estimate} gives a common radius for all matching representatives of a given case and degree. The perturbed determinant retains at least half the model magnitude. If the normalized scale inequalities are relaxed by $d\geq0$ with $d\log H\leq C\log P$, the loss in the scale bound is at most $P^{4096C}$. This estimate also covers $H=1$.
+
+\sect{Audit and reproducibility}
+\block{Lean 4.19.0\quad $\cdot$\quad 163 new modules\quad $\cdot$\quad 268 explicit axiom queries\\
+The audit starts from 254 theorem entries. It checks 1291 local bodies and traverses 21,460 declarations. Only \code{propext}, \code{Classical.choice} and \code{Quot.sound} are allowed. No proof admissions, custom axioms or native evaluation are used.}
+From the extracted checkpoint, run the source check first and then the pinned kernel replay. The second command uses the compiled objects and an empty output directory.
+\begin{quote}\small\ttfamily
+python3 -B replay.py -{}-verify-only\\
+python3 -B replay.py check -{}-objects compiled
+\end{quote}
+
+\sect{Findings within II1468--1473}
+No fatal flaw, repairable mathematical error or typographical discrepancy was found in the checked assertions. The two primes above concern the provenance of the data. The next step is \src{1451}{II1451}, transferring the geometric allocation and its comparison margins to these degrees before the summation at \src{1560}{II1560--1562}.
+\end{document}
+

@@ -1,0 +1,16 @@
+{
+  "schema": "sha256-file-manifest-v1",
+  "purpose": "File inventory for the certificate data named in Supplement S5 and S6; not a new mathematical certificate.",
+  "source": "159 original certificate files restored byte for byte from ternary_tarry_consolidated_source_and_certificates.zip (26 September 2026).",
+  "degree_nine_proof_input": "regular_degree_9_lifted_certificates.json",
+  "sha256": {
+    "regular_degree_10_certificates.json": "8c128599ecdccba4e42b15d39ff9c36738972e5f60b890accbe2fb68e6229eaa",
+    "regular_degree_11_certificates.json": "c59abed78a3d9e1cc37e9c78680e48c36182e678a1f6c990146ada503fa768b2",
+    "regular_degree_12_certificates.json": "cb71d6323fc3c89536d6c8e5575a35024a56bef20436ebdd01311fc0e8e57b2e",
+    "regular_degree_13_certificates.json": "a7a34441e725a1e50509629927f0640cf5a976bdc6b2a476b4cf26cecd88bf08",
+    "regular_degree_7_certificates.json": "6f6794e3d1a858c62ff1d4c3c9e5d457b5a29da43eb37812acfad7ea64138384",
+    "regular_degree_8_certificates.json": "2ac028a3e99f63e307399360925442f21b45724a655f73738b35bb9239b13c1a",
+    "regular_degree_9_certificates.json": "ba9102e962ccd8dcce242633d93d39ae43eeceb1326a11ac6b0ccb298f6c886d",
+    "regular_degree_9_lifted_certificates.json": "4792d08514ee8508e5600437da3c48beb42e6371061c7d4bde4641ad24fe0902"
+  }
+}
