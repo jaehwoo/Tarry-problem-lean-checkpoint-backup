@@ -1,0 +1,4 @@
+public entries = 319
+rechecked portfolio bodies = 589
+transitive declarations scanned = 58260
+allowed axioms encountered = #[propext, Quot.sound, Classical.choice]

@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Residual regular coefficient volume},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}27 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-central-sampling/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+\heading{Residual regular coefficient volume}
+\block{\textbf{Verified under the three published inputs.} The \leanfile{YResidual}{combined theorem} proves both parts of \src{871}{II871--881} on the common preparation. The central \(C,T_y\) contribution at \src{975}{II975--1059} is now included. The final estimate contains no residual measure.}
+
+\sect{The statement at the original label}
+Use the assigned region of \src{746}{II746} after full rank, the small fifth pivot and the good \(L_d\) region have been allocated. For \(P\ge2\), \(0<d_1\le d_2\le1\) and dyadic \(H=2^e\), the same RQ representatives give
+\[
+ \operatorname{vol} E_j(H)\le
+ \bigl[P(1+\log P+\log d_1^{-1})\bigr]^s H^{-36},
+ \qquad 1\le H\le P^E/d_2
+\]
+on occupied levels. The volume bound holds for every further restriction of the assigned coefficient event. A receiving piece has at most \(P^C\Lambda H\) original indices. The number of occupied pieces per level is at most \(P^c(1+\log P+\log d_1^{-1})^c\). The finite weight identity holds for any additive commutative monoid, including when frames repeat.
+
+\textbf{Quantifiers.} Fix the preparation orders and rank parameter \(m,r,a\ge1\) and the two real preparation parameters. The terminal cutoff exponent is chosen before the accuracy exponent. For each allowed choice, the chart parameters and exponents precede the shape, bounded physical set, selected family, \(P,\Lambda\), label and level. The formal hypothesis \code{Incidence.PreparedAt} requires a representative for each physical index, bin packing and the augmented translation stop on the selected family. It contains no coefficient-volume estimate. The three published hypotheses are cylindrical initial-band decomposition, finite connected covers and real semialgebraicity.
+
+\sect{The three cases in the original coordinates}
+Keep \(U,V_0,W\) as in \src{978}{II978}. The \leanfile{YBin}{grouping proof} uses doubled anchor widths, compares them to the prepared displacements and retains the orientation signs. Within each group, the level spacing is fixed before the coefficient is chosen. The \leanfile{YSampling}{actual crossing times} may vary. The initial state is included in each sample count.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccl@{}}
+\hline
+Case & Level & States & Determinant gain & Tail power\\
+\hline
+Both bounded & \(e\) & 4 & \(H^{51}\) & \(H^{-36}\)\\
+Large \(UV_0/H\) only & \(d\) & 4 & \(H^{37}U^{24}V_0^{11}\) & \(H^{-39}\)\\
+Both large & \(d\) & 3 & \(U^{29}V_0^{43}W^{27}\) & \(H^{-37}\)\\
+\hline
+\end{tabular}
+\end{center}
+The table suppresses conditioning factors and logarithms. The signed \(e\) clock keeps the initial \(d\gamma\) correction. The mixed test also covers \(\alpha+\beta\gamma=0\). The \leanfile{YDirect}{sum over occupied groups} leaves only coefficients whose admissible central references all require interchange.
+
+\sect{Why the remaining case is an actual assignment}
+The \leanfile{YWitness}{remainder} is defined by a universal condition on all admissible central references for a coefficient. Its product tests therefore hold for the particular anchor chosen by the ten-entry preparation. The \leanfile{YSChart}{assigned mesh} compares that anchor to the three suprema on the same interval before applying the interchange. This prevents combining a favorable width from one section with samples from another.
+\newpage
+\heading{The coordinate interchange}
+\sect{The corrected rate and the two fractions}
+For \(V_0W/H\) large and \(UV_0/H\) bounded, set \(r=\delta/\beta\) as at I1631. The \leanfile{YSRoster}{tenth prepared expression} is the numerator of \((r'-r^2\alpha)/\beta\). It uses the raw jets before division by the corrected \(\beta^3\). The first nine entries and their order are unchanged. The same slot gives
+\[
+ u_*=H\sup\left|\frac{r'-r^2\alpha}{\beta}\right|
+ \ \lesssim_P\ \frac{V_0}{H}\left(1+\frac{UV_0}{H}\right).
+\]
+The zero numerator is allowed. With \(B\) a sufficiently large power of \(P\), \leanfile{YSOrder}{the choice} is \(\vartheta_Q=B^{-9}\), then the product threshold \(B^{27}\), then \(\vartheta_R=B^{-18}\). Both tests include equality. The \leanfile{YSComparison}{complete propagator estimate} retains the lower shear and both diagonal entries. It controls all twelve normalized affine entries on the actual clock.
+
+\sect{From four samples back to the original coordinates}
+The \leanfile{YSJoint}{original \(b\) levels} use the corrected initial slope. The three later samples have common signed spacing within the group, with the initial \(b\) offset absorbed in the half-unit window. The \leanfile{YFullGain}{full sampled minors} have respective gains
+\[
+ H^{51}W^9,\qquad H^{52}u_*^{24}W^{33}
+ = H^{51}W^9\, H(u_*W)^{24}.
+\]
+The second dominates the first on the cubic range. The \leanfile{YFullMap}{common input change} has absolute coefficient determinant one. Separate bounded right changes give a \leanfile{YGram}{two-sided comparison of the full squared norms}. Expanding in rows gives an \leanfile{YRank}{original minor} with only polynomial loss. This avoids assigning a fixed set of rows to every perturbed tuple.
+
+At fixed \(b\), each further sample costs \(O_P(HU^2V_0^2W^3)\), including the factor \(U\) for the relative net. Cubing and dividing by \(H^{51}W^9\) gives \(H^{-42}(UV_0/H)^6\) up to conditioning. The \leanfile{YInterchange}{grouped bound} and \leanfile{YCentral}{central assembly} remove the last remainder at \src{877}{II877}.
+
+\sect{Uniformity of the last sum}
+The \leanfile{YCommonLevels}{two binary choices} record the sign of the original spacing and which comparison fraction is used. Equal dyadic indices of the three doubled widths allow the same boxes and level windows. Replacing the representative width in \(W^9\) costs at most \(4^9\). The \leanfile{YPhysicalBudget}{sum} does not require an additional lower cutoff on \(u_*\).
+
+\sect{Checks and limits}
+Lean 4.19.0 compiled 120 new modules. 287 explicit axiom queries and the independent audit found only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The audit covered 319 public entries, 589 local bodies and 58,260 transitive declarations. Run \code{python3 -B replay.py check --objects compiled} with the pinned inputs.
+
+The exact tests include vanishing rates, signed orientations and equality at the comparison thresholds. No fatal flaw or required technical correction was found in this stage. The earlier sign differences at II955 and II1010 depend on row and column order. Only absolute values enter. The manuscripts are unchanged. Human review and the main theorem remain open.
+\end{document}
