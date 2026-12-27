@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-27",
+  "title": "Paper II · Long sections of the small-D chart",
+  "source": "d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5",
+  "prior_lean": "f361f43d9276020a7ce5e2e51f4c09edcaa1f5b1",
+  "modules": [
+    "TPath",
+    "TSigned",
+    "TRoster",
+    "TStop",
+    "TFlow",
+    "TWidth",
+    "TFrame",
+    "TSignedCover",
+    "TJetSlot",
+    "TAnchor",
+    "TRescale",
+    "TBounds",
+    "TSelect",
+    "TGrouping",
+    "TFreeze",
+    "TJointD",
+    "TSignificant",
+    "TConvert",
+    "TCalibration",
+    "TRegime",
+    "TExtract",
+    "TJointTail",
+    "TDimensions",
+    "TPay",
+    "TAssigned",
+    "TNetCost",
+    "TSize",
+    "TRequest",
+    "TEvent",
+    "TFit",
+    "TPrice",
+    "TCatalogue",
+    "TLayout",
+    "TLevel",
+    "TChoice",
+    "TLevelBound",
+    "TBand",
+    "TFinalCatalogue",
+    "TUnion",
+    "TActual"
+  ],
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "scope": "Paper II II871–945 and Paper I I1562–1569. Original assigned long Tz sections and their integration into the physical catalogue.",
+  "statement": "low:4:rr:tail",
+  "status": "Step 1 at II883–945 verified on the assigned event. The proof constructs a signed cover from the stopped rates. II877 remains open for the significant-A and central Ty contributions.",
+  "main": "PaperII.FChart.actual_long_tz",
+  "catalogue": "PaperII.FChart.actual_bound_catalogue",
+  "inputs": [
+    "PublishedCylindricalInitialBandDecomposition",
+    "PublishedFiniteConnectedCover",
+    "PublishedRealSemialgebraicity"
+  ],
+  "parameters": "P ≥ 2, H = 2^e ≥ P^d on long sections, fixed accuracy and rank as in LongBound. BoundCatalogue chooses the accuracy, preparation and power losses before the scale and the restricted event. The regular d and Tz charts use one assignment.",
+  "decay": "Long Tz measure at most P^s H^(−657/17). At all levels the RQ measure is at most P^s′ H^(−36) plus the measures of the A and Ty terms.",
+  "signs": "Both orientations of the f-clock are retained. SignedCover replaces the earlier positive-diagonal interface. All active determinant gains use absolute values.",
+  "audit": {
+    "public_entries": 109,
+    "local_bodies": 234,
+    "transitive_declarations": 55985,
+    "explicit_axiom_checks": 113,
+    "axiom_free_queries": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "correspondence": {
+    "I1562–1569 and II884–886": [
+      "joint_values",
+      "AllJets.gauge_span",
+      "original_significant",
+      "chart_path"
+    ],
+    "II888–912": [
+      "signed_transport",
+      "signed_spacing",
+      "convert_path",
+      "branch_layout"
+    ],
+    "II914–945": [
+      "pick_limits",
+      "finite_grouping",
+      "same_size",
+      "request_price",
+      "band_geometry",
+      "realized_cover",
+      "realized_bound",
+      "actual_long_tz"
+    ],
+    "II873, II877–880": [
+      "combined_levels",
+      "actual_bound_catalogue"
+    ]
+  },
+  "remaining": [
+    "II947–974, significant-A part of the Ty chart.",
+    "II975 onward, central C,Ty cases and II877 assembly.",
+    "Other quartic assignments, remaining degrees and final theorem assembly."
+  ],
+  "manuscript_modified": false,
+  "whole_statement_credit": 0,
+  "human_review": "pending",
+  "report": "Tarry_Long_TZ_Verification_20261227.pdf",
+  "report_sha256": "3b94349856072129ed606f67e46ede06b82aa62a57dec806a2641791069510a1",
+  "sources_archive": "Lean_Sources_Long_TZ_20261227.zip"
+}

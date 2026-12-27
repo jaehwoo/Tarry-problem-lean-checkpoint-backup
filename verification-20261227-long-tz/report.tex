@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Long sections of the small-D chart},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}27 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-long-tz/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+\heading{Long sections of the small-\(D\) chart}
+\block{\textbf{Step 1 at \src{883}{II883--945} is verified on the assigned \(T_z\) event.} The proof now constructs the sampling cover from the stopped rates. The coefficient-volume bound for the full residual family at \src{877}{II877} remains open.}
+\sect{What the bound measures}
+Fix a label \(j\) in the original RQ coordinates and a dyadic length \(H=2^e\). Write \(V_b(j,e)\) for the coefficient image of the assigned level with omitted component \(b\), with any further restriction of the label event. The \leanfile{TActual}{long-section theorem} gives uniform integers \(s,d\) such that
+\[
+ \operatorname{vol} V_{T_z}(j,e)\le P^s H^{-657/17},\qquad P\ge2,\quad H\ge P^d.
+\]
+The exponents are fixed before \(P\), the assignment, the bin and the level. The proof uses the common regular preparation, with rank and accuracy chosen as in the \leanfile{TFinalCatalogue}{catalogue theorem}. It does not require a geometric cover as an input. Since \(657/17>38\), this contribution satisfies the required decay throughout \(38<p<39\).
+\sect{From the selected correction to a signed clock}
+In \href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_I.tex\#L1562-L1569}{I1562--1569}, the bounded frame change gives \(\chi=\beta+\alpha\eta+\tau'\) and \(\widetilde\delta=\delta+\eta'\). The \leanfile{TRoster}{joint preparation} includes both expressions as sums, since their terms may cancel. It retains the three expressions needed for the regular \(d\)-chart. At the same \leanfile{TSignificant}{selected correction} used for the original coefficient window, \(\max(|\alpha|,|\chi|)\ge B^{-1}\) with \(B=P^n\).
+
+The manuscript uses suprema for \(u,v,r\) in \src{886}{II886}. The proof groups sections using the reference values \(u_0=H^2|\widetilde\delta_0|\), \(v_0=H|\chi_0|\), \(r_0=H|\alpha_0|\). The \leanfile{TFreeze}{comparison on the entire slot} bounds each supremum displacement between its reference value and a power of \(P\) times that value. This includes zero rates.
+\sect{Where the sign enters}
+Write \(w=\sigma H/L\), \(\sigma^2=1\), with \(L=B^5\) for the mixed and cubic tests and \(L=B^{18}\) for the parabolic test. Under the inverse of \(\operatorname{diag}(x,y,w)\) the \leanfile{TRescale}{three rates} become
+\[
+ \frac{wy}{x}\alpha,\qquad \frac{w^2}{x}\chi,\qquad \frac{w^2}{y}\widetilde\delta.
+\]
+The \leanfile{TCalibration}{parabolic choice} \(x=w^2\chi_0,\ y=\max(1,u_0)/L^2\) controls the first and third terms while fixing the second at the reference point. The gain \(|x|^{31}|w|^4\) is independent of \(y\). The \leanfile{TSigned}{signed determinant comparison} uses absolute values, so reversing the clock preserves the estimate.
+\sect{The other two normalizations}
+The mixed test uses \((x,y)=(w\alpha_0,1)\). In the cubic tests the choice \((x,y)=(w^3\alpha_0\widetilde\delta_0,w^2\widetilde\delta_0)\) makes the first and third normalized rates equal to one at the correction. The cubic hypotheses give
+\[
+ B L H v_0\le r_0u_0,\qquad
+ \left|\frac{w^2}{x}\chi_0\right|=\frac{L H v_0}{r_0u_0}\le B^{-1}.
+\]
+Only active rates occur in denominators. The \leanfile{TConvert}{window proof} takes the original label as the first sample and compares the additional samples at signed levels \(iw\) in the original frame.
+\newpage
+\heading{Summation and remaining terms}
+\sect{A single family for the two estimates}
+The \leanfile{TRegime}{seven cases} first test \(r_0\ge H/B\). A qualifying section enters a cubic branch if \(\max(1,u_0)>B^9\max(1,v_0)\). Otherwise it enters the paired range for \(v_0\ge B^{20}\), and the bounded corner for smaller \(v_0\). If the first test fails, \(v_0\ge H/B\), leaving the short parabolic, long parabolic and terminal cubic cases.
+
+Each occupied \leanfile{TGrouping}{dyadic key} has at most two clock signs. Within a band, the \leanfile{TLayout}{fixed-level nets} charge the common anchor once, or use the full ordered box. For the paired range the \leanfile{TBand}{same coefficient family} admits five mixed states and four parabolic states. With the representative displacements denoted by \(U,v\), the two prices, up to powers of \(P\), are
+\[
+ H^{-45}v^9 U^3,\qquad H^{-27}v^{-24}U^2.
+\]
+Summing in \(U\) gives exponents \(12\) and \(-22\) in \(v\). Splitting at \(H^{9/17}\) yields the exponent \(-657/17\). The \leanfile{TUnion}{finite union proof} now supplies the hypotheses for this sum on the actual assigned family.
+\sect{Scope of the verification}
+The \leanfile{TLevelBound}{combined estimate} uses the short-level bound and the regular \(d\)-chart on the same assignment. For the full RQ image at each level, the upper bound is
+\[
+ P^{s'}H^{-36}+\operatorname{vol}V_A(j,e)+\operatorname{vol}V_{T_y}(j,e).
+\]
+The \leanfile{TActual}{catalogue conclusion} retains the original counts, length cutoff, multiplicity and weights. It uses three published inputs as explicit hypotheses. They concern cylindrical initial-band decomposition, finite connected cover and real semialgebraicity. The assignment retains full-rank priority. No claim is made for labels satisfying only the deletion test.
+\block{\textbf{Still open.} The significant-\(A\) chart at \src{947}{II947--974} and the central \(C,T_y\) cases from \src{975}{II975} must still bound the two displayed measures. No full theorem is added to the completed count.}
+\sect{Verification record}
+Lean 4.19.0 compiled 40 new modules. The 113 explicit axiom checks and the audit found only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The audit checked 109 public entries, rechecked 234 local bodies and traversed 55,985 declarations. The archive records the pinned inputs, commands and test logs.
+
+\textbf{Proof entry points.} In \leanfile{TActual}{\code{TActual.lean}}, \code{actual_long_tz} proves the decay estimate. The declaration \code{actual_bound_catalogue} combines it with the physical labels. The signed cover replaces the earlier positive-diagonal interface and yields the same measure bound.
+
+\textbf{Reproduction.} With the pinned Lean binary and packages configured, run \code{python3 -B replay.py check --rebuild-new} from the compiled archive. The replay checks sources and imported objects, then compares visited declarations and kernel terms. The regression suite includes 4,224 signed cases and 1,118 additional boundary checks.
+
+No fatal flaw, required technical repair or new typo was identified in this step. The earlier determinant sign differences depend on row and column order and do not affect the magnitudes in \supp{833}{S833--843}. The manuscripts are unchanged. Human review remains pending.
+\end{document}
