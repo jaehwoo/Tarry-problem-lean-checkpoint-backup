@@ -1,0 +1,31 @@
+PaperII.DChart.join_bins -> checked in dependency union
+PaperII.DChart.dom_mono -> checked in dependency union
+PaperII.DChart.source_prepared_at -> checked in dependency union
+PaperII.DChart.shape_mass -> checked in dependency union
+PaperII.DChart.active_shape_sum -> checked in dependency union
+PaperII.DChart.sum_majorants -> checked in dependency union
+PaperII.DChart.branch_majorant -> checked in dependency union
+PaperII.DChart.family_decay -> checked in dependency union
+PaperII.DChart.dyadic_decay -> checked in dependency union
+PaperII.DChart.summable_of_decay -> checked in dependency union
+PaperII.DChart.shape_budget -> checked in dependency union
+PaperII.DChart.physical_sum -> checked in dependency union
+PaperII.DChart.allocated_majorant -> checked in dependency union
+PaperII.DChart.all_bins -> checked in dependency union
+PaperII.DChart.physical_allocation -> checked in dependency union
+PaperII.DChart.annular_shape_bound -> checked in dependency union
+PaperII.DChart.branch_measurable -> checked in dependency union
+PaperII.DChart.allocation_measurable -> checked in dependency union
+PaperII.DChart.branch_high -> checked in dependency union
+PaperII.DChart.physical_measurable -> checked in dependency union
+PaperII.DChart.physical_memLp -> checked in dependency union
+PaperII.DChart.dyadic_finite -> checked in dependency union
+PaperII.DChart.sum_of_allocation -> checked in dependency union
+PaperII.DChart.radius_ge_two -> checked in dependency union
+PaperII.DChart.quartic_interval -> checked in dependency union
+PaperII.DChart.regular_d_physical_sum -> checked in dependency union
+PaperII.DChart.Summed.memLp -> checked in dependency union
+PaperII.DChart.regular_d_summation -> checked in dependency union
+PASS: 28 public entries, 68 portfolio bodies, 63679 transitive mathematical declarations, axioms [propext,
+ Quot.sound,
+ Classical.choice].

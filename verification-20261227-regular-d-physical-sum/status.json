@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-27",
+  "title": "Paper II · Physical summation on the regular d-chart",
+  "source": "d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5",
+  "prior_lean": "33c2c7d3842cd2d847a1c8ff2cd5bd711b921ea1",
+  "modules": [
+    "DJoin",
+    "DSource",
+    "DShapeMass",
+    "DShapeSum",
+    "DSum",
+    "DMajorant",
+    "DRadius",
+    "DShape",
+    "DPhysicalSum",
+    "DBinMajorant",
+    "DAllBins",
+    "DFamily",
+    "DAnnular",
+    "DBorel",
+    "DMeasSum",
+    "DDyadic",
+    "DConvergence",
+    "DLp",
+    "DSummation"
+  ],
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "scope": "II801, II870 and I519–554. Original quartic low-linear labels assigned to the regular d mode. Part (iii) verified for this assignment.",
+  "status": "Both physical sums belong to Lᵖ on every annulus. The larger of their two norms is summable over dyadic radii. Same estimate for subcollections, with membership for measurable restrictions.",
+  "main": "PaperII.DChart.regular_d_summation",
+  "inputs": [
+    "PublishedCylindricalInitialBandDecomposition",
+    "PublishedFiniteConnectedCover",
+    "PublishedRealSemialgebraicity"
+  ],
+  "parameters": "38 < p < 39, 0 < η < (39-p)/(p-1). The incidence powers precede the family. The assignment precedes the amplitude and weights.",
+  "powers": [
+    "p-38",
+    "1-η(p-1)",
+    "p-34"
+  ],
+  "decay": "σ=(1-δ)(p-38)/(32p) in the proof, with the original physical cutoff δ.",
+  "audit": {
+    "public_entries": 28,
+    "local_bodies": 68,
+    "transitive_declarations": 63679,
+    "explicit_axiom_checks": 31,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "correspondence": {
+    "II791–801": [
+      "allocated_majorant",
+      "join_bins",
+      "all_bins"
+    ],
+    "I519–545": [
+      "source_prepared_at",
+      "physical_allocation",
+      "shape_mass"
+    ],
+    "I546–554": [
+      "active_shape_sum",
+      "shape_budget",
+      "physical_sum",
+      "annular_shape_bound",
+      "family_decay"
+    ],
+    "II801 and II870": [
+      "allocation_measurable",
+      "physical_memLp",
+      "sum_of_allocation",
+      "regular_d_physical_sum",
+      "regular_d_summation"
+    ]
+  },
+  "remaining": [
+    "The raw II785 pivot condition can also hold on full-rank labels. I1406 gives full rank priority. No separate identification with all raw pivot labels is claimed.",
+    "Cover the other quartic assignments, later degrees and main-theorem assembly."
+  ],
+  "manuscript_modified": false,
+  "whole_statement_credit": 0,
+  "human_review": "pending",
+  "report": "Tarry_Regular_D_Physical_Sum_Verification_20261227.pdf",
+  "report_sha256": "40bb54e186deccf0364ccb3bf94598aeef4eb7a97113f213d673941133b69af7",
+  "sources_archive": "Lean_Sources_Regular_D_Physical_Sum_20261227.zip"
+}

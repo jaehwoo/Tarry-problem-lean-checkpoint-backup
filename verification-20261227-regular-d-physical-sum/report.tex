@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Physical summation on the assigned regular d-chart},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}27 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261227-regular-d-physical-sum/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/d46dba553c5024c1f8dcaaa1fd31ab45a6564ca5/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+\heading{Physical summation on the regular \(d\)-chart}
+\block{\textbf{Verified for the assigned branch.} The fixed-bin estimate gives a convergent sum for the original physical families at \src{801}{II801} and \src{870}{II870}. On every annulus, the positive weighted sum and the complex oscillatory sum belong to \(L^p\). The norms of both sums are summable over dyadic radii.}
+\sect{The conclusion in Lean}
+Fix \(38<p<39\) and \(0<\eta<(39-p)/(p-1)\). Put \(q=(1+\eta)(p-1)\) and \(\gamma=q-36\). For each \(R\ge 2\), the rule \(e_R\) retains the low-linear labels assigned to the regular chart omitting \(d\) by the common preparation. It is fixed before the amplitude or weights are chosen.
+
+Write \(\mathcal A_R=\{F:R\le\|F\|\le 2R\}\), \(I_j\) for the original localized integral and \(\omega_j\) for its physical mass weight. With \(D\) running over the coarse shapes, the two sums are
+\[
+ W_R(F)=\sum_D\sum_{j\in\mathcal J_D}\mathbf1_{e_R(D,F,j)}\omega_jv_j,\qquad
+ E_R(F)=\sum_D\sum_{j\in\mathcal J_D}\mathbf1_{e_R(D,F,j)} I_j(F).
+\]
+For a fixed compact support and a fixed upper bound on the amplitude norm \(\|a\|_\infty\), the proof gives a common \(M\) and some \(\sigma>0\) with
+\[
+ N_R:=\max\bigl\{\|W_R\|_{L^p(\mathcal A_R)},\|E_R\|_{L^p(\mathcal A_R)}\bigr\}
+ \le M R^{-\sigma},\qquad \sum_{n\ge0}N_{2^{n+1}}<\infty.
+\]
+
+The theorem \leanfile{DSummation}{\code{regular_d_summation}} also gives the existence of a physical family at the resulting incidence powers. It applies to every family meeting the same source conditions.
+\sect{Joining the RQ bins}
+The bound in \src{796}{II796--799} is first retained as a measurable majorant of the \(p\)-th power for every fixed sequence \(b_j\ge0\). This allows the sums to be estimated without presupposing that a further restriction is measurable. For a finite image of \(n\) bins, H\"older costs \(n^{p-1}\) and summing the individual bounds costs at most \(n\). The empty image contributes zero. Since \(n\le P^{15}(1+\log P+\log d_1^{-1})^3\), the resulting fixed-shape bound has the form
+\[
+ C P^u\Lambda^{p-1}(1+\log P+\log d_1^{-1})^w
+ d_2^{-\gamma}\sum_j b_j^pv_j^{p-35}.
+\]
+The original frames and the middle side \(d_2\) are unchanged. The proof uses \(P=C_0R^\delta\) and \(\Lambda=C_1L_R^3\) on the given physical family. Consequently the powers of \(R^\delta\) and \(L_R\) may be taken to be \(A_p=u+w\) and \(B_p=3(p-1)+w\), chosen before the cutoff and family.
+\sect{Proofs to inspect}
+\leanfile{DAllBins}{\code{all_bins}} uses one assignment for the chart, cutoff and volumes. \leanfile{DFamily}{\code{physical_allocation}} specializes this bound to the selected catalogue at each radius. \leanfile{DShape}{\code{shape_budget}} pays the middle-side loss on physical shapes. \leanfile{DDyadic}{\code{sum_of_allocation}} combines these estimates with the logarithmic bound.
+\newpage
+\heading{Why the physical sum converges}
+\sect{The three side exponents}
+Substituting the physical weights into the incidence estimate and using \(\chi_4=35\) gives the powers in Paper I, I530--531,
+\[
+ \mu_1=p-38,\qquad \mu_2=p-36-\gamma=1-\eta(p-1),\qquad \mu_3=p-34.
+\]
+All are positive. Indeed \(\eta(p-1)<39-p<1\). At \(p=38\) the first power vanishes. At \(p=39\) there is no positive \(\eta\) with \(q<38\). The endpoint cases are excluded.
+\sect{Uniformity in the amplitude and radius}
+The scale \(\rho=c_0\sqrt{\lambda(R)}\) satisfies \(\rho\le \rho_0=c_0\sqrt{\lambda(2)}\). For \(\|a\|_\infty\le A\) and mass-weight multiplier \(c\ge1\), divide the weights by \(Z=1+cA\,26^3\operatorname{vol}(B_1)\rho_0^3\). The unit-weight estimate applies, and multiplying back costs only \(Z^p\). This avoids a new smallness requirement on \(c_0\).
+
+For an active shape, a selected label and inverse Taylor expansion give \(d_1\lesssim R^{-(1-\delta)/4}\). An inactive shape contributes zero. Use half the first-side power for this cutoff and sum the other half together with the two positive powers of \(d_2,d_3\). Minkowski applied to the roots of the majorants gives
+\[
+ N_R\lesssim R^{\delta A_p/p-(1-\delta)(p-38)/(8p)}L_R^{B_p/p}.
+\]
+The family already satisfies \(\delta A_p/p<(1-\delta)(p-38)/(16p)\). Absorbing the logarithm gives \(\sigma=(1-\delta)(p-38)/(32p)>0\). A geometric series finishes the proof.
+\sect{Scope and audit}
+\textbf{Measurability.} The common mode partition is Borel. Membership in the allocated \(d\) mode already implies the fifth singular-value threshold. The exact selection is the intersection with the original low-linear event. The same estimates hold for subcollections, with \(L^p\) membership for measurable subcollections.
+
+\textbf{Correspondence.} The regular assignment gives full rank priority at I1406. The proof covers the assigned \(d\) part. The pivot inequality at II785 alone can also hold on other assignments. Other assignments and the full quartic incidence estimate remain separate. No fatal flaw, technical correction or typo requiring a manuscript edit was found in the summation step.
+
+\textbf{Inputs.} The published cylindrical initial-band decomposition, finite connected covers and real semialgebraicity remain explicit hypotheses. Human review is pending. The \leanfile{DBorel}{selection} and \leanfile{DMeasSum}{integrability} arguments can be checked independently.
+\block{\textbf{Lean 4.19.0.} All 19 modules compiled without warnings. The 31 axiom checks and the independent audit used only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The audit checked 28 public entries, 68 local bodies and 63,679 transitive declarations.}
+\end{document}
