@@ -1,0 +1,3 @@
+PASS II1592 onward. 22 exact domains and affine costs, 66 slack checks, unchanged sample sets, mixed degree-11 extension in case 20, all 22 ledger rows.
+PASS Case 19 gives 1139 at (0,1). Case 20 gives 1154 at (0,1,0), 1267 at (1,0,1).
+PASS preliminary arithmetic only, k=12. Case 20 ceiling 1497, actual 1558. Largest cleared factor sum 96.

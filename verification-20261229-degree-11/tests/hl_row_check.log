@@ -1,0 +1,3 @@
+PASS original degree-eleven input and verification hashes, 363 inputs, 7986 ordered rows and inverse addresses
+PASS 1728 unique slots, 96-bit digit bound, 22 sample sets, grades, coordinate multiplicities, net costs and minima
+PASS 132 corruption checks including transpositions, duplicate rows, invalid exponents, times and damaged bit fields

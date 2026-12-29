@@ -1,0 +1,33 @@
+PaperII.Finite11.signed_minors (i : ℕ) (hi : 1 ≤ i ∧ i ≤ 22) :
+  let q := (rationalMinor i).det;
+  CompleteMinor i ∧ IsUnit ↑q.den ∧ ↑q.num ≠ 0 ∧ ↑q.num = ↑(residue i) * ↑q.den
+PaperII.Finite11.exact_complete_regular_minors :
+  (∀ (i : ℕ),
+      1 ≤ i →
+        i ≤ 22 →
+          CompleteMinor i ∧
+            IsLeast {p | ∃ x y z, PaperII.Finite78.region i x y z ∧ actualExponent i x y z = p} ↑(minimumTail i) ∧
+              (minimumTail i = 1139 ↔ i = 19)) ∧
+    IsLeast {p | ∃ i, 1 ≤ i ∧ i ≤ 22 ∧ ∃ x y z, PaperII.Finite78.region i x y z ∧ actualExponent i x y z = p} 1139 ∧
+      PaperII.Finite78.region 19 0 1 0 ∧ actualExponent 19 0 1 0 = 1139
+PaperII.Finite11.binding_case {i : ℕ} (hi : 1 ≤ i ∧ i ≤ 22) {x y z : ℝ} (hr : PaperII.Finite78.region i x y z) :
+  actualExponent i x y z = 1139 ↔
+    i = 19 ∧ x = 0 ∧ y = 1 ∧ z = 0 ∧ CompleteMinor i ∧ ↑(rationalMinor i).det.num = 994638 * ↑(rationalMinor i).det.den
+PaperII.Finite11.new_case20 {S : Finset PaperII.Finite9.ExtensionRow} (h : HomogeneousEleven S) (hn : S.card = 78) :
+  actualExponent 20 0 1 0 = 1154 ∧ outputSums 20 ≠ case20Appended S
+PaperII.LVChart.degree11_regular_estimate (hCAD : PaperI.PublishedCylindricalInitialBandDecomposition)
+  (hCell : PaperI.PublishedFiniteConnectedCover) (hQE : PaperI.PublishedRealSemialgebraicity) (m r a : ℕ) (τ β : ℝ)
+  (hm : 1 ≤ m) (hr : 1 ≤ r) (ha : 1 ≤ a) :
+  PaperI.dimension 11 = 363 ∧ PaperI.chi 11 + 2 < 1139 ∧ ∃ b₀, ∀ b ≥ b₀, ∃ v₀, ∀ v ≥ v₀, ComparableRegular m r a b v τ β
+PaperII.LVChart.regular_count_11 (hCAD : PaperI.PublishedCylindricalInitialBandDecomposition)
+  (hCell : PaperI.PublishedFiniteConnectedCover) (hQE : PaperI.PublishedRealSemialgebraicity) (m r a : ℕ) (τ β : ℝ)
+  (hm : 1 ≤ m) (hr : 1 ≤ r) (ha : 1 ≤ a) :
+  ∃ b₀,
+    ∀ b ≥ b₀,
+      ∃ v₀, ∀ v ≥ v₀, PreparedRegular m r a b v τ β ∧ ∀ (p : ℝ), 1004 < p → p < 1005 → RegularSummation m r a b v τ β p
+'PaperII.Finite11.signed_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Finite11.exact_complete_regular_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Finite11.binding_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Finite11.new_case20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.LVChart.degree11_regular_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.LVChart.regular_count_11' depends on axioms: [propext, Classical.choice, Quot.sound]

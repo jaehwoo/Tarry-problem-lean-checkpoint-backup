@@ -1,0 +1,2 @@
+PASS [324, 480, 244, 480, 432, 324, 216] T_y ledger (1708, 1484, 1290, 1290, 1139, 1154, 1154, 1256) case 20 alternate vertex exponent 1267, case 16 substitution fails at 1011, worst case 19 at 1139
+PASS residual row data, characters, central prices, comparison and transfer budgets

@@ -1,0 +1,11 @@
+1 L4 m 4 R [140, 980, 1883] gain (1743, 0, 0) net-adjusted (1725, 0, 0) minimum 1725
+2 Q3 m 3 R [280, 622, 1412] gain (1821, 0, 689) net-adjusted (1809, 0, 683) minimum 1809
+3 P4 m 4 R [1001, 420, 437] gain (1726, 0, 0) net-adjusted (1708, 0, 0) minimum 1708
+4 Q3T m 3 R [435, 572, 1047] gain (995, 566, 949) net-adjusted (989, 560, 943) minimum 1932
+5 M5 m 5 R [177, 440, 1562] gain (1385, 0, 0) net-adjusted (1373, 0, 0) minimum 1373
+6 L5 m 5 R [420, 304, 2279] gain (1278, 581, 0) net-adjusted (1266, 569, 0) minimum 1266
+7 R4 m 4 R [419, 420, 1020] gain (1163, 0, 562) net-adjusted (1154, 0, 553) minimum 1154
+8 Q4 m 4 R [330, 344, 1503] gain (1328, 671, 826) net-adjusted (1319, 662, 817) minimum 1319
+9 Q4S m 4 R [514, 293, 1141] gain (1195, 487, 568) net-adjusted (1186, 487, 559) minimum 1186
+PASS 9 D-omitted cases. TerminalQ shortfall 150 and residual W power 793.
+PASS distinct Q3 and Q4 rows, H = 1, u = 1, uw = 1, and u < 1.
