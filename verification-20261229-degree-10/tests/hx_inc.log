@@ -1,0 +1,4 @@
+PASS 10 chi 715 p 718 719 tail 819 interior 27 strict endpoints checked
+PASS 408 short lengths, double level zero and frame budget
+PASS exponents in degree-ten Lean statements
+PASS 72 dyadic length union tests around equality

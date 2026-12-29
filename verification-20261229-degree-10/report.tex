@@ -1,0 +1,132 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{faint}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Paper II. Degree-ten regular incidence},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\lhead{\small\sffamily\color{ink}THREE-DIMENSIONAL TARRY'S PROBLEM}
+\rhead{\small\sffamily\color{ink}PAPER II\quad / \quad LEAN 4.19.0}
+\lfoot{\small\sffamily\color{ink}29 December 2026\quad\textbullet\quad AI-assisted verification}
+\rfoot{\small\sffamily\color{ink}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/6bf5a8b1704dea0bd63164dfa562b0e570dec384/Complete_Affine_Jets_II.tex\#L#1}{#2}}
+\newcommand{\leanfile}[2]{\href{https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/main/verification-20261229-degree-10/proof/#1.lean}{#2}}
+\newcommand{\block}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\supp}[2]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/6bf5a8b1704dea0bd63164dfa562b0e570dec384/Complete_Affine_Jets_Supplement.tex\#L#1}{#2}}
+\begin{document}
+{\sffamily\color{accent}\bfseries PAPER II \quad / \quad II1592--1632}\par
+\heading{The degree-ten regular estimate}
+\block{For $k=10$, the 22 prescribed sampling matrices have nonzero determinant. The least exponent after subtracting the net costs is $819$. For the physical estimate, the proof uses three published results as explicit hypotheses.}
+
+\sect{What the estimate controls}
+Fix an original index $j$ in the prepared physical catalogue. Write $E_j^{\mathrm{reg}}(H)$ for the normalized coefficient set assigned to a regular piece of length comparable to $H\ge 1$, as in \src{1595-L1604}{the proposition}. In the full coefficient space of dimension $N_{10}=\binom{13}{3}-1=285$, the bound is
+\[
+ \operatorname{vol} E_j^{\mathrm{reg}}(H)
+ \le P^{C_{10}}\bigl(1+\log P+\log d_1^{-1}\bigr)^{C_{10}}H^{-819}.
+\]
+Here $\chi_{10}=715$, so the comparison in part (ii) is $717<819$. The bound holds on the union of the permitted lengths. Page 3 specifies its exact Lean formulation, the selection hypothesis and the order in which the thresholds are chosen.
+
+\sect{Why the degree-nine rows cannot simply be retained}
+At the admissible vertex $(1,0,1)$ of case 20, keeping the old 219 rows at the original three times and appending 66 distinct homogeneous rows of degree ten gives an exponent at most $702$. The new case-20 calculation gives $911$ at that same vertex. The \leanfile{HXSharp}{separation proof} compares the output exponent sums and shows they cannot agree. The new minimum for case 20 is $832$, attained at $(0,1,0)$.
+
+\sect{Where the exponent is attained}
+In case 19 the four-sample row set has output exponent sums $(295,307,719)$. Its exponent on the two-variable domain is
+\[
+ 815+411x+4y=819+407x+4(x+y-1).
+\]
+The domain gives $x\ge0$ and $x+y\ge1$. Equality requires $x=0$, $y=1$. The third coordinate in the common domain representation is fixed at zero. The other endpoint $(1,0)$ gives $1226$. The \leanfile{HXScale}{domain calculation} and \leanfile{HXSharp}{equality theorem} identify the unique minimizing case and vertex. This is a sharp minimum for the supplied allocation.
+
+\sect{Scope}
+This report covers the $k=10$ part of \src{1592-L1632}{II1592--1632}. The same proposition also includes degrees eleven, twelve and thirteen. Its full statement and the final lower-degree theorem remain open. Human verification is pending.
+
+\newpage
+\heading{The 22 complete sampling minors}
+The order is that of the \supp{1411-L1438}{Supplement's saved rows}. The table gives the model, the number $m$ of distinct sample times, the signed residue $r$ modulo $1\,000\,033$ and the least exponent $b$ on that case's scale domain. Equal determinants can have different costs.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{rcrrr@{\qquad}rcrrr}
+\hline
+Case & Model & $m$ & $r$ & $b$ & Case & Model & $m$ & $r$ & $b$\\
+\hline
+1&$L$&4&55973&1242&12&$P_f$&4&139659&1230\\
+2&$Q$&3&317389&1303&13&$P_f$&4&139659&1224\\
+3&$P$&4&860374&1227&14&$Q$&4&192676&1299\\
+4&$Q$&3&337710&1391&15&$P_a$&4&689411&1227\\
+5&$M$&5&198054&988&16&$Q$&3&466162&1067\\
+6&$L$&5&746734&912&17&$M_e$&4&546542&922\\
+7&$R$&4&480255&834&18&$M_e$&4&546542&922\\
+8&$Q$&4&700572&951&19&$L_e$&4&409212&\textbf{819}\\
+9&$Q$&4&14588&853&20&$Q$&3&71314&832\\
+10&$M_f$&4&453491&922&21&$R$&4&480255&834\\
+11&$M_f$&4&453491&910&22&$Q$&4&481883&907\\
+\hline
+\end{tabular}
+\end{center}
+
+\sect{Rows, columns and entries}
+The columns run over all nonconstant monomials of total degree at most ten, ordered by degree and then by the first two exponents. In each case \leanfile{HXRows}{Lean checks} that all 285 selected time--monomial pairs are distinct, that each time is admissible and used, and that the row sums and grade counts agree with the data. The counts $m=3,4,5$ occur in 4, 16 and 2 cases, respectively.
+
+For an input $(i,j,\ell)$ the entry is the requested output coefficient in
+\[
+ (X+AY+BZ+C)^i (Y+DZ+E)^j (Z+F)^\ell .
+\]
+Multiplying that column by $6^{i+j+\ell}$ clears the denominators. The total clearing exponent is $2145=3\chi_{10}$. The \leanfile{HXLink}{entry proof} uses digit address $a+11y+121z$ for output $(a,y,z)$. Radix ten would identify $X^{10}$ with $Y$. With digit base $2^{96}$, the bound $306^{10}<2^{96}$ prevents carries.
+
+\sect{Order and sign}
+Lean checks the \leanfile{HXFactor}{triangular factors and permutation sign} and \leanfile{HXParallel}{the digit bounds} for the modular products. The \leanfile{HXPerm}{permutation check} proves that successive swaps of ten-bit entries act on every index as the original transposition list does. For $q$ equal to the original rational determinant, \leanfile{HXExact}{the signed theorem} proves that $q_{\rm den}$ is a unit and $q_{\rm num}=r q_{\rm den}\ne0$ modulo the prime.
+
+Cases 11, 18 and 21 reuse the ordered matrices of 10, 17 and 7, respectively, by equality. Cases 12 and 13 have distinct orderings and are checked separately.
+
+\newpage
+\heading{From the minors to physical families}
+\sect{Transfer to the original charts}
+In \src{1608-L1610}{II1608--1610}, the grades for $L,M_f,P_f,P_a,M_e$ are respectively $i+j+\ell$, $i+j$, $j$, $\ell$, $i+\ell$. Terms involving the additional coordinates lower the relevant grade. Equal row and column multiplicities allow \leanfile{HXBlocks}{the block argument} to keep the same determinant when the diagonal blocks agree. This equality applies on the specified model slices. Away from them the physical comparisons use lower bounds.
+
+For each actual minor $q$ the \leanfile{HXHeight}{integer determinant estimate} gives $6^{2145}q\in\mathbb Z\setminus\{0\}$, hence $2^{5600}|q|/2\ge 1$. The \leanfile{HXVTable}{first chart table} and \leanfile{HXRTable}{remaining model table} identify the determinants used in the comparison windows. The physical argument can use a common lower bound, for example $834$ in cases 21 and 22, while the finite minima are $834$ and $907$. The \leanfile{HXScale}{scale inequalities} include $H=1$ and the enlarged domains.
+
+\sect{Preparation, selection and coefficient measure}
+The hypotheses are the published cylindrical initial-band decomposition, finite connected cover and real semialgebraicity results. For positive integers $m,r,a$ and real $\tau,\beta$, the \leanfile{HXRegular}{physical theorem} chooses $b_0$ and then, for every $b\ge b_0$, a threshold $v_0(b)$. The result holds for all $v\ge v_0(b)$. This $m$ is a preparation parameter, distinct from the sample count on page 2.
+
+The local statement \leanfile{HXPieces}{\code{PreparedRegular}} uses \code{Incidence.PreparedAt} for the catalogue, set and selection in question. It retains full-rank priority. On selected labels the stated singular-value test is equivalent to unique assignment. The preparation supplies measurable assignment and the bound $P^C\Lambda H$ for the number of indices on a piece of length $H$.
+
+For any fixed $w\in\mathbb N$, the estimate includes \emph{all} assigned pieces of length $h$ with $H\le P^w h$. The \leanfile{HXVLong}{length sum} costs $819w+1$ extra powers of $P$ and the logarithmic factor. For $K\ge1$ choose $2^w>K$. Since $P\ge2$, the \leanfile{HXComparable}{interval $H/K\le h\le KH$} is covered, with one function $C(K)$ chosen before the catalogue. The measure is taken after the affine coefficient map.
+
+\sect{The regular sum}
+For $718<p<719$ and $0<\eta<(820-p)/(p-1)$, \leanfile{HXSummation}{the summation theorem} supplies a measurable physical allocation with finite annular sum for smooth compactly supported amplitudes in the stated family. The \leanfile{HXVShape}{physical construction} supplies the catalogue premise. The conclusion covers the regular part of the low-linear contribution.
+
+\newpage
+\heading{Verification record}
+\sect{Checks on the supplied data}
+The independent Supplement computation reproduced the degree-ten exact verification file byte for byte. A separate test decoded all $6\,270$ ordered rows, checked all $1\,331$ digit addresses and detected all 132 deliberately corrupted inputs. The 19 distinct ordered matrices were reconstructed from the original model and row data. Lean checks the supplied witnesses, including all signs, without trusting the elimination program.
+
+\sect{Lean 4.19.0}
+The 158 new modules compiled with the pinned toolchain. The audit recorded 1,194 public theorem entries, rechecked 3,928 reachable proof and definition bodies in the new modules, and traced 66,444 declarations through their dependencies. It encountered only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The compilation logs include 1,792 explicit axiom queries. The source checks exclude placeholders, custom axioms and native evaluation.
+
+\sect{How to reproduce the checks}
+Extract the compiled archive, select the pinned Lean executable and package directories as described in the README, and work from the \code{release} directory. Use a fresh output directory for each audit or rebuild.
+\begin{verbatim}
+python3 -B replay.py --verify-only
+python3 -B replay.py ../object-audit --objects compiled
+python3 -B replay.py ../rebuild --rebuild-new
+\end{verbatim}
+The first command checks the manifest, import coverage and regression outputs. The second reruns the kernel audit on the pinned objects. The third rebuilds the new sources against the preceding 1,493 project objects before checking the same evidence. The source archive omits binary objects.
+
+\sect{Findings and remaining work}
+No fatal flaw, repairable mathematical error or typo was identified in the reviewed degree-ten argument. In the Lean implementation, the \leanfile{HXVSignificant}{derivative} required degree bound nine. The \leanfile{HXTCalibrate}{ordered comparison} uses $5600+420+18\cdot1245=28430$ powers of the comparison parameter, within the chosen allowance of $30000$. The manuscripts and certificate data are unchanged.
+
+The next case is degree eleven, with 22 matrices of size $363$ and target $1139$. Degrees twelve and thirteen have sizes $454$ and $559$ and targets $1544$ and $2046$. The remaining tasks include the combined regular bounds from \src{1634}{II1634}, the remaining thin and singular families, and the main-theorem assembly.
+
+\vfill
+{\small\color{ink}Manuscript revision \code{6bf5a8b1704dea0bd63164dfa562b0e570dec384}.\\
+The linked proof files and the replay record accompany this report.}
+\end{document}

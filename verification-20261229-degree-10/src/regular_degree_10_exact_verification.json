@@ -1,0 +1,700 @@
+{
+  "k": 10,
+  "N": 285,
+  "chi": 715,
+  "prime": 1000033,
+  "all_characteristic_zero_certificates_nonzero": true,
+  "all_scale_vertices_checked_exactly": true,
+  "all_required_nuisance_grades_preserved": true,
+  "uniform_tail": 819,
+  "cases": [
+    {
+      "name": "d-alpha-bounded",
+      "R": [
+        94,
+        697,
+        1354
+      ],
+      "tail": [
+        1242
+      ],
+      "det_mod_prime": 55973,
+      "minimum_tail": "1242",
+      "vertices": [
+        []
+      ],
+      "tail_values": [
+        "1242"
+      ]
+    },
+    {
+      "name": "d-alpha-large",
+      "R": [
+        194,
+        442,
+        1011
+      ],
+      "tail": [
+        1303,
+        492
+      ],
+      "det_mod_prime": 317389,
+      "minimum_tail": "1303",
+      "vertices": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "1303",
+        "1795"
+      ]
+    },
+    {
+      "name": "d-gamma-bounded",
+      "R": [
+        715,
+        295,
+        310
+      ],
+      "tail": [
+        1227
+      ],
+      "det_mod_prime": 860374,
+      "minimum_tail": "1227",
+      "vertices": [
+        []
+      ],
+      "tail_values": [
+        "1227"
+      ]
+    },
+    {
+      "name": "d-gamma-large",
+      "R": [
+        306,
+        403,
+        754
+      ],
+      "tail": [
+        1391,
+        403
+      ],
+      "det_mod_prime": 337710,
+      "minimum_tail": "1391",
+      "vertices": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "1391",
+        "1794"
+      ]
+    },
+    {
+      "name": "d-tau-mixed",
+      "R": [
+        121,
+        309,
+        1121
+      ],
+      "tail": [
+        988
+      ],
+      "det_mod_prime": 198054,
+      "minimum_tail": "988",
+      "vertices": [
+        []
+      ],
+      "tail_values": [
+        "988"
+      ]
+    },
+    {
+      "name": "d-tau-linear",
+      "R": [
+        295,
+        211,
+        1639
+      ],
+      "tail": [
+        912,
+        408
+      ],
+      "det_mod_prime": 746734,
+      "minimum_tail": "912",
+      "vertices": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "912",
+        "1320"
+      ]
+    },
+    {
+      "name": "d-tau-parabolic",
+      "R": [
+        292,
+        295,
+        736
+      ],
+      "tail": [
+        834,
+        390
+      ],
+      "det_mod_prime": 480255,
+      "minimum_tail": "834",
+      "vertices": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "834",
+        "1224"
+      ]
+    },
+    {
+      "name": "d-tau-cubic-u-positive",
+      "R": [
+        232,
+        238,
+        1080
+      ],
+      "tail": [
+        951,
+        474,
+        586
+      ],
+      "det_mod_prime": 700572,
+      "minimum_tail": "951",
+      "vertices": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "951",
+        "1537",
+        "1425",
+        "2011"
+      ]
+    },
+    {
+      "name": "d-tau-cubic-u-negative",
+      "R": [
+        366,
+        202,
+        817
+      ],
+      "tail": [
+        853,
+        349,
+        751
+      ],
+      "det_mod_prime": 14588,
+      "minimum_tail": "853",
+      "vertices": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "1255",
+        "853",
+        "1604"
+      ]
+    },
+    {
+      "name": "f-alpha-small",
+      "R": [
+        319,
+        1111,
+        174
+      ],
+      "tail": [
+        922
+      ],
+      "det_mod_prime": 453491,
+      "minimum_tail": "922",
+      "vertices": [
+        []
+      ],
+      "tail_values": [
+        "922"
+      ]
+    },
+    {
+      "name": "f-alpha-large",
+      "R": [
+        319,
+        1111,
+        174
+      ],
+      "tail": [
+        934,
+        -12
+      ],
+      "det_mod_prime": 453491,
+      "minimum_tail": "910",
+      "vertices": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "tail_values": [
+        "922",
+        "910"
+      ]
+    },
+    {
+      "name": "f-chi-small",
+      "R": [
+        295,
+        715,
+        310
+      ],
+      "tail": [
+        1230,
+        0
+      ],
+      "det_mod_prime": 139659,
+      "minimum_tail": "1230",
+      "vertices": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "1230",
+        "1230"
+      ]
+    },
+    {
+      "name": "f-chi-ordered-parabolic",
+      "R": [
+        295,
+        715,
+        310
+      ],
+      "tail": [
+        1236,
+        -6
+      ],
+      "det_mod_prime": 139659,
+      "minimum_tail": "1224",
+      "vertices": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "tail_values": [
+        "1230",
+        "1224"
+      ]
+    },
+    {
+      "name": "f-chi-cubic",
+      "R": [
+        293,
+        413,
+        547
+      ],
+      "tail": [
+        174,
+        413,
+        712
+      ],
+      "det_mod_prime": 192676,
+      "minimum_tail": "1299",
+      "vertices": [
+        [
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "tail_values": [
+        "1598",
+        "1299",
+        "2011"
+      ]
+    },
+    {
+      "name": "A-parabolic",
+      "R": [
+        295,
+        310,
+        715
+      ],
+      "tail": [
+        1233,
+        -6,
+        -3
+      ],
+      "det_mod_prime": 689411,
+      "minimum_tail": "1227",
+      "vertices": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "tail_values": [
+        "1233",
+        "1230",
+        "1227"
+      ]
+    },
+    {
+      "name": "A-cubic",
+      "R": [
+        178,
+        516,
+        911
+      ],
+      "tail": [
+        533,
+        728,
+        534
+      ],
+      "det_mod_prime": 466162,
+      "minimum_tail": "1067",
+      "vertices": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "1067",
+        "1261",
+        "1795"
+      ]
+    },
+    {
+      "name": "central-bounded-0",
+      "R": [
+        319,
+        174,
+        1111
+      ],
+      "tail": [
+        931,
+        -6,
+        -6,
+        -3
+      ],
+      "det_mod_prime": 546542,
+      "minimum_tail": "922",
+      "vertices": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "931",
+        "925",
+        "925",
+        "922"
+      ]
+    },
+    {
+      "name": "central-bounded-2",
+      "R": [
+        319,
+        174,
+        1111
+      ],
+      "tail": [
+        931,
+        -3,
+        -6,
+        -6
+      ],
+      "det_mod_prime": 546542,
+      "minimum_tail": "922",
+      "vertices": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "931",
+        "925",
+        "925",
+        "922"
+      ]
+    },
+    {
+      "name": "central-linear",
+      "R": [
+        295,
+        307,
+        719
+      ],
+      "tail": [
+        815,
+        411,
+        4
+      ],
+      "det_mod_prime": 409212,
+      "minimum_tail": "819",
+      "vertices": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "819",
+        "1226",
+        "1230"
+      ]
+    },
+    {
+      "name": "central-cubic",
+      "R": [
+        253,
+        339,
+        1092
+      ],
+      "tail": [
+        0,
+        456,
+        832,
+        455
+      ],
+      "det_mod_prime": 71314,
+      "minimum_tail": "832",
+      "vertices": [
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "832",
+        "1287",
+        "911",
+        "1288",
+        "1743"
+      ]
+    },
+    {
+      "name": "central-swap-mixed",
+      "R": [
+        292,
+        295,
+        736
+      ],
+      "tail": [
+        840,
+        -6,
+        -6,
+        390
+      ],
+      "det_mod_prime": 480255,
+      "minimum_tail": "834",
+      "vertices": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "1230",
+        "834",
+        "1224",
+        "1224"
+      ]
+    },
+    {
+      "name": "central-swap-cubic",
+      "R": [
+        297,
+        217,
+        927
+      ],
+      "tail": [
+        907,
+        418,
+        277
+      ],
+      "det_mod_prime": 481883,
+      "minimum_tail": "907",
+      "vertices": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "tail_values": [
+        "907",
+        "1184",
+        "1325",
+        "1602"
+      ]
+    }
+  ]
+}

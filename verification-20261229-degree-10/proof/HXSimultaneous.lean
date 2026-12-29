@@ -1,0 +1,50 @@
+import HXYCentral
+import HXVAnchor
+import HXSummation
+import HXVNormalize
+import HXMarginCore
+import HXRScale
+import HXTVariants
+
+/-! II1592–1633. Apply both determinant tables in the same
+ten-expression preparation. The D tail uses the subfamily on that
+preparation, with no second selection of frames. -/
+noncomputable section
+open PaperI PaperI.OriginalNets PaperI.GlobalChart PaperI.RegularSectionDifferential
+open PaperII.LowDegrees PaperII.Anchors PaperII.CurveSection PaperII.Quartic
+open PaperII.XYChart.Swap
+open scoped Classical
+namespace PaperII.XVChart
+
+theorem simultaneous (hd : Table) (ht : PaperII.XRChart.CorrectTable)
+    (hCAD : PublishedCylindricalInitialBandDecomposition)
+    (hCell : PublishedFiniteConnectedCover) (hQE : PublishedRealSemialgebraicity)
+    (m r a : ℕ) (τ β : ℝ) (hm : 1 ≤ m) (hr : 1 ≤ r) (ha : 1 ≤ a) :
+    ∃ b₀ : ℕ, ∀ b ≥ b₀, ∃ v₀ : ℕ, ∀ v ≥ v₀, AnchorEstimate m r a b v τ β := by
+  have hcat := ordinary_catalogue hd ht (fun _ _ _ _ _ => ∅) hCAD hCell hQE m r a τ β hm hr ha
+    (fun T b v e => central_long ht hQE T r a b v e hr ha)
+  obtain ⟨b₀,hb⟩ := hcat
+  refine ⟨b₀,?_⟩
+  intro b h
+  obtain ⟨v₀,hv⟩ := hb b h
+  refine ⟨v₀,?_⟩
+  intro v h'
+  obtain ⟨T,c,E,s,_,_,_,_,hw,_,_,_,_,_,_,_,hres⟩ := hv v h'
+  obtain ⟨t,htail⟩ := Reuse.joint_d_tail hd T hw.le r (m-1) a b v hr τ β
+  refine ⟨T,c,E,s,t,?_⟩
+  intro L θ hL d N γ hγ X hX S sel P Λ hP hΛ hθ hθ' hsel J ε ℓ c₁ B
+  obtain ⟨F,A,q,g,H,hR,hcnt,hdata,hpack,hvol,hcut,hcov⟩ :=
+    hres d N γ hγ X hX S sel P Λ hP hΛ hθ hθ' hsel
+  refine ⟨F,A,q,g,H,hR,hdata,hpack,hcnt,fun Y i j hi => (hcut Y i j hi).2,hcov,?_,?_⟩
+  · intro sub j e
+    have he := hvol sub j e
+    dsimp only at he
+    rw [MeasureTheory.measure_empty,add_zero] at he
+    exact he
+  · intro sub j hs e
+    obtain ⟨_,_,hwid⟩ := coarseDyadicShapes_admissible L hL d.val d.property
+    exact htail q ℓ g S sub j hP (budget_ge hP (hwid 0).1 (hwid 0).2.2) hR hs e
+
+#print axioms simultaneous
+end PaperII.XVChart
+end

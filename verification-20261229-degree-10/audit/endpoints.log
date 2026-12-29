@@ -1,0 +1,33 @@
+PaperII.Finite10.signed_minors (i : ℕ) (hi : 1 ≤ i ∧ i ≤ 22) :
+  let q := (rationalMinor i).det;
+  CompleteMinor i ∧ IsUnit ↑q.den ∧ ↑q.num ≠ 0 ∧ ↑q.num = ↑(residue i) * ↑q.den
+PaperII.Finite10.exact_complete_regular_minors :
+  (∀ (i : ℕ),
+      1 ≤ i →
+        i ≤ 22 →
+          CompleteMinor i ∧
+            IsLeast {p | ∃ x y z, PaperII.Finite78.region i x y z ∧ actualExponent i x y z = p} ↑(minimumTail i) ∧
+              (minimumTail i = 819 ↔ i = 19)) ∧
+    IsLeast {p | ∃ i, 1 ≤ i ∧ i ≤ 22 ∧ ∃ x y z, PaperII.Finite78.region i x y z ∧ actualExponent i x y z = p} 819 ∧
+      PaperII.Finite78.region 19 0 1 0 ∧ actualExponent 19 0 1 0 = 819
+PaperII.Finite10.binding_case {i : ℕ} (hi : 1 ≤ i ∧ i ≤ 22) {x y z : ℝ} (hr : PaperII.Finite78.region i x y z) :
+  actualExponent i x y z = 819 ↔
+    i = 19 ∧ x = 0 ∧ y = 1 ∧ z = 0 ∧ CompleteMinor i ∧ ↑(rationalMinor i).det.num = 409212 * ↑(rationalMinor i).det.den
+PaperII.Finite10.new_case20 {S : Finset PaperII.Finite9.ExtensionRow} (h : PaperII.Finite9.HomogeneousTen S)
+  (hn : S.card = 66) : actualExponent 20 1 0 1 = 911 ∧ outputSums 20 ≠ PaperII.Finite9.case20Appended S
+PaperII.XVChart.degree10_regular_estimate (hCAD : PaperI.PublishedCylindricalInitialBandDecomposition)
+  (hCell : PaperI.PublishedFiniteConnectedCover) (hQE : PaperI.PublishedRealSemialgebraicity) (m r a : ℕ) (τ β : ℝ)
+  (hm : 1 ≤ m) (hr : 1 ≤ r) (ha : 1 ≤ a) :
+  PaperI.dimension 10 = 285 ∧ PaperI.chi 10 + 2 < 819 ∧ ∃ b₀, ∀ b ≥ b₀, ∃ v₀, ∀ v ≥ v₀, ComparableRegular m r a b v τ β
+PaperII.XVChart.regular_count_10 (hCAD : PaperI.PublishedCylindricalInitialBandDecomposition)
+  (hCell : PaperI.PublishedFiniteConnectedCover) (hQE : PaperI.PublishedRealSemialgebraicity) (m r a : ℕ) (τ β : ℝ)
+  (hm : 1 ≤ m) (hr : 1 ≤ r) (ha : 1 ≤ a) :
+  ∃ b₀,
+    ∀ b ≥ b₀,
+      ∃ v₀, ∀ v ≥ v₀, PreparedRegular m r a b v τ β ∧ ∀ (p : ℝ), 718 < p → p < 719 → RegularSummation m r a b v τ β p
+'PaperII.Finite10.signed_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Finite10.exact_complete_regular_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Finite10.binding_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Finite10.new_case20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.XVChart.degree10_regular_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.XVChart.regular_count_10' depends on axioms: [propext, Classical.choice, Quot.sound]

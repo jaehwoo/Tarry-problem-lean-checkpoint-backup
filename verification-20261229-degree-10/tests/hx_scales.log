@@ -1,0 +1,2 @@
+PASS II1592 onward. 22 exact domains and affine costs, 66 slack checks, unchanged sample sets, all 22 ledger rows.
+PASS Case 19 gives 819 at (0,1). Case 20 gives 832 at (0,1,0), 911 at (1,0,1).
